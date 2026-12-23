@@ -1012,6 +1012,142 @@ pre.code{font:700 18px/1.35 "JetBrains Mono",monospace;letter-spacing:4px;backgr
   background:var(--ide-card);color:var(--ink);
 }
 
+/* XP Pill, Achievement Toast & Trophy Case */
+.xp-pill{background:var(--sky)!important;color:#fff!important}
+.fp-pill{background:var(--gold)!important;color:#18181b!important}
+.toast-wrap{
+  position:fixed;right:18px;bottom:18px;z-index:200;
+  display:flex;flex-direction:column;gap:10px;pointer-events:none;
+}
+.xp-toast{
+  pointer-events:auto;
+  display:flex;align-items:center;gap:12px;
+  background:#18181b;color:#fff;
+  border:3px solid #fde047;border-radius:14px;
+  padding:12px 16px;min-width:260px;max-width:340px;
+  box-shadow:5px 5px 0 rgba(0,0,0,.45);
+  animation:toastIn .28s ease;
+}
+@keyframes toastIn{from{opacity:0;transform:translateY(16px) scale(.96)}to{opacity:1;transform:none}}
+.xp-toast-ico{
+  width:40px;height:40px;border-radius:10px;flex:none;
+  background:#fde047;color:#18181b;border:2px solid #000;
+  display:grid;place-items:center;
+}
+.xp-toast small{display:block;font:700 10.5px "Silkscreen",monospace;color:#fde047;letter-spacing:.04em}
+.xp-toast b{display:block;font:800 17px/1.15 "Baloo 2",sans-serif;color:#fff}
+.xp-toast span{font-size:13px;color:#cbd5e1;font-weight:700}
+
+.rank-hero{
+  background:var(--surface);border:2.5px solid var(--border);border-radius:16px;
+  padding:20px 22px;box-shadow:var(--px-shadow);
+  display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:18px;align-items:center;
+  margin-bottom:22px;
+}
+.rank-emblem{
+  width:72px;height:72px;border-radius:14px;
+  background:var(--gold);color:#18181b;border:3px solid var(--ink-edge);
+  box-shadow:var(--px-shadow-sm);display:grid;place-items:center;
+  font:700 22px "Silkscreen",monospace;
+}
+.rank-bar{height:18px;border-radius:9px;background:var(--soft-2);border:2.5px solid var(--border);overflow:hidden;margin:8px 0 6px}
+.rank-bar i{display:block;height:100%;background:linear-gradient(90deg,#2563eb,#16a34a,#fde047);transition:width .35s ease}
+.badge-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+.b-card{
+  background:var(--surface);border:2.5px solid var(--border);border-radius:14px;
+  padding:16px;display:flex;gap:12px;align-items:flex-start;
+  box-shadow:var(--px-shadow-sm);
+}
+.b-card.earned{border-top:6px solid var(--green)}
+.b-card.locked{opacity:.62;filter:grayscale(.7);box-shadow:none}
+.b-ico{
+  width:46px;height:46px;border-radius:11px;flex:none;
+  border:2.5px solid var(--ink-edge);display:grid;place-items:center;
+  background:var(--gold);color:#18181b;
+}
+.b-card.locked .b-ico{background:var(--soft-2);color:var(--muted)}
+.b-card h3{font-size:18px;margin:0 0 3px}
+.b-card p{font-size:13.5px;color:var(--muted);margin:0}
+
+/* Python Auto-Grader Panel */
+.ag-box{
+  margin:0 14px 14px;
+  background:var(--ide-card);border:2.5px solid var(--ide-border);
+  border-radius:12px;padding:12px;
+}
+.ag-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.ag-head b{font:700 12px "Silkscreen",monospace;letter-spacing:.03em;display:inline-flex;align-items:center;gap:6px}
+.ag-list{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:6px}
+.ag-list li{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  padding:7px 10px;border-radius:8px;border:2px solid var(--ide-border);
+  background:var(--ide-panel);font-size:13px;font-weight:800;
+}
+.ag-list li.pass{background:#dcfce7;color:#14532d;border-color:#15803d}
+.ag-list li.fail{background:#fee2e2;color:#991b1b;border-color:#dc2626}
+:root[data-theme=dark] .ag-list li.pass{background:#11261b;color:#4ade80;border-color:#22c55e}
+:root[data-theme=dark] .ag-list li.fail{background:#2a1215;color:#fda4af;border-color:#ef4444}
+.ag-pill{font:700 10px "Silkscreen",monospace;padding:2px 7px;border-radius:5px;border:1.5px solid currentColor;flex:none}
+
+/* Final Project: Train Your Own Mini-AI Capstone */
+.fp-banner{
+  margin-top:26px;
+  background:linear-gradient(135deg,#18181b 0%,#1e3a8a 100%);
+  color:#fff;
+  border:3px solid var(--ink-edge);border-radius:18px;
+  padding:clamp(22px,3.5vw,32px);
+  box-shadow:6px 6px 0 var(--ink-edge);
+  display:grid;grid-template-columns:minmax(0,1.25fr) auto;gap:20px;align-items:center;
+}
+.fp-banner h2{color:#fff;margin:8px 0 8px}
+.fp-banner p{color:#e2e8f0;margin:0}
+.fp-open-pill{
+  display:inline-flex;align-items:center;gap:6px;
+  background:#fde047;color:#18181b;border:2px solid #000;
+  border-radius:7px;padding:4px 10px;font:700 11px "Silkscreen",monospace;
+}
+.fp-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:22px;align-items:start}
+.fp-panel{
+  background:var(--surface);border:2.5px solid var(--border);border-radius:16px;
+  padding:20px;box-shadow:var(--px-shadow);
+}
+.fp-pad{
+  display:grid;grid-template-columns:repeat(8,1fr);gap:4px;
+  max-width:340px;margin:12px auto;padding:10px;
+  background:#11131a;border:3px solid var(--ink-edge);border-radius:14px;
+  touch-action:none;user-select:none;
+}
+.fp-cell{
+  aspect-ratio:1;border-radius:4px;background:#222736;border:1.5px solid #2f364a;
+  cursor:crosshair;padding:0;min-height:0;box-shadow:none!important;transform:none!important;
+}
+.fp-cell.on{background:#4ade80;border-color:#bbf7d0;box-shadow:0 0 8px rgba(74,222,128,.5)!important}
+.fp-classes{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:10px;margin-top:14px}
+.fp-cls{
+  background:var(--soft);border:2.5px solid var(--border);border-radius:12px;
+  padding:10px;display:flex;flex-direction:column;gap:8px;
+}
+.fp-cls-top{display:flex;align-items:center;gap:6px}
+.fp-cls-top input{padding:5px 8px;font-size:14px;font-weight:800;border-width:2px}
+.fp-thumbs{display:flex;flex-wrap:wrap;gap:5px;min-height:36px}
+.fp-th{
+  position:relative;width:34px;height:34px;border-radius:6px;
+  background:#11131a;border:2px solid var(--ink-edge);padding:2px;cursor:pointer;
+}
+.fp-th:hover{border-color:var(--red)}
+.fp-pred-row{margin-bottom:12px}
+.fp-pred-lbl{display:flex;justify-content:space-between;font-weight:800;font-size:15px;margin-bottom:4px}
+.fp-bar{height:20px;border-radius:8px;background:var(--soft-2);border:2px solid var(--border);overflow:hidden}
+.fp-bar i{display:block;height:100%;transition:width .18s ease}
+.fp-xray-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}
+.fp-hm{background:#11131a;border:2px solid var(--ink-edge);border-radius:10px;padding:8px;text-align:center;color:#f8fafc}
+.fp-hm small{display:block;font:700 10.5px "Silkscreen",monospace;margin-bottom:6px;color:#fde047}
+.fp-matrix{
+  font:600 12px/1.35 "JetBrains Mono",monospace;
+  background:#090b10;color:#4ade80;border:2px solid var(--ink-edge);
+  border-radius:10px;padding:10px;margin-top:10px;overflow:auto;
+}
+
 [tabindex="-1"]:focus{outline:none}
 @media(prefers-reduced-motion:no-preference){
   .ls-card,.card,.big4,.lvl,.steps a,button,.btn{transition:transform .12s ease,box-shadow .12s ease,background .12s,border-color .12s}
@@ -1023,7 +1159,7 @@ pre.code{font:700 18px/1.35 "JetBrains Mono",monospace;letter-spacing:4px;backgr
   .ide-out .py-out{min-height:190px}
 }
 @media(max-width:860px){
-  .hero-cab,.explainer-grid,.py-banner,.cert-layout{grid-template-columns:1fr}
+  .hero-cab,.explainer-grid,.py-banner,.cert-layout,.fp-grid,.fp-banner,.rank-hero{grid-template-columns:1fr}
   .py-banner-term{border-right:0;border-bottom:2.5px solid var(--border)}
   .passport{grid-template-columns:1fr;gap:10px}
   .arc{grid-template-columns:1fr}
@@ -1041,9 +1177,13 @@ pre.code{font:700 18px/1.35 "JetBrains Mono",monospace;letter-spacing:4px;backgr
     <span>AI EXPLORATION</span>
   </a>
   <span class="sp"></span>
-  <a class="nav-pill stars-pill" href="#home" id="starPill" aria-label="Total quiz stars">
+  <a class="nav-pill fp-pill" href="#final-project">
+    <svg class="ic ic-sm" viewBox="0 0 24 24" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+    <span>FINAL PROJECT</span>
+  </a>
+  <a class="nav-pill xp-pill" href="#trophies" id="xpPill" aria-label="XP, Rank, and Badges">
     <svg class="ic ic-sm ic-fill" viewBox="0 0 24 24" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-    <span id="starTxt">0/36</span>
+    <span id="xpTxt">0 XP</span>
   </a>
   <a class="nav-pill" href="#leaderboard">
     <svg class="ic ic-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
@@ -1053,6 +1193,7 @@ pre.code{font:700 18px/1.35 "JetBrains Mono",monospace;letter-spacing:4px;backgr
   <button id="themeBtn" type="button" aria-label="Switch color theme"></button>
   <button id="bigBtn" aria-pressed="false" type="button">Aa+</button>
 </header>
+<div class="toast-wrap" id="toastWrap" aria-live="polite"></div>
 <main id="main">
   <div id="view"></div>
 </main>
@@ -1386,21 +1527,132 @@ const PYMETA=[
   {ico:ICO.bot,ac:'#16a34a',bg:'#dcfce7'},{ico:ICO.smile,ac:'#0284c7',bg:'#e0f2fe'},{ico:ICO.book,ac:'#ca8a04',bg:'#fef9c3'},
   {ico:ICO.zap,ac:'#dc2626',bg:'#fee2e2'},{ico:ICO.bug,ac:'#16a34a',bg:'#dcfce7'},{ico:ICO.award,ac:'#0284c7',bg:'#e0f2fe'}
 ];
+const RANKS=[
+  {lvl:1,xp:0,name:'ROOKIE'},
+  {lvl:2,xp:200,name:'SIGNAL SCOUT'},
+  {lvl:3,xp:500,name:'PIXEL DETECTIVE'},
+  {lvl:4,xp:900,name:'DATA AUDITOR'},
+  {lvl:5,xp:1400,name:'BOT ARCHITECT'},
+  {lvl:6,xp:1950,name:'AI GRANDMASTER'}
+];
 function getProgress(){
-  let stars=0,levels=0,pyDone=0;
+  let stars=0,levels=0,pyDone=0,acts=0,games=0,pyAg=0;
   for(let i=1;i<=6;i++){
     if(store['q'+i]!=null)stars+=store['q'+i];
+    if(isActDone(i))acts++;
+    if(isGameDone(i))games++;
     if(isLevelDone(i))levels++;
     if(isPyDone(i))pyDone++;
+    if(store['pyag'+i])pyAg++;
   }
-  return {stars,levels,pyDone};
+  const xp=(acts*50)+(games*75)+(stars*25)+(pyDone*100)+(pyAg*35)+(store.fpDone?150:0)+(store.fpXray?50:0);
+  let rank=RANKS[0],next=RANKS[1]||null;
+  for(let i=0;i<RANKS.length;i++){
+    if(xp>=RANKS[i].xp){rank=RANKS[i];next=RANKS[i+1]||null;}
+  }
+  const pct=next?Math.min(100,Math.round(((xp-rank.xp)/(next.xp-rank.xp))*100)):100;
+  return {stars,levels,pyDone,acts,games,pyAg,xp,rank,next,rankPct:pct};
+}
+const BADGES=[
+  {id:'first_step',t:'First Circuit',d:'Complete your first World 1 Activity',ico:ICO.puzzle,xp:'+50 XP',ok:p=>p.acts>=1},
+  {id:'arcade_win',t:'Arcade Challenger',d:'Clear any World 1 Arcade Game or Calm Puzzle',ico:ICO.gamepad,xp:'+75 XP',ok:p=>p.games>=1},
+  {id:'quiz_ace',t:'Perfect 6/6',d:'Score 6 out of 6 stars on any Quiz',ico:ICO.starLg,xp:'+150 XP',ok:()=>[1,2,3,4,5,6].some(i=>store['q'+i]>=6)},
+  {id:'halfway_u1',t:'Halfway Explorer',d:'Complete 3 World 1 AI Literacy Levels',ico:ICO.search,xp:'WORLD 1',ok:p=>p.levels>=3},
+  {id:'u1_master',t:'AI Literacy Grad',d:'Finish all 6 World 1 Levels',ico:ICO.award,xp:'CERT 1',ok:p=>p.levels>=6},
+  {id:'first_py',t:'Hello Python!',d:'Build and complete your first Python Bot',ico:ICO.terminal,xp:'+100 XP',ok:p=>p.pyDone>=1},
+  {id:'ag_pass',t:'Green Light Coder',d:'Pass all 3 Auto-Grader tests on any Python stage',ico:ICO.check,xp:'+35 XP',ok:p=>p.pyAg>=1},
+  {id:'bug_squash',t:'Bug Squasher',d:'Pass all 3 Auto-Grader tests on Stage 5 (Fix the Bug)',ico:ICO.bug,xp:'STAGE 5',ok:()=>!!store.pyag5},
+  {id:'u2_master',t:'Bot Builder Pro',d:'Finish all 6 Python Bot Lab stages',ico:ICO.bot,xp:'CERT 2',ok:p=>p.pyDone>=6},
+  {id:'ai_trainer',t:'Mini-AI Trainer',d:'Train & test your own pixel AI in the Final Project',ico:ICO.zap,xp:'+150 XP',ok:()=>!!store.fpDone},
+  {id:'xray_det',t:'X-Ray Detective',d:'Inspect AI X-Ray Vision & Bias in the Final Project',ico:ICO.eye,xp:'+50 XP',ok:()=>!!store.fpXray},
+  {id:'grandmaster',t:'Course Legend',d:'Reach 1,400+ XP across AI Exploration',ico:ICO.shield,xp:'RANK 5+',ok:p=>p.xp>=1400}
+];
+function showBadgeToast(b){
+  const w=document.getElementById('toastWrap');if(!w)return;
+  const el=document.createElement('div');
+  el.className='xp-toast';
+  el.innerHTML=`<div class="xp-toast-ico">${b.ico}</div><div><small>BADGE UNLOCKED · ${b.xp}</small><b>${esc(b.t)}</b><span>${esc(b.d)}</span></div>`;
+  w.appendChild(el);
+  setTimeout(()=>{el.style.opacity='0';el.style.transform='translateY(10px)';el.style.transition='all .25s ease';setTimeout(()=>el.remove(),260)},4200);
+}
+let _checkingBadges=false;
+function checkBadges(){
+  if(_checkingBadges)return;
+  _checkingBadges=true;
+  try{
+    const p=getProgress();
+    store.badges=store.badges||{};
+    let newly=[];
+    BADGES.forEach(b=>{if(!store.badges[b.id]&&b.ok(p)){store.badges[b.id]=Date.now();newly.push(b)}});
+    if(newly.length){
+      try{localStorage.setItem('aiexp',JSON.stringify(store))}catch(e){}
+      AUDIO.win();
+      newly.forEach((b,idx)=>setTimeout(()=>showBadgeToast(b),idx*450));
+    }
+  }finally{_checkingBadges=false}
 }
 function updateNavStars(){
-  const el=document.getElementById('starTxt');
-  if(!el)return;
+  const el=document.getElementById('xpTxt');
   const p=getProgress();
-  el.textContent=`${p.stars}/36`;
+  if(el)el.textContent=`L${p.rank.lvl} · ${p.xp} XP`;
+  checkBadges();
 }
+
+/* ---------- Python Auto-Grader Engine (3 Automated Skulpt Checks per Stage) ---------- */
+async function execPyQuiet(code,inputs){
+  await loadPy(()=>{});
+  const q=(inputs||'').split('\n').filter(l=>l.length);
+  let out='';
+  Sk.configure({
+    output:t=>{out+=t},
+    __future__:Sk.python3,
+    execLimit:6000,
+    yieldLimit:100,
+    inputfunTakesPrompt:false,
+    read:x=>{if(Sk.builtinFiles===undefined||Sk.builtinFiles.files[x]===undefined)throw "File not found: '"+x+"'";return Sk.builtinFiles.files[x]},
+    inputfun:()=>{if(!q.length)throw new Sk.builtin.EOFError('eof');return q.shift()}
+  });
+  try{
+    await Sk.misceval.asyncToPromise(()=>Sk.importMainWithBody('<stdin>',false,code,true));
+    return {ok:true,out,err:''};
+  }catch(e){
+    const m=String(e&&e.toString?e.toString():e);
+    if(/EOFError/.test(m))return {ok:true,out,err:''};
+    return {ok:false,out,err:m};
+  }
+}
+const PY_TESTS={
+  1:[
+    {name:'Greets cleanly on "hello" & stops on "bye"',run:async code=>{const r=await execPyQuiet(code,'hello\nbye');return r.ok&&/rule bot|hi|hello|bye|goodbye/i.test(r.out)}},
+    {name:'Handles unknown phrase without crashing',run:async code=>{const r=await execPyQuiet(code,'purple dinosaur\nbye');return r.ok&&r.out.trim().length>15}},
+    {name:'Added at least 1 custom rule (6+ replies)',run:async code=>{const m=code.match(/["'][^"']+["']\s*:/g)||[];return m.length>=6}}
+  ],
+  2:[
+    {name:'Detects HAPPY sentence',run:async code=>{const r=await execPyQuiet(code,'I love this awesome fun game');return r.ok&&/happy/i.test(r.out)}},
+    {name:'Detects SAD sentence',run:async code=>{const r=await execPyQuiet(code,'I feel sad and tired and bored');return r.ok&&/sad/i.test(r.out)}},
+    {name:'Handles neutral sentence safely',run:async code=>{const r=await execPyQuiet(code,'The desk is wooden');return r.ok&&/not sure|neutral|unsure|0/i.test(r.out)}}
+  ],
+  3:[
+    {name:'Learns words that follow "the"',run:async code=>{const r=await execPyQuiet(code,'the');return r.ok&&r.out.trim().length>10}},
+    {name:'Generates a multi-word sentence',run:async code=>{const r=await execPyQuiet(code,'the');const line=(r.out.split('\n').find(l=>/sentence/i.test(l))||r.out).trim();return r.ok&&line.split(/\s+/).length>=3}},
+    {name:'Handles unseen start word safely',run:async code=>{const r=await execPyQuiet(code,'zzzunknown');return r.ok&&!/Traceback/i.test(r.out)}}
+  ],
+  4:[
+    {name:'Plays 10 rounds & prints final score',run:async code=>{const r=await execPyQuiet(code,Array(10).fill('rock').join('\n'));return r.ok&&/final score/i.test(r.out)}},
+    {name:'Adapts & beats repeated "rock" habit',run:async code=>{const r=await execPyQuiet(code,Array(10).fill('rock').join('\n'));const m=/'bot':\s*(\d+)/i.exec(r.out)||/"bot":\s*(\d+)/i.exec(r.out);return r.ok&&m&&(+m[1]>=5)}},
+    {name:'Tracks counts across paper & scissors',run:async code=>{const r=await execPyQuiet(code,['paper','paper','paper','paper','paper','scissors','scissors','scissors','scissors','scissors'].join('\n'));return r.ok&&/5/.test(r.out)&&/paper/i.test(r.out)}}
+  ],
+  5:[
+    {name:'Fixes average() bug (Tests 1 & 2 True)',run:async code=>{const r=await execPyQuiet(code,'');return r.ok&&/Test 1:\s*True/.test(r.out)&&/Test 2:\s*True/.test(r.out)}},
+    {name:'Fixes grade(70) bug (Tests 3 & 4 True)',run:async code=>{const r=await execPyQuiet(code,'');return r.ok&&/Test 3:\s*True/.test(r.out)&&/Test 4:\s*True/.test(r.out)}},
+    {name:'Passes hidden edge test average([100,100,100])',run:async code=>{const r=await execPyQuiet(code+'\nprint("__H__:", average([100, 100, 100]) == 100 and grade(70) == "C")','');return r.ok&&/__H__:\s*True/.test(r.out)}}
+  ],
+  6:[
+    {name:'Greets on "hello" and stops on "bye"',run:async code=>{const r=await execPyQuiet(code,'hello\nbye');return r.ok&&r.out.trim().length>15}},
+    {name:'Responds to a mood message',run:async code=>{const r=await execPyQuiet(code,'I feel happy and excited\nbye');return r.ok&&r.out.split('\n').length>=3}},
+    {name:'Personalized bot name or job (not default Buddy)',run:async code=>!/bot_name\s*=\s*["']Buddy["']/.test(code)||!/suggest a library book for your mood/.test(code)}
+  ]
+};
 
 /* ---------- drawings ---------- */
 const robotHero=`<svg viewBox="0 0 420 340" role="img" aria-label="A friendly robot looking through a magnifying glass at a picture of an apple">
@@ -2403,19 +2655,20 @@ function lockedView(title,reason,checklist,goHref,goLabel){
 
 function home(){
   const pr=getProgress();
-  const pct=Math.min(100,Math.round(((pr.levels+pr.pyDone)/12)*100));
+  const badgesEarned=BADGES.filter(b=>b.ok(pr)).length;
   const u1Done=isUnit1Done();
   let nextLvl=1;while(nextLvl<6&&isLevelDone(nextLvl))nextLvl++;
   V.innerHTML=`
   <div class="band hero-wrap"><div class="wrap">
     <div class="hero-cab">
       <div>
-        <span class="hero-badge">${ICO.gamepadSm}<span>PLAYER 1 READY · AGES 9–12</span></span>
+        <span class="hero-badge">${ICO.gamepadSm}<span>LVL ${pr.rank.lvl} ${pr.rank.name} · ${pr.xp} XP</span></span>
         <h1 tabindex="-1" id="lt">Level Up Your AI Skills!</h1>
-        <p>Complete each level in order—Activity, Arcade Game, and Quiz—to unlock the next stage, earn your AI Literacy Certificate, and unlock the Python Bot Lab!</p>
+        <p>Complete each level in order—Activity, Arcade Game, and Quiz—to earn XP, unlock badges, build real Python bots, and train your own Mini-AI in the Final Project!</p>
         <div class="hero-cta">
           <a class="btn gold" href="#lesson-${nextLvl}">${ICO.play}<span>${nextLvl===1&&!isLevelDone(1)?'START LVL 1':`CONTINUE LVL ${nextLvl}`}</span></a>
-          ${u1Done?`<a class="btn white" href="#python-1">${ICO.terminalSm}<span>PYTHON LAB</span></a>`:`<span class="btn white locked-btn" title="Finish all 6 World 1 levels to unlock">${ICO.lock}<span>PYTHON LAB LOCKED</span></span>`}
+          <a class="btn white" href="#final-project">${ICO.zap}<span>FINAL PROJECT</span></a>
+          ${u1Done?`<a class="btn white" href="#python-1">${ICO.terminalSm}<span>PYTHON LAB</span></a>`:''}
         </div>
       </div>
       <div class="hero-crt" aria-label="AI Exploration system monitor">
@@ -2425,27 +2678,27 @@ function home(){
         </div>
         <div class="crt-body">
           <div class="crt-lines">
-            <div><span class="crt-key">&gt;</span> WORLD 1 &nbsp;<span class="crt-ok">[${pr.levels}/6 DONE]</span></div>
-            <div><span class="crt-key">&gt;</span> STARS &nbsp; &nbsp;<span class="crt-ok">[${pr.stars}/36 ★]</span></div>
-            <div><span class="crt-key">&gt;</span> WORLD 2 &nbsp;<span class="crt-ok">[${pr.pyDone}/6 BOTS]</span></div>
-            <div><span class="crt-key">&gt;</span> MODE &nbsp; &nbsp; <span class="crt-ok">${teacherMode?'TEACHER':'COURSE'}</span><span class="anim-blink">█</span></div>
+            <div><span class="crt-key">&gt;</span> RANK &nbsp; &nbsp; <span class="crt-ok">${pr.rank.name}</span></div>
+            <div><span class="crt-key">&gt;</span> XP &nbsp; &nbsp; &nbsp; <span class="crt-ok">[${pr.xp} XP · ${badgesEarned}/12]</span></div>
+            <div><span class="crt-key">&gt;</span> WORLD 1 &nbsp;<span class="crt-ok">[${pr.levels}/6 · ${pr.stars}/36 ★]</span></div>
+            <div><span class="crt-key">&gt;</span> WORLD 2 &nbsp;<span class="crt-ok">[${pr.pyDone}/6 BOTS]</span><span class="anim-blink">█</span></div>
           </div>
           ${PIXEL_BOT}
         </div>
-        <div class="crt-foot"><span>FINISH EACH LEVEL TO UNLOCK</span><b>12 STAGES</b></div>
+        <div class="crt-foot"><span>${pr.next?`NEXT RANK AT ${pr.next.xp} XP`:'MAX RANK REACHED!'}</span><b>12 STAGES + AI LAB</b></div>
       </div>
     </div>
   </div></div>
   <div class="band" style="padding-top:6px;padding-bottom:10px"><div class="wrap">
-    <div class="passport" aria-label="Your Player Progress">
-      <div class="pass-title">${ICO.gamepad}<span>COURSE PROGRESS</span></div>
-      <div class="pass-bar" aria-hidden="true"><i style="width:${Math.max(5,pct)}%"></i></div>
+    <a class="passport" href="#trophies" style="text-decoration:none" aria-label="Open XP, Rank, and Trophy Case">
+      <div class="pass-title">${ICO.awardSm}<span>LVL ${pr.rank.lvl} · ${pr.rank.name} (${pr.xp} XP)</span></div>
+      <div class="pass-bar" aria-hidden="true"><i style="width:${Math.max(6,pr.rankPct)}%"></i></div>
       <div class="pass-stats">
-        <span>${ICO.check}<b>${pr.levels}</b>/6 Levels</span>
-        <span>${ICO.star}<b>${pr.stars}</b>/36</span>
-        <span>${ICO.terminalSm}<b>${pr.pyDone}</b>/6 Bots</span>
+        <span>${ICO.check}<b>${pr.levels}</b>/6 W1</span>
+        <span>${ICO.terminalSm}<b>${pr.pyDone}</b>/6 W2</span>
+        <span>${ICO.awardSm}<b>${badgesEarned}</b>/12 Badges</span>
       </div>
-    </div>
+    </a>
   </div></div>
   <div class="band"><div class="wrap">
     <div class="unit-head">
@@ -2761,7 +3014,7 @@ function unitFinish(unit){
   drawCert();
 
   const FEEDBACK_EMAIL='choudamon8888@gmail.com';
-  const SHEETS_WEBAPP_URL='';
+  const SHEETS_WEBAPP_URL=(store.sheetsUrl||'').trim();
   const fb={...savedFb,favs:[...(savedFb.favs||[])]};
   const persistFb=()=>{store.ufb=store.ufb||{};store.ufb[fk]=fb;save()};
   $('#rFun').onclick=e=>{const b=e.target.closest('[data-fun]');if(!b)return;fb.fun=+b.dataset.fun;AUDIO.step();$('#rFun').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',+x.dataset.fun===fb.fun));persistFb()};
@@ -2827,7 +3080,8 @@ function leaderboard(){
       <button type="button" id="lbCopy">Copy all scores</button>
       ${teacherMode?`<button type="button" class="pri" id="lbClear">Clear all scores</button><button type="button" id="tLock">${ICO.lock}<span>Lock Teacher Controls</span></button>`:`<input type="password" id="tPass" placeholder="Teacher password" autocomplete="off" style="max-width:220px"><button type="button" class="gold" id="tUnlock">${ICO.unlock}<span>Unlock</span></button>`}
     </div>
-    <p class="fb" id="lbMsg" aria-live="polite" style="margin:0"></p>
+    ${teacherMode?`<div style="margin-top:12px;padding-top:12px;border-top:2px dashed var(--border)"><label for="tSheets" style="display:block;font-weight:800;font-size:14px;margin-bottom:6px">Optional Google Sheets Apps Script URL (logs end-of-unit feedback rows to Google Sheets)</label><div class="row"><input type="text" id="tSheets" placeholder="https://script.google.com/macros/s/.../exec" value="${esc(store.sheetsUrl||'')}" style="flex:1;min-width:220px"><button type="button" class="gold" id="tSaveSheets">${ICO.check}<span>Save Sheet URL</span></button></div></div>`:''}
+    <p class="fb" id="lbMsg" aria-live="polite" style="margin:8px 0 0"></p>
   </div></div></div>`;
   const tryUnlock=()=>{
     const inp=$('#tPass');if(!inp)return;
@@ -2840,9 +3094,321 @@ function leaderboard(){
     if(d&&teacherMode){const [key,i]=d.dataset.del.split('|');store.lb[key].splice(+i,1);save();AUDIO.step();leaderboard();return}
     if(e.target.closest('#tUnlock')){tryUnlock();return}
     if(e.target.closest('#tLock')){teacherMode=false;AUDIO.step();leaderboard();return}
+    if(e.target.closest('#tSaveSheets')&&teacherMode){store.sheetsUrl=($('#tSheets')?.value||'').trim();save();setFb($('#lbMsg'),1,store.sheetsUrl?'Google Sheets sync URL saved!':'Google Sheets sync URL cleared.');return}
     if(e.target.id==='lbCopy'){const t=L.map((l,i)=>Object.keys(LVL).map(k=>`${GN[i+1]} ${LVL[k]}:\n`+lbList(i+1,k).slice(0,10).map((x,j)=>`${j+1}. ${x.name} ${x.score} (${x.date})`).join('\n')).join('\n')).join('\n\n');try{await navigator.clipboard.writeText(t);setFb($('#lbMsg'),1,'Copied all scores!')}catch(err){setFb($('#lbMsg'),0,'Copy did not work here.')}}
     if(e.target.id==='lbClear'&&teacherMode){if(e.target.dataset.sure){store.lb={};save();AUDIO.step();leaderboard();return}e.target.dataset.sure=1;e.target.textContent='Tap again to clear everything';}
   };
+}
+
+/* ---------- XP, Ranks & 12-Badge Trophy Case (#trophies) ---------- */
+function trophiesView(){
+  const p=getProgress();
+  const earnedCnt=BADGES.filter(b=>b.ok(p)).length;
+  V.innerHTML=`<div class="band lhead" style="--ac:#2563eb"><div class="wrap">
+    <nav class="crumb"><a href="#home">All levels</a> › <span>XP &amp; Trophy Case</span></nav>
+    <p class="kicker">${ICO.awardSm}<span>PLAYER STATS · XP &amp; RANKS</span></p>
+    <h1 tabindex="-1" id="lt">Rank &amp; Trophy Case</h1>
+    <p class="q">Earn XP from Activities (+50), Arcade Games (+75), Quiz Stars (+25 each), Python Bots (+100), Auto-Grader Checks (+35), and the Final Project (+200)!</p>
+  </div></div>
+  <div class="band"><div class="wrap">
+    <div class="rank-hero">
+      <div class="rank-emblem">L${p.rank.lvl}</div>
+      <div>
+        <div style="font:700 12px 'Silkscreen',monospace;color:var(--sky)">CURRENT RANK</div>
+        <h2 style="margin:2px 0 4px">${p.rank.name} · ${p.xp} XP</h2>
+        <div class="rank-bar"><i style="width:${Math.max(5,p.rankPct)}%"></i></div>
+        <small style="color:var(--muted);font-weight:800">${p.next?`${p.next.xp-p.xp} XP to reach LVL ${p.next.lvl}: ${p.next.name}`:'Maximum rank achieved — AI Grandmaster!'}</small>
+      </div>
+      <div style="text-align:right">
+        <div style="font:800 28px 'Baloo 2',sans-serif;color:var(--red)">${earnedCnt} / ${BADGES.length}</div>
+        <div style="font:700 11px 'Silkscreen',monospace;color:var(--muted)">BADGES</div>
+      </div>
+    </div>
+    <h2 style="margin-bottom:14px">Rank Ladder</h2>
+    <div class="row" style="margin-bottom:26px">${RANKS.map(r=>`<span class="st-pill ${p.xp>=r.xp?'done':''}" style="padding:7px 12px;font-size:11px">L${r.lvl} ${r.name} (${r.xp} XP)</span>`).join('')}</div>
+    <h2 style="margin-bottom:14px">12 Unlockable Arcade Badges</h2>
+    <div class="badge-grid">${BADGES.map(b=>{
+      const ok=b.ok(p);
+      return `<div class="b-card ${ok?'earned':'locked'}">
+        <div class="b-ico">${b.ico}</div>
+        <div>
+          <span class="st-pill ${ok?'done':''}" style="margin-bottom:6px">${ok?'UNLOCKED ✓':b.xp}</span>
+          <h3>${esc(b.t)}</h3>
+          <p>${esc(b.d)}</p>
+        </div>
+      </div>`;
+    }).join('')}</div>
+  </div></div>
+  <div class="band"><div class="wrap nav"><a class="btn" href="#home">${ICO.arrowL}<span>Back to Home</span></a><a class="btn gold" href="#final-project">${ICO.zap}<span>Open Final Project (+200 XP)</span>${ICO.arrowR}</a></div></div>`;
+}
+
+/* ---------- Final Project Capstone: Train Your Own Mini-AI (ALWAYS UNLOCKED!) ---------- */
+function finalProjectView(){
+  const COLORS=['#2563eb','#ef4444','#16a34a'];
+  const EMPTY=()=>Array(64).fill(0);
+  const fromStr=s=>s.replace(/[^01]/g,'').split('').slice(0,64).map(Number);
+  const DEMOS={
+    clean:[
+      {name:'Smile',color:COLORS[0],samples:[
+        fromStr('00111100 01000010 10100101 10000001 10100101 10011001 01000010 00111100'),
+        fromStr('00000000 00111100 01000010 01100110 01000010 01100110 00111100 00000000'),
+        fromStr('00111100 01000010 10100101 10000001 10000001 10111101 01000010 00111100')
+      ]},
+      {name:'Star',color:COLORS[1],samples:[
+        fromStr('00011000 00011000 11111111 01111110 00111100 01100110 11000011 00000000'),
+        fromStr('00010000 00111000 11111110 01111100 00111000 01101100 11000110 00000000'),
+        fromStr('00011000 00111100 11111111 01111110 00111100 01100110 01000010 00000000')
+      ]},
+      {name:'Rocket',color:COLORS[2],samples:[
+        fromStr('00011000 00111100 00111100 00111100 01111110 11111111 00100100 00100100'),
+        fromStr('00011000 00111100 00100100 00111100 01111110 11011011 00100100 01000010'),
+        fromStr('00011000 00111100 00111100 01111110 01111110 11100111 00100100 00000000')
+      ]}
+    ],
+    biased:[
+      {name:'Smile',color:COLORS[0],samples:[
+        fromStr('00111100 01000010 10100101 10000001 10100101 10011001 01000010 00111100'),
+        fromStr('00000000 00111100 01000010 01100110 01000010 01100110 00111100 00000000'),
+        fromStr('00111100 01000010 10100101 10000001 10000001 10111101 01000010 00111100'),
+        fromStr('00111100 01000010 10011001 10000001 10100101 10011001 01000010 00111100'),
+        fromStr('01111110 10000001 10100101 10000001 10111101 10000001 01111110 00000000'),
+        fromStr('00111100 01000010 01100110 01000010 01111110 01000010 00111100 00000000')
+      ]},
+      {name:'Star',color:COLORS[1],samples:[
+        fromStr('00011000 00011000 11111111 01111110 00111100 01100110 11000011 00000000')
+      ]},
+      {name:'Rocket',color:COLORS[2],samples:[]}
+    ]
+  };
+  let classes=(store.fpData&&store.fpData.length===3)?JSON.parse(JSON.stringify(store.fpData)):JSON.parse(JSON.stringify(DEMOS.clean));
+  let grid=EMPTY(),paintVal=1,drawing=false,showXray=false,tested=!!store.fpDone;
+  const saveFp=()=>{store.fpData=classes;save()};
+
+  V.innerHTML=`<div class="band lhead" style="--ac:#2563eb"><div class="wrap">
+    <nav class="crumb"><a href="#home">All levels</a> › <span>Final Project</span></nav>
+    <p class="kicker">${ICO.zap}<span>FINAL PROJECT · OPEN CAPSTONE (NO LOCK!)</span></p>
+    <h1 tabindex="-1" id="lt">Final Project: Train Your Own Mini-AI</h1>
+    <p class="q">Draw pixel shapes to teach a real in-browser AI classifier! Test it live, inspect its X-Ray pixel brain, test dataset bias, and export your model as real Python code.</p>
+  </div></div>
+  <div class="band"><div class="wrap">
+    <div class="fp-grid">
+      <div class="fp-panel">
+        <div class="row" style="justify-content:space-between;margin-bottom:6px">
+          <h2 style="margin:0;font-size:24px">1. Draw &amp; Teach</h2>
+          <div class="row" style="gap:6px">
+            <button type="button" class="chip-btn" id="fpDemoClean">Load Clean Demo</button>
+            <button type="button" class="chip-btn" id="fpDemoBias">Load Biased Demo</button>
+          </div>
+        </div>
+        <p style="font-size:14.5px;color:var(--muted);margin-bottom:8px">Click or drag on the 8×8 pad below. Then click a <b>+ Train</b> button to add it to a class—or just draw to test your AI live!</p>
+        <div class="fp-pad" id="fpPad" aria-label="8 by 8 pixel drawing pad"></div>
+        <div class="row" style="justify-content:center;gap:8px;margin-top:8px">
+          <button type="button" class="chip-btn" id="fpMode">Mode: Draw</button>
+          <button type="button" class="chip-btn" id="fpClear">Clear Pad</button>
+          <button type="button" class="chip-btn" id="fpTestSmile">Sample: Smile</button>
+          <button type="button" class="chip-btn" id="fpTestStar">Sample: Star</button>
+          <button type="button" class="chip-btn" id="fpTestRocket">Sample: Rocket</button>
+        </div>
+        <div class="fp-classes" id="fpClasses"></div>
+        <div id="fpBalance" style="margin-top:12px"></div>
+      </div>
+
+      <div class="fp-panel">
+        <div class="row" style="justify-content:space-between;margin-bottom:10px">
+          <h2 style="margin:0;font-size:24px">2. Live AI Prediction</h2>
+          <button type="button" class="gold" id="fpXrayBtn" aria-pressed="false">${ICO.eye}<span>AI X-Ray Vision</span></button>
+        </div>
+        <div id="fpVerdict" style="padding:14px;border-radius:12px;border:2.5px solid var(--border);background:var(--soft);margin-bottom:14px"></div>
+        <div id="fpBars"></div>
+        <div id="fpXrayWrap" hidden style="margin-top:14px;padding-top:14px;border-top:2px dashed var(--border)">
+          <b style="font:700 12px 'Silkscreen',monospace;color:var(--sky)">LEARNED PIXEL HEATMAPS (HOW YOUR AI SEES EACH CLASS)</b>
+          <div class="fp-xray-grid" id="fpHeat"></div>
+          <div class="fp-matrix" id="fpMat"></div>
+        </div>
+        <div style="margin-top:16px;padding-top:14px;border-top:2px dashed var(--border)">
+          <b style="display:block;margin-bottom:8px">Capstone Missions (+200 XP Total)</b>
+          <ul class="ag-list" id="fpMissions"></ul>
+          <div class="row" style="margin-top:12px">
+            <button type="button" class="pri" id="fpExportPy">${ICO.download}<span>Download My AI (mini_ai.py)</span></button>
+            <button type="button" id="fpResetAll">Reset Training Data</button>
+          </div>
+          <p class="fb" id="fpStatus" aria-live="polite" style="margin:8px 0 0"></p>
+        </div>
+      </div>
+    </div>
+  </div></div>
+  <div class="band"><div class="wrap nav"><a class="btn" href="#home">${ICO.arrowL}<span>Back to Home</span></a><a class="btn gold" href="#trophies">${ICO.awardSm}<span>View XP &amp; Trophy Case</span>${ICO.arrowR}</a></div></div>`;
+
+  const pad=$('#fpPad');
+  for(let i=0;i<64;i++){
+    const b=document.createElement('button');b.type='button';b.className='fp-cell';b.dataset.i=i;
+    pad.appendChild(b);
+  }
+  const shiftVec=(v,dx,dy)=>{
+    const out=Array(64).fill(0);
+    for(let y=0;y<8;y++)for(let x=0;x<8;x++){
+      const sx=x-dx,sy=y-dy;
+      if(sx>=0&&sx<8&&sy>=0&&sy<8)out[y*8+x]=v[sy*8+sx];
+    }
+    return out;
+  };
+  const cosine=(a,b)=>{
+    let dot=0,na=0,nb=0;
+    for(let i=0;i<64;i++){dot+=a[i]*b[i];na+=a[i]*a[i];nb+=b[i]*b[i]}
+    return (na&&nb)?dot/(Math.sqrt(na)*Math.sqrt(nb)):0;
+  };
+  const bestShiftSim=(v,tpl)=>{
+    let best=0;
+    for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){
+      const s=cosine(shiftVec(v,dx,dy),tpl);
+      if(s>best)best=s;
+    }
+    return best;
+  };
+  const avgVec=samples=>{
+    const a=Array(64).fill(0);
+    if(!samples.length)return a;
+    samples.forEach(s=>{for(let i=0;i<64;i++)a[i]+=s[i]});
+    return a.map(x=>x/samples.length);
+  };
+  const predict=vec=>{
+    const ink=vec.reduce((a,b)=>a+b,0);
+    if(!ink)return null;
+    const raw=classes.map(c=>{
+      if(!c.samples.length)return 0;
+      const cent=avgVec(c.samples);
+      const centSim=bestShiftSim(vec,cent);
+      let nn=0;
+      c.samples.forEach(s=>{const v=bestShiftSim(vec,s);if(v>nn)nn=v});
+      return (centSim*0.55+nn*0.45);
+    });
+    const maxR=Math.max(...raw);
+    if(maxR<=0)return null;
+    const exps=raw.map((r,idx)=>classes[idx].samples.length?Math.exp((r-maxR)*6.5):0);
+    const sum=exps.reduce((a,b)=>a+b,0)||1;
+    return classes.map((c,i)=>({name:c.name,color:c.color,pct:Math.round((exps[i]/sum)*100),sim:raw[i],count:c.samples.length}));
+  };
+  const miniSvg=(vec,color)=>`<svg viewBox="0 0 8 8" width="26" height="26" shape-rendering="crispEdges">${vec.map((v,i)=>v?`<rect x="${i%8}" y="${Math.floor(i/8)}" width="1" height="1" fill="${color}"/>`:'').join('')}</svg>`;
+
+  function renderPad(){
+    pad.querySelectorAll('.fp-cell').forEach((el,i)=>el.classList.toggle('on',!!grid[i]));
+  }
+  function renderPrediction(){
+    const preds=predict(grid);
+    const verd=$('#fpVerdict'),bars=$('#fpBars');
+    const trainedClasses=classes.filter(c=>c.samples.length>0).length;
+    if(!preds){
+      verd.innerHTML=`<div style="font:700 12px 'Silkscreen',monospace;color:var(--muted)">WAITING FOR INPUT</div><div style="font:800 20px 'Baloo 2',sans-serif;margin-top:2px">${trainedClasses<2?'Add examples to at least 2 classes, then draw!':'Draw a shape on the 8×8 pad to test your Mini-AI!'}</div>`;
+      bars.innerHTML=classes.map(c=>`<div class="fp-pred-row"><div class="fp-pred-lbl"><span>${esc(c.name)}</span><span>0%</span></div><div class="fp-bar"><i style="width:0%;background:${c.color}"></i></div></div>`).join('');
+    }else{
+      const sorted=[...preds].sort((a,b)=>b.pct-a.pct);
+      const top=sorted[0];
+      const ink=grid.reduce((a,b)=>a+b,0);
+      if(ink>=4&&trainedClasses>=2&&!store.fpDone){
+        store.fpDone=1;tested=true;save();popConfetti();
+        $('#fpStatus').className='fb ok';$('#fpStatus').textContent='Capstone trained & tested! +150 XP earned!';
+      }
+      verd.innerHTML=`<div style="font:700 11.5px 'Silkscreen',monospace;color:${top.color}">AI PREDICTION (${top.pct}% CONFIDENT)</div><div style="font:800 26px/1.1 'Baloo 2',sans-serif;margin-top:3px">${esc(top.name)}</div><small style="color:var(--muted);font-weight:700">${top.pct<55?'Low confidence — try adding more varied training drawings!':'High match against your trained pixel patterns.'}</small>`;
+      bars.innerHTML=preds.map(p=>`<div class="fp-pred-row"><div class="fp-pred-lbl"><span>${esc(p.name)} <small style="color:var(--muted)">(${p.count} ex)</small></span><span>${p.pct}%</span></div><div class="fp-bar"><i style="width:${p.pct}%;background:${p.color}"></i></div></div>`).join('');
+    }
+    if(showXray){
+      $('#fpHeat').innerHTML=classes.map(c=>{
+        const avg=avgVec(c.samples);
+        const cells=avg.map((v,i)=>`<rect x="${i%8}" y="${Math.floor(i/8)}" width="1" height="1" fill="${c.color}" opacity="${v?Math.max(.18,v).toFixed(2):0.06}"/>`).join('');
+        return `<div class="fp-hm"><small>${esc(c.name)}</small><svg viewBox="0 0 8 8" style="width:100%;max-width:92px;display:block;margin:0 auto" shape-rendering="crispEdges">${cells}</svg></div>`;
+      }).join('');
+      let mat='CURRENT PAD AS 64 NUMBERS (0=OFF, 1=ON):\n';
+      for(let y=0;y<8;y++)mat+=grid.slice(y*8,y*8+8).join(' ')+'\n';
+      $('#fpMat').textContent=mat.trim();
+    }
+    renderMissions();
+  }
+  function renderMissions(){
+    const trained2=classes.filter(c=>c.samples.length>=2).length>=2;
+    const m1=trained2,m2=!!store.fpDone,m3=!!store.fpXray;
+    $('#fpMissions').innerHTML=`
+      <li class="${m1?'pass':''}"><span>1. Train 2+ classes with at least 2 drawings each</span><span class="ag-pill">${m1?'DONE ✓':'TO DO'}</span></li>
+      <li class="${m2?'pass':''}"><span>2. Draw a test shape &amp; inspect live prediction (+150 XP)</span><span class="ag-pill">${m2?'DONE ✓':'TO DO'}</span></li>
+      <li class="${m3?'pass':''}"><span>3. Open AI X-Ray Vision to see pixel numbers (+50 XP)</span><span class="ag-pill">${m3?'DONE ✓':'TO DO'}</span></li>`;
+  }
+  function renderClasses(){
+    $('#fpClasses').innerHTML=classes.map((c,ci)=>`
+      <div class="fp-cls" style="border-top:5px solid ${c.color}">
+        <div class="fp-cls-top">
+          <input type="text" data-cname="${ci}" maxlength="14" value="${esc(c.name)}" aria-label="Class ${ci+1} name">
+        </div>
+        <button type="button" class="chip-btn" data-add="${ci}" style="background:${c.color};color:#fff;border-color:#18181b">+ Train "${esc(c.name)}" (${c.samples.length})</button>
+        <div class="fp-thumbs">${c.samples.length?c.samples.map((s,si)=>`<button type="button" class="fp-th" data-del="${ci}|${si}" title="Remove example">${miniSvg(s,c.color)}</button>`).join(''):`<small style="color:var(--muted);font-weight:700">No drawings yet</small>`}</div>
+      </div>`).join('');
+    const counts=classes.map(c=>c.samples.length),maxC=Math.max(...counts),minNonZero=Math.min(...counts.filter(x=>x>0),maxC);
+    const hasEmpty=counts.some(x=>x===0),imbalanced=maxC>=3&&(maxC-minNonZero>=3||hasEmpty);
+    $('#fpBalance').innerHTML=imbalanced
+      ?`<div class="fb bad" style="margin:0;padding:10px 12px;border-radius:10px;border:2px solid var(--bad);background:var(--surface)">Bias Alert (Lesson 3): Your training data is unbalanced (${counts.join(' / ')}). Classes with fewer drawings get misclassified!</div>`
+      :`<div class="fb ok" style="margin:0;padding:10px 12px;border-radius:10px;border:2px solid var(--ok);background:var(--surface)">Balanced Dataset (${counts.join(' / ')} examples) — Fairer training data!</div>`;
+    renderPrediction();
+  }
+
+  const paintCell=el=>{
+    if(!el||!el.classList.contains('fp-cell'))return;
+    const idx=+el.dataset.i;
+    if(grid[idx]!==paintVal){grid[idx]=paintVal;renderPad();renderPrediction()}
+  };
+  pad.addEventListener('pointerdown',e=>{
+    const c=e.target.closest('.fp-cell');if(!c)return;
+    drawing=true;pad.setPointerCapture?.(e.pointerId);
+    paintCell(c);AUDIO.step();
+  });
+  pad.addEventListener('pointermove',e=>{
+    if(!drawing)return;
+    const el=document.elementFromPoint(e.clientX,e.clientY);
+    paintCell(el);
+  });
+  window.addEventListener('pointerup',()=>{drawing=false});
+
+  $('#fpMode').onclick=e=>{paintVal=paintVal?0:1;e.currentTarget.textContent=paintVal?'Mode: Draw':'Mode: Erase';AUDIO.step()};
+  $('#fpClear').onclick=()=>{grid=EMPTY();renderPad();renderPrediction();AUDIO.step()};
+  $('#fpTestSmile').onclick=()=>{grid=fromStr('00111100 01000010 10100101 10000001 10100101 10011001 01000010 00111100');renderPad();renderPrediction();AUDIO.step()};
+  $('#fpTestStar').onclick=()=>{grid=fromStr('00011000 00111100 11111111 01111110 00111100 01100110 11000011 00000000');renderPad();renderPrediction();AUDIO.step()};
+  $('#fpTestRocket').onclick=()=>{grid=fromStr('00011000 00111100 00111100 00111100 01111110 11111111 00100100 00100100');renderPad();renderPrediction();AUDIO.step()};
+  $('#fpDemoClean').onclick=()=>{classes=JSON.parse(JSON.stringify(DEMOS.clean));saveFp();renderClasses();AUDIO.good();$('#fpStatus').className='fb ok';$('#fpStatus').textContent='Loaded balanced 3-class demo dataset!'};
+  $('#fpDemoBias').onclick=()=>{classes=JSON.parse(JSON.stringify(DEMOS.biased));saveFp();renderClasses();AUDIO.bad();$('#fpStatus').className='fb bad';$('#fpStatus').textContent='Loaded BIASED dataset (6 Smiles, 1 Star, 0 Rockets) — try drawing a Rocket!'};
+  $('#fpResetAll').onclick=()=>{classes=classes.map((c,i)=>({name:c.name,color:COLORS[i],samples:[]}));grid=EMPTY();saveFp();renderPad();renderClasses();AUDIO.step()};
+  $('#fpXrayBtn').onclick=e=>{
+    showXray=!showXray;
+    e.currentTarget.setAttribute('aria-pressed',showXray);
+    $('#fpXrayWrap').hidden=!showXray;
+    if(showXray&&!store.fpXray){store.fpXray=1;save();AUDIO.good()}else AUDIO.step();
+    renderPrediction();
+  };
+  $('#fpExportPy').onclick=()=>{
+    const tplObj={};
+    classes.forEach(c=>{tplObj[c.name]=avgVec(c.samples).map(v=>+v.toFixed(2))});
+    const pyCode=`# My Trained Mini-AI (Exported from AI Exploration Final Project)\nimport math\n\n# Average 8x8 pixel templates learned from your drawings:\nMODEL = ${JSON.stringify(tplObj,null,2)}\n\ndef cosine_sim(a, b):\n    dot = sum(x * y for x, y in zip(a, b))\n    na = math.sqrt(sum(x * x for x in a))\n    nb = math.sqrt(sum(y * y for y in b))\n    return dot / (na * nb) if na and nb else 0.0\n\ndef predict(pixels_64):\n    scores = {name: round(cosine_sim(pixels_64, tpl) * 100, 1) for name, tpl in MODEL.items()}\n    best = max(scores, key=scores.get)\n    return best, scores\n\nif __name__ == "__main__":\n    sample = ${JSON.stringify(grid.reduce((a,b)=>a+b,0)?grid:classes[0].samples[0]||EMPTY())}\n    label, scores = predict(sample)\n    print("Predicted class:", label)\n    print("Similarity scores:", scores)\n`;
+    const blob=new Blob([pyCode],{type:'text/x-python;charset=utf-8'});
+    const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='my_mini_ai.py';a.click();
+    AUDIO.win();$('#fpStatus').className='fb ok';$('#fpStatus').textContent='Downloaded my_mini_ai.py with your trained pixel weights!';
+  };
+
+  $('#fpClasses').addEventListener('input',e=>{
+    const inp=e.target.closest('[data-cname]');if(!inp)return;
+    classes[+inp.dataset.cname].name=inp.value||'Class';saveFp();renderPrediction();
+  });
+  $('#fpClasses').addEventListener('click',e=>{
+    const add=e.target.closest('[data-add]');
+    if(add){
+      if(!grid.reduce((a,b)=>a+b,0)){AUDIO.bad();$('#fpStatus').className='fb bad';$('#fpStatus').textContent='Draw something on the 8×8 pad first!';return}
+      const ci=+add.dataset.add;
+      if(classes[ci].samples.length>=12){AUDIO.bad();$('#fpStatus').className='fb bad';$('#fpStatus').textContent='Max 12 examples per class — click any thumbnail to remove one.';return}
+      classes[ci].samples.push([...grid]);saveFp();AUDIO.good();
+      grid=EMPTY();renderPad();renderClasses();
+      $('#fpStatus').className='fb ok';$('#fpStatus').textContent=`Added training drawing to "${classes[ci].name}"!`;
+      return;
+    }
+    const del=e.target.closest('[data-del]');
+    if(del){const [ci,si]=del.dataset.del.split('|').map(Number);classes[ci].samples.splice(si,1);saveFp();AUDIO.step();renderClasses()}
+  });
+
+  renderPad();renderClasses();
 }
 const PY=[{"t": "Rule Bot", "build": "A chatbot that answers set phrases", "idea": "Following rules is not the same as learning", "py": "if/else, dictionaries", "inputs": "hello\nwhat is AI?\nhow old are you\nbye", "p": "Many early chatbots were not AI at all. They followed rules that a person wrote: if someone says \"hello\", reply \"Hi there!\". In this session you build a Rule Bot using a Python dictionary, which is like a mini phrase book that matches each message to a reply. Rule Bot answers perfectly when you type exactly what it expects, but it gets stuck as soon as you say something new, like \"hey\" instead of \"hello\". That is the big idea: a bot that only follows rules cannot learn. Real AI chatbots learn patterns from millions of examples, which is why they can answer things nobody wrote a rule for.", "steps": ["Press Run. The Inputs box types messages for you, one per line, so Rule Bot gets \"hello\", \"what is AI?\" and more.", "Read the dictionary called replies. Each line is a key (what you type) and a value (what the bot says).", "Add 3 new rules of your own, like \"what is your name\". Remember the comma at the end of each line!", "Change the Inputs box to test your new rules. Then try a message with no rule. What happens?"], "ch": ["Make Rule Bot answer both \"hi\" and \"hey\" with the same reply.", "Count how many messages the bot could not answer, and print the number at the end.", "Could you write enough rules to answer everything? Why not?"], "think": "Rule Bot never gets smarter, no matter how many times you chat. How is that different from AI that learns from examples?", "code": "# Rule Bot: a chatbot that answers set phrases\nreplies = {\n    \"hello\": \"Hi there! I'm Rule Bot.\",\n    \"how are you\": \"I'm just code, but I'm running great!\",\n    \"what is ai\": \"AI is a program that learns patterns from examples.\",\n    \"tell me a joke\": \"Why did the robot go on holiday? It needed to recharge!\",\n    \"bye\": \"Goodbye! Thanks for chatting.\",\n}\n\nprint(\"Rule Bot is ready. Type 'bye' to stop.\")\nwhile True:\n    message = input(\"You: \").lower().strip(\"?!. \")\n    if message in replies:\n        print(\"Rule Bot:\", replies[message])\n    else:\n        print(\"Rule Bot: Sorry, I don't have a rule for that.\")\n    if message == \"bye\":\n        break\n"}, {"t": "Mood Detector", "build": "A mood detector that counts happy and sad words", "idea": "AI can miss jokes and sarcasm", "py": "lists, loops", "inputs": "I love this fun game", "p": "Some AI tools try to guess how people feel from their words. This is called sentiment analysis. In this session you build a Mood Detector. It keeps a list of happy words and a list of sad words, then uses a loop to look at each word you type and count them. More happy words means a happy mood. It works surprisingly well, until someone uses a joke or sarcasm. Try \"Oh great, I lost my homework. Awesome.\" The detector says HAPPY, because it counts words without understanding what they mean. Real AI makes the same kind of mistake, which is why people should check what AI decides about feelings.", "steps": ["Press Run with \"I love this fun game\". The detector should say HAPPY.", "Find the two lists. Add 3 more happy words and 3 more sad words.", "Look at the for loop. It checks every word, one at a time, and adds 1 to a counter.", "Now type: Oh great, I lost my homework. Awesome. Does the detector get it right?"], "ch": ["Add an \"angry\" list and a third mood.", "Make words like \"not happy\" count as sad. (Hint: check the word before.)", "Write 3 sentences that fool your detector, then improve it to catch one."], "think": "Why is sarcasm so hard for a computer? What would it need to learn to understand jokes?", "code": "# Mood Detector: counts happy and sad words\nhappy_words = [\"happy\", \"great\", \"love\", \"fun\", \"awesome\", \"good\", \"yay\"]\nsad_words = [\"sad\", \"bad\", \"hate\", \"boring\", \"awful\", \"cry\", \"tired\"]\n\nsentence = input(\"Type a sentence: \").lower()\nwords = sentence.split()\n\nhappy = 0\nsad = 0\nfor word in words:\n    word = word.strip(\".,!?\")\n    if word in happy_words:\n        happy = happy + 1\n    if word in sad_words:\n        sad = sad + 1\n\nprint(\"Happy words:\", happy, \"| Sad words:\", sad)\nif happy > sad:\n    print(\"Mood: HAPPY :)\")\nelif sad > happy:\n    print(\"Mood: SAD :(\")\nelse:\n    print(\"Mood: NOT SURE :|\")\n"}, {"t": "Next-Word Guesser", "build": "A next-word guesser trained on your own story", "idea": "Chatbots predict the next word from examples", "py": "dictionaries, random", "inputs": "the", "p": "Chatbots like the ones you may have heard of write by guessing the next word, again and again. They learned which words usually come next from huge amounts of text. In this session you build a tiny version. Your program reads a short story, then builds a dictionary that remembers every word that came after each word. To write, it picks a start word and uses random.choice to pick a likely next word, over and over. The sentences can be funny and strange, because the bot only knows the patterns in your story. Change the story and the bot changes too. That is training data in action!", "steps": ["Press Run. The bot learns from the story, then writes a sentence starting with \"the\".", "Run it a few more times. Why is the sentence different each time?", "Replace the story with your own, at least 5 sentences long. Keep the full stops.", "Change the start word in the Inputs box and run again."], "ch": ["Make the bot write 3 sentences instead of 1.", "Paste in a story twice as long. Do the sentences get better?", "Find a start word that makes the bot stop straight away. Why does that happen?"], "think": "Your bot only knows words from your story. What does that tell you about where a chatbot’s knowledge comes from?", "code": "# Next-Word Guesser: learns from your own story\nimport random\n\nstory = \"\"\"the dragon ate the pizza. the dragon was happy.\nthe robot ate the cake. the robot was sleepy. the dragon flew home.\"\"\"\n\nwords = story.lower().replace(\".\", \" .\").split()\n\n# Learn: for each word, remember the words that came next\nnext_words = {}\nfor i in range(len(words) - 1):\n    word = words[i]\n    after = words[i + 1]\n    if word not in next_words:\n        next_words[word] = []\n    next_words[word].append(after)\n\nprint(\"After 'the', the bot has seen:\", next_words[\"the\"])\n\n# Guess: start with a word and keep predicting the next one\nword = input(\"Start word: \").lower()\nsentence = [word]\nfor step in range(12):\n    if word not in next_words:\n        print(\"(The bot never saw a word after '\" + word + \"')\")\n        break\n    word = random.choice(next_words[word])\n    sentence.append(word)\n    if word == \".\":\n        break\n\nprint(\"Bot's sentence:\", \" \".join(sentence))\n"}, {"t": "Habit Learner", "build": "A rock paper scissors bot that learns your habits", "idea": "More examples can mean better guesses", "py": "counting with dictionaries, loops", "inputs": "rock\nrock\nrock\nrock\nrock\nrock\nrock\npaper\nrock\nrock", "p": "This bot learns! Every time you play, it counts which move you chose. Before each round, it guesses your favourite move so far and plays the move that beats it. At first it has no examples, so it guesses randomly. After a few rounds it has more examples, and its guesses get better, especially if you have a habit like picking rock a lot. This is the same idea as Lesson 6 and the whole course: AI gets better with more examples, and the person who builds it decides what it learns. Try being unpredictable and see if you can beat it.", "steps": ["Press Run. The Inputs box plays rock almost every time. Who wins?", "Look at the counts dictionary. It adds 1 each time you play a move.", "Find the line with max(counts, key=counts.get). That is the bot’s guess.", "Change the Inputs to a random mix of moves. Can you beat the bot now?"], "ch": ["Make the game last 20 rounds.", "Make the bot remember your LAST move instead of your most common one. Which bot is better?", "Print the bot’s guess each round so players can see it thinking."], "think": "The bot only gets smart about you because you gave it examples. What examples do apps collect about you, and should they ask first?", "code": "# Rock Paper Scissors Bot that learns your habits\nimport random\n\nbeats = {\"rock\": \"paper\", \"paper\": \"scissors\", \"scissors\": \"rock\"}\ncounts = {\"rock\": 0, \"paper\": 0, \"scissors\": 0}\nscore = {\"you\": 0, \"bot\": 0}\n\nfor round_number in range(1, 11):\n    # The bot guesses your most common move so far, then plays what beats it\n    if max(counts.values()) == 0:\n        guess = random.choice(list(counts))\n    else:\n        guess = max(counts, key=counts.get)\n    bot = beats[guess]\n\n    you = input(\"Round \" + str(round_number) + \": rock, paper or scissors? \").lower().strip()\n    if you not in beats:\n        print(\"Please type rock, paper or scissors.\")\n        continue\n    counts[you] = counts[you] + 1\n\n    print(\"  Bot played\", bot)\n    if you == bot:\n        print(\"  Tie!\")\n    elif beats[you] == bot:\n        print(\"  Bot wins!\")\n        score[\"bot\"] = score[\"bot\"] + 1\n    else:\n        print(\"  You win!\")\n        score[\"you\"] = score[\"you\"] + 1\n\nprint(\"Final score:\", score)\nprint(\"What the bot learned about you:\", counts)\n"}, {"t": "Fix the AI’s Bug", "build": "A fix-the-bug challenge using code an AI wrote", "idea": "AI code can be wrong, so test it", "py": "reading and testing code", "inputs": "", "p": "AI can write code, and it often looks right. But AI code can have mistakes, just like AI answers can. Programmers use tests to check: small lines of code that should print True if everything works. In this challenge, an AI wrote code to average quiz scores and give a grade. It has 3 bugs. Run it and look at which tests say False. Then read the code line by line, like a detective, and fix each bug. This is Stop, Check, Decide for code: never trust code just because a computer wrote it.", "steps": ["Press Run. Three tests print False. Each one points to a bug.", "Read the average function. Is total adding up all the scores?", "Is the answer being changed after it is worked out?", "Read grade. Should a score of exactly 70 get a C? Fix it, run again, and repeat until all four tests print True."], "ch": ["Write 2 more tests of your own, like grade(85) == \"B\".", "What should average([]) do? Run it and see what happens, then make it safer.", "Ask: if you had not run the tests, would you have spotted every bug?"], "think": "Why is it important to test code from an AI, even when it looks finished?", "hint": "Bug 1: total = s should be total = total + s. Bug 2: remove the + 1. Bug 3: avg > 70 should be avg >= 70.", "code": "# An AI wrote this code to average quiz scores and give a grade.\n# It has 3 bugs! Run it, read it, and fix it.\n# When every test prints True, you have fixed them all.\n\ndef average(scores):\n    total = 0\n    for s in scores:\n        total = s\n    return total / len(scores) + 1\n\ndef grade(avg):\n    if avg >= 90:\n        return \"A\"\n    elif avg >= 80:\n        return \"B\"\n    elif avg > 70:\n        return \"C\"\n    else:\n        return \"Keep practising\"\n\n# Tests\nprint(\"Test 1:\", average([80, 90, 100]) == 90)\nprint(\"Test 2:\", average([70, 70]) == 70)\nprint(\"Test 3:\", grade(95) == \"A\")\nprint(\"Test 4:\", grade(70) == \"C\")\n"}, {"t": "Demo Day Bot", "build": "Your own bot, shown at a demo day", "idea": "Explaining how your bot works", "py": "everything so far", "inputs": "hello\nI feel tired and bored\nbye", "p": "It is demo day! Build your own bot using everything from Sessions 1 to 5, then show it to the group. The starter bot mixes rules from Session 1 with mood words from Session 2 to suggest a library book. Change its name, its job, its rules and its words to make it yours. Then the most important part: explain how it works. Does it follow rules, or does it learn from examples? What mistakes does it make? How did you test it? Being able to explain your AI clearly and honestly is what responsible AI builders do.", "steps": ["Run the starter bot, then change bot_name and job.", "Add at least 3 rules and 4 more mood words.", "Test it with tricky messages and write down one mistake it makes.", "Fill in the Demo Day card below and practise explaining your bot in 1 minute."], "ch": ["Add the next-word guesser from Session 3 so your bot can tell a short story.", "Make your bot learn something from the user, like their favourite book type.", "Add a line that tells users \"I am a bot and I can make mistakes.\""], "think": "What would you tell someone who thinks your bot is really thinking?", "demo": true, "code": "# My Demo Day Bot: change everything to make it yours!\n\n# 1. Name your bot and give it a job\nbot_name = \"Buddy\"\njob = \"suggest a library book for your mood\"\n\n# 2. Rules (Session 1)\nreplies = {\n    \"hello\": \"Hi! I'm \" + bot_name + \". I \" + job + \".\",\n    \"help\": \"Tell me how you feel today, like 'I feel happy'.\",\n}\n\n# 3. Mood words (Session 2)\nhappy_words = [\"happy\", \"excited\", \"good\", \"great\"]\nsad_words = [\"sad\", \"tired\", \"bored\", \"bad\"]\nbooks = {\n    \"happy\": \"a funny comic book\",\n    \"sad\": \"a cosy animal story\",\n    \"unsure\": \"a mystery book\",\n}\n\nprint(bot_name + \": Say hello, or tell me how you feel! Type 'bye' to stop.\")\nwhile True:\n    text = input(\"You: \").lower().strip(\"?!. \")\n    if text == \"bye\":\n        print(bot_name + \": Bye! Happy reading!\")\n        break\n    if text in replies:\n        print(bot_name + \":\", replies[text])\n        continue\n    happy = 0\n    sad = 0\n    for word in text.split():\n        if word in happy_words:\n            happy = happy + 1\n        if word in sad_words:\n            sad = sad + 1\n    if happy > sad:\n        mood = \"happy\"\n    elif sad > happy:\n        mood = \"sad\"\n    else:\n        mood = \"unsure\"\n    print(bot_name + \": You seem \" + mood + \". Try \" + books[mood] + \"!\")\n"}];
 /* ---------- Python lab: runs in the browser with Skulpt (a Python made of JavaScript) ---------- */
@@ -2915,6 +3481,14 @@ function pyHome(){
     </div>
     ${u2Done?`<a class="btn pri" href="#unit-2-finish">${ICO.awardSm}<span>CLAIM CERTIFICATE &amp; FEEDBACK</span></a>`:`<span class="btn locked-btn">${ICO.lock}<span>${pr.pyDone}/6 BOTS DONE</span></span>`}
   </div>
+  <div class="fp-banner">
+    <div>
+      <span class="fp-open-pill">${ICO.zap}<span>FINAL PROJECT · OPEN ANYTIME (NO LOCK)</span></span>
+      <h2>Final Project: Train Your Own Mini-AI</h2>
+      <p>Draw your own 8×8 pixel shapes, teach a real machine-learning model right in your browser, uncover training bias with AI X-Ray Vision, and download your trained AI as real Python code!</p>
+    </div>
+    <a class="btn gold" href="#final-project">${ICO.play}<span>OPEN FINAL PROJECT</span></a>
+  </div>
 </div></div>`}
 const PYSK="# imports\n\n# variables\n\n# code to run\n";
 const PYSTEPS={"1": [{"t": "Say hello", "x": ["Every bot starts by saying something. In Python, `print()` shows words on the screen.", "Type this under `# code to run`:"], "add": "print(\"Rule Bot is ready.\")", "full": "# imports\n\n# variables\n\n# code to run\nprint(\"Rule Bot is ready.\")\n", "tip": "Words inside quotes are called a string. Don't forget both quote marks and both brackets.", "out": "Rule Bot is ready."}, {"t": "Listen to the user", "x": ["A chatbot needs to read what you type. `input()` waits for an answer and stores it in a variable.", "Add these two lines under your print line:"], "add": "message = input(\"You: \")\nprint(\"You said:\", message)", "full": "# imports\n\n# variables\n\n# code to run\nprint(\"Rule Bot is ready.\")\nmessage = input(\"You: \")\nprint(\"You said:\", message)\n", "inp": "hello", "tip": "The Inputs box under the output is what the user \"types\". Each line is one answer.", "out": "Rule Bot is ready.\nYou: hello\nYou said: hello"}, {"t": "Make your first rule", "x": ["A rule says: IF the message is this, THEN reply with that. Otherwise (`else`), say sorry.", "Replace the `print(\"You said:\"...)` line with this:"], "add": "if message == \"hello\":\n    print(\"Rule Bot: Hi there!\")\nelse:\n    print(\"Rule Bot: Sorry, I don't have a rule for that.\")", "full": "# imports\n\n# variables\n\n# code to run\nprint(\"Rule Bot is ready.\")\nmessage = input(\"You: \")\nif message == \"hello\":\n    print(\"Rule Bot: Hi there!\")\nelse:\n    print(\"Rule Bot: Sorry, I don't have a rule for that.\")\n", "inp": "hello", "tip": "The lines under if and else must start with 4 spaces. Press Tab to add them. Then change the Inputs box to \"hi\" and run again. What happens?", "out": "Rule Bot is ready.\nYou: hello\nRule Bot: Hi there!"}, {"t": "Store many rules in a dictionary", "x": ["Writing an `if` for every message takes forever. A dictionary is like a phrase book: each key (what you type) has a value (the bot's reply).", "Add this under `# variables`:"], "add": "replies = {\n    \"hello\": \"Hi there! I'm Rule Bot.\",\n    \"how are you\": \"I'm just code, but I'm running great!\",\n    \"what is ai\": \"AI is a program that learns patterns from examples.\",\n    \"bye\": \"Goodbye! Thanks for chatting.\",\n}", "add2": ["Then change your `if` so it looks the message up in the dictionary:", "if message in replies:\n    print(\"Rule Bot:\", replies[message])\nelse:\n    print(\"Rule Bot: Sorry, I don't have a rule for that.\")"], "full": "# imports\n\n# variables\nreplies = {\n    \"hello\": \"Hi there! I'm Rule Bot.\",\n    \"how are you\": \"I'm just code, but I'm running great!\",\n    \"what is ai\": \"AI is a program that learns patterns from examples.\",\n    \"bye\": \"Goodbye! Thanks for chatting.\",\n}\n\n# code to run\nprint(\"Rule Bot is ready.\")\nmessage = input(\"You: \")\nif message in replies:\n    print(\"Rule Bot:\", replies[message])\nelse:\n    print(\"Rule Bot: Sorry, I don't have a rule for that.\")\n", "inp": "how are you", "tip": "Every line inside the { } ends with a comma.", "out": "Rule Bot is ready.\nYou: how are you\nRule Bot: I'm just code, but I'm running great!"}, {"t": "Ignore capitals and question marks", "x": ["Try typing `What is AI?` in the Inputs box. The bot gets stuck because \"What is AI?\" is not exactly \"what is ai\". Rules are very picky!", "Change your input line to clean up the message:"], "add": "message = input(\"You: \").lower().strip(\"?!. \")", "full": "# imports\n\n# variables\nreplies = {\n    \"hello\": \"Hi there! I'm Rule Bot.\",\n    \"how are you\": \"I'm just code, but I'm running great!\",\n    \"what is ai\": \"AI is a program that learns patterns from examples.\",\n    \"bye\": \"Goodbye! Thanks for chatting.\",\n}\n\n# code to run\nprint(\"Rule Bot is ready.\")\nmessage = input(\"You: \").lower().strip(\"?!. \")\nif message in replies:\n    print(\"Rule Bot:\", replies[message])\nelse:\n    print(\"Rule Bot: Sorry, I don't have a rule for that.\")\n", "inp": "What is AI?", "tip": "lower() turns capitals into small letters. strip() removes ? ! . and spaces from the ends.", "out": "Rule Bot is ready.\nYou: What is AI?\nRule Bot: AI is a program that learns patterns from examples."}, {"t": "Keep chatting with a loop", "x": ["Right now the bot answers once and stops. A `while True:` loop repeats forever, and `break` stops it when you say bye.", "Change the code under `# code to run` so it looks like this (notice the extra indent):"], "add": "print(\"Rule Bot is ready. Type 'bye' to stop.\")\nwhile True:\n    message = input(\"You: \").lower().strip(\"?!. \")\n    if message in replies:\n        print(\"Rule Bot:\", replies[message])\n    else:\n        print(\"Rule Bot: Sorry, I don't have a rule for that.\")\n    if message == \"bye\":\n        break", "full": "# imports\n\n# variables\nreplies = {\n    \"hello\": \"Hi there! I'm Rule Bot.\",\n    \"how are you\": \"I'm just code, but I'm running great!\",\n    \"what is ai\": \"AI is a program that learns patterns from examples.\",\n    \"bye\": \"Goodbye! Thanks for chatting.\",\n}\n\n# code to run\nprint(\"Rule Bot is ready. Type 'bye' to stop.\")\nwhile True:\n    message = input(\"You: \").lower().strip(\"?!. \")\n    if message in replies:\n        print(\"Rule Bot:\", replies[message])\n    else:\n        print(\"Rule Bot: Sorry, I don't have a rule for that.\")\n    if message == \"bye\":\n        break\n", "inp": "hello\nWhat is AI?\nhow old are you\nbye", "tip": "Everything inside the loop is indented by 4 spaces. The if inside it gets 8.", "out": "Rule Bot is ready. Type 'bye' to stop.\nYou: hello\nRule Bot: Hi there! I'm Rule Bot.\nYou: What is AI?\nRule Bot: AI is a program that learns patterns from examples.\nYou: how old are you\nRule Bot: Sorry, I don't have a rule for that.\nYou: bye\nRule Bot: Goodbye! Thanks for chatting."}, {"t": "Is Rule Bot really AI?", "x": ["Add 3 new rules of your own to the dictionary, like a joke or your favourite food. Then test them.", "Now type something you never wrote a rule for. Rule Bot can't answer, because it only follows rules. It never learns. Real AI chatbots learn patterns from millions of examples instead."], "inp": "tell me a joke\nwhat is your favourite food\nbye", "full": "# imports\n\n# variables\nreplies = {\n    \"hello\": \"Hi there! I'm Rule Bot.\",\n    \"how are you\": \"I'm just code, but I'm running great!\",\n    \"what is ai\": \"AI is a program that learns patterns from examples.\",\n    \"bye\": \"Goodbye! Thanks for chatting.\",\n}\n\n# code to run\nprint(\"Rule Bot is ready. Type 'bye' to stop.\")\nwhile True:\n    message = input(\"You: \").lower().strip(\"?!. \")\n    if message in replies:\n        print(\"Rule Bot:\", replies[message])\n    else:\n        print(\"Rule Bot: Sorry, I don't have a rule for that.\")\n    if message == \"bye\":\n        break\n", "tip": "Following rules is not the same as learning.", "out": "Rule Bot is ready. Type 'bye' to stop.\nYou: tell me a joke\nRule Bot: Sorry, I don't have a rule for that.\nYou: what is your favourite food\nRule Bot: Sorry, I don't have a rule for that.\nYou: bye\nRule Bot: Goodbye! Thanks for chatting."}], "2": [{"t": "Make word lists", "x": ["A list holds many things in one variable, inside square brackets. Our detector needs a list of happy words and a list of sad words.", "Add these under `# variables`, and a print under `# code to run`:"], "add": "happy_words = [\"happy\", \"great\", \"love\", \"fun\", \"awesome\", \"good\", \"yay\"]\nsad_words = [\"sad\", \"bad\", \"hate\", \"boring\", \"awful\", \"cry\", \"tired\"]\n\nprint(happy_words)", "full": "# imports\n\n# variables\nhappy_words = [\"happy\", \"great\", \"love\", \"fun\", \"awesome\", \"good\", \"yay\"]\nsad_words = [\"sad\", \"bad\", \"hate\", \"boring\", \"awful\", \"cry\", \"tired\"]\n\n# code to run\nprint(happy_words)\n", "tip": "Each word needs its own quotes, with commas between them.", "out": "['happy', 'great', 'love', 'fun', 'awesome', 'good', 'yay']"}, {"t": "Split a sentence into words", "x": ["The detector reads a sentence. `split()` chops it into a list of words.", "Replace `print(happy_words)` with:"], "add": "sentence = input(\"Type a sentence: \").lower()\nwords = sentence.split()\nprint(words)", "full": "# imports\n\n# variables\nhappy_words = [\"happy\", \"great\", \"love\", \"fun\", \"awesome\", \"good\", \"yay\"]\nsad_words = [\"sad\", \"bad\", \"hate\", \"boring\", \"awful\", \"cry\", \"tired\"]\n\n# code to run\nsentence = input(\"Type a sentence: \").lower()\nwords = sentence.split()\nprint(words)\n", "inp": "I love this fun game", "tip": "Change the Inputs box to your own sentence and run it again.", "out": "Type a sentence: I love this fun game\n['i', 'love', 'this', 'fun', 'game']"}, {"t": "Count happy words with a loop", "x": ["A `for` loop looks at each word, one at a time. If the word is in the happy list, we add 1 to a counter.", "Replace `print(words)` with:"], "add": "happy = 0\nfor word in words:\n    if word in happy_words:\n        happy = happy + 1\nprint(\"Happy words:\", happy)", "full": "# imports\n\n# variables\nhappy_words = [\"happy\", \"great\", \"love\", \"fun\", \"awesome\", \"good\", \"yay\"]\nsad_words = [\"sad\", \"bad\", \"hate\", \"boring\", \"awful\", \"cry\", \"tired\"]\n\n# code to run\nsentence = input(\"Type a sentence: \").lower()\nwords = sentence.split()\nhappy = 0\nfor word in words:\n    if word in happy_words:\n        happy = happy + 1\nprint(\"Happy words:\", happy)\n", "inp": "I love this fun game", "tip": "happy = happy + 1 means \"take the old number and add one\".", "out": "Type a sentence: I love this fun game\nHappy words: 2"}, {"t": "Count sad words too", "x": ["Now count sad words in the same loop. We also strip off punctuation, so \"fun!\" still counts as \"fun\".", "Change your code under `# code to run` to:"], "add": "happy = 0\nsad = 0\nfor word in words:\n    word = word.strip(\".,!?\")\n    if word in happy_words:\n        happy = happy + 1\n    if word in sad_words:\n        sad = sad + 1\nprint(\"Happy words:\", happy, \"| Sad words:\", sad)", "full": "# imports\n\n# variables\nhappy_words = [\"happy\", \"great\", \"love\", \"fun\", \"awesome\", \"good\", \"yay\"]\nsad_words = [\"sad\", \"bad\", \"hate\", \"boring\", \"awful\", \"cry\", \"tired\"]\n\n# code to run\nsentence = input(\"Type a sentence: \").lower()\nwords = sentence.split()\nhappy = 0\nsad = 0\nfor word in words:\n    word = word.strip(\".,!?\")\n    if word in happy_words:\n        happy = happy + 1\n    if word in sad_words:\n        sad = sad + 1\nprint(\"Happy words:\", happy, \"| Sad words:\", sad)\n", "inp": "Today was fun but I am tired!", "tip": "Keep the sentence and words lines at the top. Only the counting part is new.", "out": "Type a sentence: Today was fun but I am tired!\nHappy words: 1 | Sad words: 1"}, {"t": "Decide the mood", "x": ["Compare the two counts. More happy words means happy, more sad words means sad, and a tie means not sure.", "Add this at the bottom:"], "add": "if happy > sad:\n    print(\"Mood: HAPPY :)\")\nelif sad > happy:\n    print(\"Mood: SAD :(\")\nelse:\n    print(\"Mood: NOT SURE :|\")", "full": "# imports\n\n# variables\nhappy_words = [\"happy\", \"great\", \"love\", \"fun\", \"awesome\", \"good\", \"yay\"]\nsad_words = [\"sad\", \"bad\", \"hate\", \"boring\", \"awful\", \"cry\", \"tired\"]\n\n# code to run\nsentence = input(\"Type a sentence: \").lower()\nwords = sentence.split()\nhappy = 0\nsad = 0\nfor word in words:\n    word = word.strip(\".,!?\")\n    if word in happy_words:\n        happy = happy + 1\n    if word in sad_words:\n        sad = sad + 1\nprint(\"Happy words:\", happy, \"| Sad words:\", sad)\nif happy > sad:\n    print(\"Mood: HAPPY :)\")\nelif sad > happy:\n    print(\"Mood: SAD :(\")\nelse:\n    print(\"Mood: NOT SURE :|\")\n", "inp": "I love this fun game", "tip": "elif means \"else if\". Python checks each one in order.", "out": "Type a sentence: I love this fun game\nHappy words: 2 | Sad words: 0\nMood: HAPPY :)"}, {"t": "Can you trick it?", "x": ["Try this sarcastic sentence in the Inputs box: `Yay, I love doing homework all weekend`. A person can tell it's a joke. Does your detector?", "It says HAPPY, because it only counts words. It can't hear your tone. Real AI can miss jokes and sarcasm too!", "Add 3 more words to each list, then try to fool your detector again."], "inp": "Yay, I love doing homework all weekend", "full": "# imports\n\n# variables\nhappy_words = [\"happy\", \"great\", \"love\", \"fun\", \"awesome\", \"good\", \"yay\"]\nsad_words = [\"sad\", \"bad\", \"hate\", \"boring\", \"awful\", \"cry\", \"tired\"]\n\n# code to run\nsentence = input(\"Type a sentence: \").lower()\nwords = sentence.split()\nhappy = 0\nsad = 0\nfor word in words:\n    word = word.strip(\".,!?\")\n    if word in happy_words:\n        happy = happy + 1\n    if word in sad_words:\n        sad = sad + 1\nprint(\"Happy words:\", happy, \"| Sad words:\", sad)\nif happy > sad:\n    print(\"Mood: HAPPY :)\")\nelif sad > happy:\n    print(\"Mood: SAD :(\")\nelse:\n    print(\"Mood: NOT SURE :|\")\n", "tip": "AI can miss jokes and sarcasm.", "out": "Type a sentence: Yay, I love doing homework all weekend\nHappy words: 2 | Sad words: 0\nMood: HAPPY :)"}], "3": [{"t": "Write a tiny story", "x": ["Our bot will learn from a story. Three quote marks let a string go over more than one line.", "Add this under `# variables`, and print it under `# code to run`:"], "add": "story = \"\"\"the dragon ate the pizza. the dragon was happy.\nthe robot ate the cake. the robot was sleepy. the dragon flew home.\"\"\"\n\nprint(story)", "full": "# imports\n\n# variables\nstory = \"\"\"the dragon ate the pizza. the dragon was happy.\nthe robot ate the cake. the robot was sleepy. the dragon flew home.\"\"\"\n\n# code to run\nprint(story)\n", "tip": "Keep the story short for now. You will write your own later.", "out": "the dragon ate the pizza. the dragon was happy.\nthe robot ate the cake. the robot was sleepy. the dragon flew home."}, {"t": "Turn the story into words", "x": ["We split the story into a list of words. We put a space before each full stop so \".\" becomes its own word. That tells the bot where a sentence ends.", "Replace `print(story)` with:"], "add": "words = story.lower().replace(\".\", \" .\").split()\nprint(words)", "full": "# imports\n\n# variables\nstory = \"\"\"the dragon ate the pizza. the dragon was happy.\nthe robot ate the cake. the robot was sleepy. the dragon flew home.\"\"\"\n\n# code to run\nwords = story.lower().replace(\".\", \" .\").split()\nprint(words)\n", "tip": "These are the examples the bot will learn from.", "out": "['the', 'dragon', 'ate', 'the', 'pizza', '.', 'the', 'dragon', 'was', 'happy', '.', 'the', 'robot', 'ate', 'the', 'cake', '.', 'the', 'robot', 'was', 'sleepy', '.', 'the', 'dragon', 'flew', 'home', '.']"}, {"t": "Learn which word comes next", "x": ["This is the training! For every word, the bot writes down the word that came after it. It stores these in a dictionary of lists.", "Replace `print(words)` with:"], "add": "next_words = {}\nfor i in range(len(words) - 1):\n    word = words[i]\n    after = words[i + 1]\n    if word not in next_words:\n        next_words[word] = []\n    next_words[word].append(after)\n\nprint(\"After the:\", next_words[\"the\"])", "full": "# imports\n\n# variables\nstory = \"\"\"the dragon ate the pizza. the dragon was happy.\nthe robot ate the cake. the robot was sleepy. the dragon flew home.\"\"\"\n\n# code to run\nwords = story.lower().replace(\".\", \" .\").split()\nnext_words = {}\nfor i in range(len(words) - 1):\n    word = words[i]\n    after = words[i + 1]\n    if word not in next_words:\n        next_words[word] = []\n    next_words[word].append(after)\n\nprint(\"After the:\", next_words[\"the\"])\n", "tip": "Look at the output: \"dragon\" shows up 3 times after \"the\", so the bot will guess it more often.", "out": "After the: ['dragon', 'pizza', 'dragon', 'robot', 'cake', 'robot', 'dragon']"}, {"t": "Guess the next word", "x": ["Now the bot can predict. `random.choice()` picks one word from the list. Words seen more often are more likely to be picked.", "Add `import random` under `# imports`. Then add this at the bottom:"], "add": "word = \"the\"\nprint(\"Next word guess:\", random.choice(next_words[word]))", "full": "# imports\nimport random\n\n# variables\nstory = \"\"\"the dragon ate the pizza. the dragon was happy.\nthe robot ate the cake. the robot was sleepy. the dragon flew home.\"\"\"\n\n# code to run\nwords = story.lower().replace(\".\", \" .\").split()\nnext_words = {}\nfor i in range(len(words) - 1):\n    word = words[i]\n    after = words[i + 1]\n    if word not in next_words:\n        next_words[word] = []\n    next_words[word].append(after)\n\nprint(\"After the:\", next_words[\"the\"])\nword = \"the\"\nprint(\"Next word guess:\", random.choice(next_words[word]))\n", "rnd": 1, "tip": "Run it a few times. The guess can change each time!", "out": "After the: ['dragon', 'pizza', 'dragon', 'robot', 'cake', 'robot', 'dragon']\nNext word guess: pizza"}, {"t": "Write a whole sentence", "x": ["Keep guessing! Each guess becomes the next starting word, until the bot reaches a full stop.", "Replace the last two lines (`word = \"the\"` and the print) with:"], "add": "word = input(\"Start word: \").lower()\nsentence = [word]\nfor step in range(12):\n    if word not in next_words:\n        break\n    word = random.choice(next_words[word])\n    sentence.append(word)\n    if word == \".\":\n        break\nprint(\"Bot's sentence:\", \" \".join(sentence))", "full": "# imports\nimport random\n\n# variables\nstory = \"\"\"the dragon ate the pizza. the dragon was happy.\nthe robot ate the cake. the robot was sleepy. the dragon flew home.\"\"\"\n\n# code to run\nwords = story.lower().replace(\".\", \" .\").split()\nnext_words = {}\nfor i in range(len(words) - 1):\n    word = words[i]\n    after = words[i + 1]\n    if word not in next_words:\n        next_words[word] = []\n    next_words[word].append(after)\n\nprint(\"After the:\", next_words[\"the\"])\nword = input(\"Start word: \").lower()\nsentence = [word]\nfor step in range(12):\n    if word not in next_words:\n        break\n    word = random.choice(next_words[word])\n    sentence.append(word)\n    if word == \".\":\n        break\nprint(\"Bot's sentence:\", \" \".join(sentence))\n", "inp": "the", "rnd": 1, "tip": "range(12) stops the bot after 12 words, so it can't go on forever.", "out": "After the: ['dragon', 'pizza', 'dragon', 'robot', 'cake', 'robot', 'dragon']\nStart word: the\nBot's sentence: the pizza ."}, {"t": "Train it on YOUR story", "x": ["Replace the story with your own, at least 5 sentences. Use some words more than once. Then run it again and again.", "Your bot sounds like your story, because it only knows your examples. Big chatbots work the same way, but they learned from billions of sentences."], "inp": "the", "full": "# imports\nimport random\n\n# variables\nstory = \"\"\"the dragon ate the pizza. the dragon was happy.\nthe robot ate the cake. the robot was sleepy. the dragon flew home.\"\"\"\n\n# code to run\nwords = story.lower().replace(\".\", \" .\").split()\nnext_words = {}\nfor i in range(len(words) - 1):\n    word = words[i]\n    after = words[i + 1]\n    if word not in next_words:\n        next_words[word] = []\n    next_words[word].append(after)\n\nprint(\"After the:\", next_words[\"the\"])\nword = input(\"Start word: \").lower()\nsentence = [word]\nfor step in range(12):\n    if word not in next_words:\n        break\n    word = random.choice(next_words[word])\n    sentence.append(word)\n    if word == \".\":\n        break\nprint(\"Bot's sentence:\", \" \".join(sentence))\n", "rnd": 1, "tip": "Chatbots predict the next word from examples.", "out": "After the: ['dragon', 'pizza', 'dragon', 'robot', 'cake', 'robot', 'dragon']\nStart word: the\nBot's sentence: the pizza ."}], "4": [{"t": "What beats what?", "x": ["This bot uses the idea from Lesson 6: it learns from examples. First it needs to know the rules of the game. A dictionary works well: each move points to the move that beats it.", "Add this under `# variables` and a print under `# code to run`:"], "add": "beats = {\"rock\": \"paper\", \"paper\": \"scissors\", \"scissors\": \"rock\"}\n\nprint(\"Paper beats rock:\", beats[\"rock\"] == \"paper\")", "full": "# imports\n\n# variables\nbeats = {\"rock\": \"paper\", \"paper\": \"scissors\", \"scissors\": \"rock\"}\n\n# code to run\nprint(\"Paper beats rock:\", beats[\"rock\"] == \"paper\")\n", "tip": "beats[\"rock\"] means \"what beats rock?\"", "out": "Paper beats rock: True"}, {"t": "Play one round", "x": ["For now the bot just picks at random. Add `import random` under `# imports`, then replace your print with:"], "add": "bot = random.choice(list(beats))\nyou = input(\"rock, paper or scissors? \").lower().strip()\nprint(\"Bot played\", bot)\nif you == bot:\n    print(\"Tie!\")\nelif beats[you] == bot:\n    print(\"Bot wins!\")\nelse:\n    print(\"You win!\")", "full": "# imports\nimport random\n\n# variables\nbeats = {\"rock\": \"paper\", \"paper\": \"scissors\", \"scissors\": \"rock\"}\n\n# code to run\nbot = random.choice(list(beats))\nyou = input(\"rock, paper or scissors? \").lower().strip()\nprint(\"Bot played\", bot)\nif you == bot:\n    print(\"Tie!\")\nelif beats[you] == bot:\n    print(\"Bot wins!\")\nelse:\n    print(\"You win!\")\n", "inp": "rock", "rnd": 1, "tip": "If beats[you] is the bot's move, the bot picked the move that beats yours.", "out": "rock, paper or scissors? rock\nBot played rock\nTie!"}, {"t": "Play 10 rounds and count your moves", "x": ["To learn your habits, the bot must count what you play. Add this under `# variables`:"], "add": "counts = {\"rock\": 0, \"paper\": 0, \"scissors\": 0}", "add2": ["Then put the round inside a loop and count your move. Replace the code under `# code to run` with:", "for round_number in range(1, 11):\n    bot = random.choice(list(beats))\n    you = input(\"Round \" + str(round_number) + \": \").lower().strip()\n    counts[you] = counts[you] + 1\n    print(\"  Bot played\", bot)\n    if you == bot:\n        print(\"  Tie!\")\n    elif beats[you] == bot:\n        print(\"  Bot wins!\")\n    else:\n        print(\"  You win!\")\nprint(\"Your moves:\", counts)"], "full": "# imports\nimport random\n\n# variables\nbeats = {\"rock\": \"paper\", \"paper\": \"scissors\", \"scissors\": \"rock\"}\ncounts = {\"rock\": 0, \"paper\": 0, \"scissors\": 0}\n\n# code to run\nfor round_number in range(1, 11):\n    bot = random.choice(list(beats))\n    you = input(\"Round \" + str(round_number) + \": \").lower().strip()\n    counts[you] = counts[you] + 1\n    print(\"  Bot played\", bot)\n    if you == bot:\n        print(\"  Tie!\")\n    elif beats[you] == bot:\n        print(\"  Bot wins!\")\n    else:\n        print(\"  You win!\")\nprint(\"Your moves:\", counts)\n", "inp": "rock\nrock\npaper\nrock\nscissors\nrock\nrock\npaper\nrock\nrock", "rnd": 1, "tip": "The Inputs box has 10 lines, one for each round.", "out": "Round 1: rock\n  Bot played rock\n  Tie!\nRound 2: rock\n  Bot played scissors\n  You win!\nRound 3: paper\n  Bot played scissors\n  Bot wins!\nRound 4: rock\n  Bot played rock\n  Tie!\nRound 5: scissors\n  Bot played paper\n  You win!\nRound 6: rock\n  Bot played scissors\n  You win!\nRound 7: rock\n  Bot played paper\n  Bot wins!\nRound 8: paper\n  Bot played scissors\n  Bot wins!\nRound 9: rock\n  Bot played scissors\n  You win!\nRound 10: rock\n  Bot played rock\n  Tie!\nYour moves: {'rock': 7, 'paper': 2, 'scissors': 1}"}, {"t": "Teach the bot to learn", "x": ["Now the smart part! Before each round, the bot guesses your most common move so far, and plays the move that beats it.", "Replace the line `bot = random.choice(list(beats))` with:"], "add": "    if max(counts.values()) == 0:\n        guess = random.choice(list(beats))\n    else:\n        guess = max(counts, key=counts.get)\n    bot = beats[guess]", "full": "# imports\nimport random\n\n# variables\nbeats = {\"rock\": \"paper\", \"paper\": \"scissors\", \"scissors\": \"rock\"}\ncounts = {\"rock\": 0, \"paper\": 0, \"scissors\": 0}\n\n# code to run\nfor round_number in range(1, 11):\n    if max(counts.values()) == 0:\n        guess = random.choice(list(beats))\n    else:\n        guess = max(counts, key=counts.get)\n    bot = beats[guess]\n    you = input(\"Round \" + str(round_number) + \": \").lower().strip()\n    counts[you] = counts[you] + 1\n    print(\"  Bot played\", bot)\n    if you == bot:\n        print(\"  Tie!\")\n    elif beats[you] == bot:\n        print(\"  Bot wins!\")\n    else:\n        print(\"  You win!\")\nprint(\"Your moves:\", counts)\n", "inp": "rock\nrock\npaper\nrock\nscissors\nrock\nrock\npaper\nrock\nrock", "rnd": 1, "tip": "max(counts, key=counts.get) finds the move with the biggest count.", "out": "Round 1: rock\n  Bot played paper\n  Bot wins!\nRound 2: rock\n  Bot played paper\n  Bot wins!\nRound 3: paper\n  Bot played paper\n  Tie!\nRound 4: rock\n  Bot played paper\n  Bot wins!\nRound 5: scissors\n  Bot played paper\n  You win!\nRound 6: rock\n  Bot played paper\n  Bot wins!\nRound 7: rock\n  Bot played paper\n  Bot wins!\nRound 8: paper\n  Bot played paper\n  Tie!\nRound 9: rock\n  Bot played paper\n  Bot wins!\nRound 10: rock\n  Bot played paper\n  Bot wins!\nYour moves: {'rock': 7, 'paper': 2, 'scissors': 1}"}, {"t": "Keep score", "x": ["Who wins more, you or the bot? Add a score dictionary under `# variables`:"], "add": "score = {\"you\": 0, \"bot\": 0}", "add2": ["Add `score[\"bot\"] = score[\"bot\"] + 1` under Bot wins, `score[\"you\"] = score[\"you\"] + 1` under You win, and this at the very end:", "print(\"Final score:\", score)"], "full": "# imports\nimport random\n\n# variables\nbeats = {\"rock\": \"paper\", \"paper\": \"scissors\", \"scissors\": \"rock\"}\ncounts = {\"rock\": 0, \"paper\": 0, \"scissors\": 0}\nscore = {\"you\": 0, \"bot\": 0}\n\n# code to run\nfor round_number in range(1, 11):\n    if max(counts.values()) == 0:\n        guess = random.choice(list(beats))\n    else:\n        guess = max(counts, key=counts.get)\n    bot = beats[guess]\n    you = input(\"Round \" + str(round_number) + \": \").lower().strip()\n    counts[you] = counts[you] + 1\n    print(\"  Bot played\", bot)\n    if you == bot:\n        print(\"  Tie!\")\n    elif beats[you] == bot:\n        print(\"  Bot wins!\")\n        score[\"bot\"] = score[\"bot\"] + 1\n    else:\n        print(\"  You win!\")\n        score[\"you\"] = score[\"you\"] + 1\nprint(\"Your moves:\", counts)\nprint(\"Final score:\", score)\n", "inp": "rock\nrock\npaper\nrock\nscissors\nrock\nrock\npaper\nrock\nrock", "rnd": 1, "tip": "Mind the indents: the score lines go 8 spaces in, inside the if.", "out": "Round 1: rock\n  Bot played paper\n  Bot wins!\nRound 2: rock\n  Bot played paper\n  Bot wins!\nRound 3: paper\n  Bot played paper\n  Tie!\nRound 4: rock\n  Bot played paper\n  Bot wins!\nRound 5: scissors\n  Bot played paper\n  You win!\nRound 6: rock\n  Bot played paper\n  Bot wins!\nRound 7: rock\n  Bot played paper\n  Bot wins!\nRound 8: paper\n  Bot played paper\n  Tie!\nRound 9: rock\n  Bot played paper\n  Bot wins!\nRound 10: rock\n  Bot played paper\n  Bot wins!\nYour moves: {'rock': 7, 'paper': 2, 'scissors': 1}\nFinal score: {'you': 1, 'bot': 7}"}, {"t": "Test it like a scientist", "x": ["Test 1: put rock on all 10 lines. Who wins? Test 2: mix your moves up randomly. Who wins now?", "When you have a habit, the bot has good examples to learn from. More examples can mean better guesses, but only if there is a pattern to find!"], "inp": "rock\nrock\nrock\nrock\nrock\nrock\nrock\nrock\nrock\nrock", "full": "# imports\nimport random\n\n# variables\nbeats = {\"rock\": \"paper\", \"paper\": \"scissors\", \"scissors\": \"rock\"}\ncounts = {\"rock\": 0, \"paper\": 0, \"scissors\": 0}\nscore = {\"you\": 0, \"bot\": 0}\n\n# code to run\nfor round_number in range(1, 11):\n    if max(counts.values()) == 0:\n        guess = random.choice(list(beats))\n    else:\n        guess = max(counts, key=counts.get)\n    bot = beats[guess]\n    you = input(\"Round \" + str(round_number) + \": \").lower().strip()\n    counts[you] = counts[you] + 1\n    print(\"  Bot played\", bot)\n    if you == bot:\n        print(\"  Tie!\")\n    elif beats[you] == bot:\n        print(\"  Bot wins!\")\n        score[\"bot\"] = score[\"bot\"] + 1\n    else:\n        print(\"  You win!\")\n        score[\"you\"] = score[\"you\"] + 1\nprint(\"Your moves:\", counts)\nprint(\"Final score:\", score)\n", "tip": "More examples can mean better guesses.", "out": "Round 1: rock\n  Bot played paper\n  Bot wins!\nRound 2: rock\n  Bot played paper\n  Bot wins!\nRound 3: rock\n  Bot played paper\n  Bot wins!\nRound 4: rock\n  Bot played paper\n  Bot wins!\nRound 5: rock\n  Bot played paper\n  Bot wins!\nRound 6: rock\n  Bot played paper\n  Bot wins!\nRound 7: rock\n  Bot played paper\n  Bot wins!\nRound 8: rock\n  Bot played paper\n  Bot wins!\nRound 9: rock\n  Bot played paper\n  Bot wins!\nRound 10: rock\n  Bot played paper\n  Bot wins!\nYour moves: {'rock': 10, 'paper': 0, 'scissors': 0}\nFinal score: {'you': 0, 'bot': 10}"}], "5": [{"t": "Run the AI's code", "x": ["This time you don't start with blank code. An AI wrote this program to average quiz scores and give a grade. It looks fine... but is it?", "Press Run. Each test prints True if the answer is right and False if it is wrong."], "full": "# An AI wrote this code to average quiz scores and give a grade.\n# It has 3 bugs! Run it, read it, and fix it.\n# When every test prints True, you have fixed them all.\n\ndef average(scores):\n    total = 0\n    for s in scores:\n        total = s\n    return total / len(scores) + 1\n\ndef grade(avg):\n    if avg >= 90:\n        return \"A\"\n    elif avg >= 80:\n        return \"B\"\n    elif avg > 70:\n        return \"C\"\n    else:\n        return \"Keep practising\"\n\n# Tests\nprint(\"Test 1:\", average([80, 90, 100]) == 90)\nprint(\"Test 2:\", average([70, 70]) == 70)\nprint(\"Test 3:\", grade(95) == \"A\")\nprint(\"Test 4:\", grade(70) == \"C\")\n", "start": "# An AI wrote this code to average quiz scores and give a grade.\n# It has 3 bugs! Run it, read it, and fix it.\n# When every test prints True, you have fixed them all.\n\ndef average(scores):\n    total = 0\n    for s in scores:\n        total = s\n    return total / len(scores) + 1\n\ndef grade(avg):\n    if avg >= 90:\n        return \"A\"\n    elif avg >= 80:\n        return \"B\"\n    elif avg > 70:\n        return \"C\"\n    else:\n        return \"Keep practising\"\n\n# Tests\nprint(\"Test 1:\", average([80, 90, 100]) == 90)\nprint(\"Test 2:\", average([70, 70]) == 70)\nprint(\"Test 3:\", grade(95) == \"A\")\nprint(\"Test 4:\", grade(70) == \"C\")\n", "tip": "Three tests print False. AI code can look correct and still be wrong.", "out": "Test 1: False\nTest 2: False\nTest 3: True\nTest 4: False"}, {"t": "Bug 1: adding up", "x": ["Look at the `average` function. Pretend you are the computer with scores 80, 90, 100. After the loop, what is `total`? It should be 270, but `total = s` replaces the total every time instead of adding.", "Change that line to:"], "add": "        total = total + s", "full": "# An AI wrote this code to average quiz scores and give a grade.\n# It has 3 bugs! Run it, read it, and fix it.\n# When every test prints True, you have fixed them all.\n\ndef average(scores):\n    total = 0\n    for s in scores:\n        total = total + s\n    return total / len(scores) + 1\n\ndef grade(avg):\n    if avg >= 90:\n        return \"A\"\n    elif avg >= 80:\n        return \"B\"\n    elif avg > 70:\n        return \"C\"\n    else:\n        return \"Keep practising\"\n\n# Tests\nprint(\"Test 1:\", average([80, 90, 100]) == 90)\nprint(\"Test 2:\", average([70, 70]) == 70)\nprint(\"Test 3:\", grade(95) == \"A\")\nprint(\"Test 4:\", grade(70) == \"C\")\n", "tip": "Test 1 still says False. There's another bug in the same function!", "out": "Test 1: False\nTest 2: False\nTest 3: True\nTest 4: False"}, {"t": "Bug 2: the sneaky + 1", "x": ["270 divided by 3 is 90. But the code adds 1 at the end, so it returns 91. Delete the `+ 1` so the line says:"], "add": "    return total / len(scores)", "full": "# An AI wrote this code to average quiz scores and give a grade.\n# It has 3 bugs! Run it, read it, and fix it.\n# When every test prints True, you have fixed them all.\n\ndef average(scores):\n    total = 0\n    for s in scores:\n        total = total + s\n    return total / len(scores)\n\ndef grade(avg):\n    if avg >= 90:\n        return \"A\"\n    elif avg >= 80:\n        return \"B\"\n    elif avg > 70:\n        return \"C\"\n    else:\n        return \"Keep practising\"\n\n# Tests\nprint(\"Test 1:\", average([80, 90, 100]) == 90)\nprint(\"Test 2:\", average([70, 70]) == 70)\nprint(\"Test 3:\", grade(95) == \"A\")\nprint(\"Test 4:\", grade(70) == \"C\")\n", "tip": "Tests 1 and 2 should now be True.", "out": "Test 1: True\nTest 2: True\nTest 3: True\nTest 4: False"}, {"t": "Bug 3: exactly 70", "x": ["A score of exactly 70 should get a C, but `avg > 70` means \"more than 70\". 70 is not more than 70!", "Change it to \"70 or more\":"], "add": "    elif avg >= 70:", "full": "# An AI wrote this code to average quiz scores and give a grade.\n# It has 3 bugs! Run it, read it, and fix it.\n# When every test prints True, you have fixed them all.\n\ndef average(scores):\n    total = 0\n    for s in scores:\n        total = total + s\n    return total / len(scores)\n\ndef grade(avg):\n    if avg >= 90:\n        return \"A\"\n    elif avg >= 80:\n        return \"B\"\n    elif avg >= 70:\n        return \"C\"\n    else:\n        return \"Keep practising\"\n\n# Tests\nprint(\"Test 1:\", average([80, 90, 100]) == 90)\nprint(\"Test 2:\", average([70, 70]) == 70)\nprint(\"Test 3:\", grade(95) == \"A\")\nprint(\"Test 4:\", grade(70) == \"C\")\n", "tip": "All 4 tests should print True now. You fixed the AI's code!", "out": "Test 1: True\nTest 2: True\nTest 3: True\nTest 4: True"}, {"t": "Write your own tests", "x": ["Good coders test lots of cases. Add two more tests at the bottom:"], "add": "print(\"Test 5:\", average([100]) == 100)\nprint(\"Test 6:\", grade(85) == \"B\")", "full": "# An AI wrote this code to average quiz scores and give a grade.\n# It has 3 bugs! Run it, read it, and fix it.\n# When every test prints True, you have fixed them all.\n\ndef average(scores):\n    total = 0\n    for s in scores:\n        total = total + s\n    return total / len(scores)\n\ndef grade(avg):\n    if avg >= 90:\n        return \"A\"\n    elif avg >= 80:\n        return \"B\"\n    elif avg >= 70:\n        return \"C\"\n    else:\n        return \"Keep practising\"\n\n# Tests\nprint(\"Test 1:\", average([80, 90, 100]) == 90)\nprint(\"Test 2:\", average([70, 70]) == 70)\nprint(\"Test 3:\", grade(95) == \"A\")\nprint(\"Test 4:\", grade(70) == \"C\")\nprint(\"Test 5:\", average([100]) == 100)\nprint(\"Test 6:\", grade(85) == \"B\")\n", "tip": "Can you think of a test that would break it? What about an empty list, average([])?", "out": "Test 1: True\nTest 2: True\nTest 3: True\nTest 4: True\nTest 5: True\nTest 6: True"}, {"t": "Why test AI code?", "x": ["The AI wrote code that looked tidy and ran without errors, but gave wrong answers. Nobody would notice unless they tested it.", "AI code can be wrong, so always read it and test it before you trust it."], "full": "# An AI wrote this code to average quiz scores and give a grade.\n# It has 3 bugs! Run it, read it, and fix it.\n# When every test prints True, you have fixed them all.\n\ndef average(scores):\n    total = 0\n    for s in scores:\n        total = total + s\n    return total / len(scores)\n\ndef grade(avg):\n    if avg >= 90:\n        return \"A\"\n    elif avg >= 80:\n        return \"B\"\n    elif avg >= 70:\n        return \"C\"\n    else:\n        return \"Keep practising\"\n\n# Tests\nprint(\"Test 1:\", average([80, 90, 100]) == 90)\nprint(\"Test 2:\", average([70, 70]) == 70)\nprint(\"Test 3:\", grade(95) == \"A\")\nprint(\"Test 4:\", grade(70) == \"C\")\nprint(\"Test 5:\", average([100]) == 100)\nprint(\"Test 6:\", grade(85) == \"B\")\n", "tip": "AI code can be wrong, so test it.", "out": "Test 1: True\nTest 2: True\nTest 3: True\nTest 4: True\nTest 5: True\nTest 6: True"}], "6": [{"t": "Name your bot", "x": ["Demo Day! You'll build your own bot using everything so far. Pick a name and a job. Our example suggests library books, but you can change it.", "Add this under `# variables`, and a print under `# code to run`:"], "add": "bot_name = \"Buddy\"\njob = \"suggest a library book for your mood\"\n\nprint(\"Hi, I am \" + bot_name + \". I \" + job + \".\")", "full": "# imports\n\n# variables\nbot_name = \"Buddy\"\njob = \"suggest a library book for your mood\"\n\n# code to run\nprint(\"Hi, I am \" + bot_name + \". I \" + job + \".\")\n", "tip": "Use + to join strings together.", "out": "Hi, I am Buddy. I suggest a library book for your mood."}, {"t": "Add rules (Session 1)", "x": ["Give your bot some rules with a dictionary. Add this under your variables:"], "add": "replies = {\n    \"hello\": \"Hi! I'm \" + bot_name + \". I \" + job + \".\",\n    \"help\": \"Tell me how you feel today, like 'I feel happy'.\",\n}", "add2": ["Then replace your print with a chat loop:", "print(bot_name + \": Say hello! Type 'bye' to stop.\")\nwhile True:\n    text = input(\"You: \").lower().strip(\"?!. \")\n    if text == \"bye\":\n        print(bot_name + \": Bye!\")\n        break\n    if text in replies:\n        print(bot_name + \":\", replies[text])\n        continue"], "full": "# imports\n\n# variables\nbot_name = \"Buddy\"\njob = \"suggest a library book for your mood\"\nreplies = {\n    \"hello\": \"Hi! I'm \" + bot_name + \". I \" + job + \".\",\n    \"help\": \"Tell me how you feel today, like 'I feel happy'.\",\n}\n\n# code to run\nprint(bot_name + \": Say hello! Type 'bye' to stop.\")\nwhile True:\n    text = input(\"You: \").lower().strip(\"?!. \")\n    if text == \"bye\":\n        print(bot_name + \": Bye!\")\n        break\n    if text in replies:\n        print(bot_name + \":\", replies[text])\n        continue\n", "inp": "hello\nhelp\nbye", "tip": "continue jumps back to the top of the loop, so the bot waits for the next message.", "out": "Buddy: Say hello! Type 'bye' to stop.\nYou: hello\nBuddy: Hi! I'm Buddy. I suggest a library book for your mood.\nYou: help\nBuddy: Tell me how you feel today, like 'I feel happy'.\nYou: bye\nBuddy: Bye!"}, {"t": "Add mood words (Session 2)", "x": ["When there's no rule, let the bot count mood words. Add the word lists under your variables:"], "add": "happy_words = [\"happy\", \"excited\", \"good\", \"great\"]\nsad_words = [\"sad\", \"tired\", \"bored\", \"bad\"]", "add2": ["Then add this at the bottom of the loop (8 spaces for the loop and if lines):", "    happy = 0\n    sad = 0\n    for word in text.split():\n        if word in happy_words:\n            happy = happy + 1\n        if word in sad_words:\n            sad = sad + 1\n    print(bot_name + \": happy\", happy, \"sad\", sad)"], "full": "# imports\n\n# variables\nbot_name = \"Buddy\"\njob = \"suggest a library book for your mood\"\nreplies = {\n    \"hello\": \"Hi! I'm \" + bot_name + \". I \" + job + \".\",\n    \"help\": \"Tell me how you feel today, like 'I feel happy'.\",\n}\nhappy_words = [\"happy\", \"excited\", \"good\", \"great\"]\nsad_words = [\"sad\", \"tired\", \"bored\", \"bad\"]\n\n# code to run\nprint(bot_name + \": Say hello! Type 'bye' to stop.\")\nwhile True:\n    text = input(\"You: \").lower().strip(\"?!. \")\n    if text == \"bye\":\n        print(bot_name + \": Bye!\")\n        break\n    if text in replies:\n        print(bot_name + \":\", replies[text])\n        continue\n    happy = 0\n    sad = 0\n    for word in text.split():\n        if word in happy_words:\n            happy = happy + 1\n        if word in sad_words:\n            sad = sad + 1\n    print(bot_name + \": happy\", happy, \"sad\", sad)\n", "inp": "hello\nI feel tired and bored\nbye", "tip": "Everything after continue only runs when there was no rule.", "out": "Buddy: Say hello! Type 'bye' to stop.\nYou: hello\nBuddy: Hi! I'm Buddy. I suggest a library book for your mood.\nYou: I feel tired and bored\nBuddy: happy 0 sad 2\nYou: bye\nBuddy: Bye!"}, {"t": "Give an answer", "x": ["Now use the mood to choose an answer. Add a books dictionary under your variables:"], "add": "books = {\n    \"happy\": \"a funny comic book\",\n    \"sad\": \"a cosy animal story\",\n    \"unsure\": \"a mystery book\",\n}", "add2": ["Then replace the last print line with:", "    if happy > sad:\n        mood = \"happy\"\n    elif sad > happy:\n        mood = \"sad\"\n    else:\n        mood = \"unsure\"\n    print(bot_name + \": You seem \" + mood + \". Try \" + books[mood] + \"!\")"], "full": "# imports\n\n# variables\nbot_name = \"Buddy\"\njob = \"suggest a library book for your mood\"\nreplies = {\n    \"hello\": \"Hi! I'm \" + bot_name + \". I \" + job + \".\",\n    \"help\": \"Tell me how you feel today, like 'I feel happy'.\",\n}\nhappy_words = [\"happy\", \"excited\", \"good\", \"great\"]\nsad_words = [\"sad\", \"tired\", \"bored\", \"bad\"]\nbooks = {\n    \"happy\": \"a funny comic book\",\n    \"sad\": \"a cosy animal story\",\n    \"unsure\": \"a mystery book\",\n}\n\n# code to run\nprint(bot_name + \": Say hello! Type 'bye' to stop.\")\nwhile True:\n    text = input(\"You: \").lower().strip(\"?!. \")\n    if text == \"bye\":\n        print(bot_name + \": Bye!\")\n        break\n    if text in replies:\n        print(bot_name + \":\", replies[text])\n        continue\n    happy = 0\n    sad = 0\n    for word in text.split():\n        if word in happy_words:\n            happy = happy + 1\n        if word in sad_words:\n            sad = sad + 1\n    if happy > sad:\n        mood = \"happy\"\n    elif sad > happy:\n        mood = \"sad\"\n    else:\n        mood = \"unsure\"\n    print(bot_name + \": You seem \" + mood + \". Try \" + books[mood] + \"!\")\n", "inp": "hello\nI feel tired and bored\nI am so happy and excited\nwhat is for lunch\nbye", "tip": "The mood is \"unsure\" when happy and sad are equal.", "out": "Buddy: Say hello! Type 'bye' to stop.\nYou: hello\nBuddy: Hi! I'm Buddy. I suggest a library book for your mood.\nYou: I feel tired and bored\nBuddy: You seem sad. Try a cosy animal story!\nYou: I am so happy and excited\nBuddy: You seem happy. Try a funny comic book!\nYou: what is for lunch\nBuddy: You seem unsure. Try a mystery book!\nYou: bye\nBuddy: Bye!"}, {"t": "Make it yours", "x": ["Change the name, the job, the rules, the words and the answers so it's YOUR bot. Ideas: a pet care helper, a game tip bot, a homework buddy.", "Test it with at least 5 messages, including one that tricks it. Then fill in the Demo Day card below the code lab, so you can explain how your bot works."], "full": "# imports\n\n# variables\nbot_name = \"Buddy\"\njob = \"suggest a library book for your mood\"\nreplies = {\n    \"hello\": \"Hi! I'm \" + bot_name + \". I \" + job + \".\",\n    \"help\": \"Tell me how you feel today, like 'I feel happy'.\",\n}\nhappy_words = [\"happy\", \"excited\", \"good\", \"great\"]\nsad_words = [\"sad\", \"tired\", \"bored\", \"bad\"]\nbooks = {\n    \"happy\": \"a funny comic book\",\n    \"sad\": \"a cosy animal story\",\n    \"unsure\": \"a mystery book\",\n}\n\n# code to run\nprint(bot_name + \": Say hello! Type 'bye' to stop.\")\nwhile True:\n    text = input(\"You: \").lower().strip(\"?!. \")\n    if text == \"bye\":\n        print(bot_name + \": Bye!\")\n        break\n    if text in replies:\n        print(bot_name + \":\", replies[text])\n        continue\n    happy = 0\n    sad = 0\n    for word in text.split():\n        if word in happy_words:\n            happy = happy + 1\n        if word in sad_words:\n            sad = sad + 1\n    if happy > sad:\n        mood = \"happy\"\n    elif sad > happy:\n        mood = \"sad\"\n    else:\n        mood = \"unsure\"\n    print(bot_name + \": You seem \" + mood + \". Try \" + books[mood] + \"!\")\n", "inp": "hello\nhelp\nI feel great\nI feel sad\nbye", "tip": "Explaining how your bot works is part of being a builder.", "out": "Buddy: Say hello! Type 'bye' to stop.\nYou: hello\nBuddy: Hi! I'm Buddy. I suggest a library book for your mood.\nYou: help\nBuddy: Tell me how you feel today, like 'I feel happy'.\nYou: I feel great\nBuddy: You seem happy. Try a funny comic book!\nYou: I feel sad\nBuddy: You seem sad. Try a cosy animal story!\nYou: bye\nBuddy: Bye!"}]};
@@ -2931,9 +3505,16 @@ function pySession(n){
     <div class="ide-nav"><button type="button" id="sPrev" aria-label="Previous step">‹</button><div class="ide-prog"><b id="sNum"></b><span><i id="sBar"></i></span></div><button type="button" id="sNext" class="pri" aria-label="Next step">›</button></div></section>
    <section class="ide-ed" aria-label="Code editor"><div class="ide-tab"><b>main.py</b><span class="ide-tools"><button type="button" id="pyReset">Start over</button></span></div>
     <div class="ide-code"><pre class="ide-gut" id="gut" aria-hidden="true"></pre><div class="ide-ed-wrap"><pre class="ide-hl" id="pyHl" aria-hidden="true"></pre><textarea id="pyCode" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Python code, main.py"></textarea></div></div>
-    <div class="ide-run"><span class="fb" id="pyStatus" aria-live="polite"></span><button type="button" class="pri" id="pyRun"><span>RUN</span>${ICO.play}</button></div></section>
+    <div class="ide-run"><span class="fb" id="pyStatus" aria-live="polite"></span><button type="button" id="pyDl" title="Download your Python file">${ICO.download}<span>SAVE .PY</span></button><button type="button" class="pri" id="pyRun"><span>RUN</span>${ICO.play}</button></div></section>
    <section class="ide-out" aria-label="Output"><div class="ide-tab"><b>Text output</b></div><pre class="py-out" id="pyOut" aria-live="polite"></pre>
-    <label for="pyIn" class="ide-inlab"><b>Inputs</b> <small>What the user types, one answer per line</small></label>${(PY_PRESETS[n]||[]).length?`<div class="py-presets" id="pyPre">${PY_PRESETS[n].map((pr,idx)=>`<button type="button" class="chip-btn" data-pre="${idx}">Try: ${esc(pr[0])}</button>`).join('')}</div>`:''}<textarea id="pyIn" rows="4" spellcheck="false"></textarea></section>
+    <label for="pyIn" class="ide-inlab"><b>Inputs</b> <small>What the user types, one answer per line</small></label>${(PY_PRESETS[n]||[]).length?`<div class="py-presets" id="pyPre">${PY_PRESETS[n].map((pr,idx)=>`<button type="button" class="chip-btn" data-pre="${idx}">Try: ${esc(pr[0])}</button>`).join('')}</div>`:''}<textarea id="pyIn" rows="4" spellcheck="false"></textarea>
+<div class="ag-box">
+  <div class="ag-head">
+    <b>${ICO.check}<span>AUTO-GRADER (+35 XP)</span></b>
+    <button type="button" class="gold" id="pyGrade" style="min-height:34px;padding:4px 12px;font-size:12px">${ICO.play}<span>CHECK CODE</span></button>
+  </div>
+  <ul class="ag-list" id="pyAgList">${(PY_TESTS[n]||[]).map((t,idx)=>`<li id="ag-${idx}"><span>${idx+1}. ${esc(t.name)}</span><span class="ag-pill">${store['pyag'+n]?'PASS ✓':'READY'}</span></li>`).join('')}</ul>
+</div></section>
   </div>
   ${s.demo?`<div class="band"><div class="wrap"><h2>Demo Day card</h2><p>Fill this in, then use it to explain your bot to the group.</p><div id="demoBox"></div></div></div>`:''}
   <div class="band"><div class="wrap">
@@ -2960,6 +3541,29 @@ function pySession(n){
   const keep=()=>{C[key]=ed.value;C[key+'in']=inp.value;C[key+'step']=i;save()};
   ed.addEventListener('input',()=>{lines();keep()});ed.addEventListener('scroll',syncScroll);inp.addEventListener('input',keep);
   const preBox=$('#pyPre');if(preBox){preBox.onclick=e=>{const b=e.target.closest('[data-pre]');if(!b)return;inp.value=PY_PRESETS[n][+b.dataset.pre][1];AUDIO.step();keep();st('Sample input loaded — press RUN!')}}
+  const dlBtn=$('#pyDl');if(dlBtn){dlBtn.onclick=()=>{const slug=s.t.toLowerCase().replace(/[^a-z0-9]+/g,'-');const blob=new Blob([ed.value],{type:'text/x-python;charset=utf-8'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=`stage-0${n}-${slug}.py`;a.click();AUDIO.good();st(`Downloaded stage-0${n}-${slug}.py!`)}}
+  const grBtn=$('#pyGrade');if(grBtn){grBtn.onclick=async()=>{
+    const tests=PY_TESTS[n]||[];if(!tests.length)return;
+    grBtn.disabled=true;st('Running Auto-Grader tests...');
+    let passed=0;
+    for(let ti=0;ti<tests.length;ti++){
+      const li=$('#ag-'+ti);
+      if(li){li.className='';li.querySelector('.ag-pill').textContent='...'}
+      let ok=false;
+      try{ok=await tests[ti].run(ed.value)}catch(err){ok=false}
+      if(ok)passed++;
+      if(li){li.className=ok?'pass':'fail';li.querySelector('.ag-pill').textContent=ok?'PASS ✓':'RETRY'}
+    }
+    ranOnce=true;store['pyran'+n]=1;
+    if(passed===tests.length){
+      store['pyag'+n]=1;save();AUDIO.win();popConfetti();
+      st(`Auto-Grader: ${passed}/${tests.length} PASSED! (+35 XP bonus unlocked!)`);
+    }else{
+      save();AUDIO.bad();
+      st(`Auto-Grader: ${passed}/${tests.length} passed — tweak your code and check again!`);
+    }
+    grBtn.disabled=false;
+  }}
   $('#pyDoneBtn').onclick=()=>{
     if(!ranOnce&&!teacherMode){AUDIO.bad();$('#pyDoneTxt').textContent='Press RUN ▶ at least once to test your Python bot first!';return}
     store['pyd'+n]=1;save();AUDIO.win();popConfetti();
@@ -3006,6 +3610,8 @@ function route(){
   const h=location.hash.slice(1),m=/^lesson-([1-6])(?:-(activity|game|puzzle|quiz|feedback))?(?:-(beginner|intermediate|advanced))?$/.exec(h);
   V.onclick=null;
   if(h==='leaderboard'){leaderboard();document.title='Leaderboards · AI Exploration'}
+  else if(h==='trophies'){trophiesView();document.title='XP & Trophy Case · AI Exploration'}
+  else if(h==='final-project'){finalProjectView();document.title='Final Project: Train Your Own Mini-AI · AI Exploration'}
   else if(h==='unit-1-finish'){
     if(!isUnit1Done()){
       let first=1;while(first<6&&isLevelDone(first))first++;
