@@ -166,10 +166,16 @@ button.white,.btn.white{
   border-color:#18181b;
 }
 button.white:hover,.btn.white:hover{background:#f4f4f5}
+button.okbtn,.btn.okbtn{
+  background:var(--green);
+  color:#ffffff;
+  border-color:var(--ink-edge);
+}
+button.okbtn:hover,.btn.okbtn:hover{background:#15803d}
 button[aria-pressed=true]{background:var(--gold);color:#18181b;border-color:var(--ink-edge)}
-button:disabled{opacity:.48;cursor:default;transform:none!important;box-shadow:none!important}
+button:disabled,.btn.locked-btn{opacity:.55;cursor:not-allowed;transform:none!important;box-shadow:none!important;background:var(--soft-2);color:var(--muted)}
 
-input[type=text],textarea{
+input[type=text],input[type=password],textarea{
   font:inherit;
   font-size:16px;
   padding:10px 14px;
@@ -179,7 +185,7 @@ input[type=text],textarea{
   color:var(--ink);
   width:100%;
 }
-input[type=text]:focus,textarea:focus{border-color:var(--sky)}
+input[type=text]:focus,input[type=password]:focus,textarea:focus{border-color:var(--sky)}
 
 /* Classic Retro Arcade Top Bar */
 header.top{
@@ -375,6 +381,13 @@ body.big{font-size:20px}
   transform:translate(-2px,-2px);
   box-shadow:6px 6px 0 var(--ink-edge);
 }
+.ls-card.is-locked{
+  opacity:.74;
+  background:var(--soft);
+  box-shadow:none;
+}
+.ls-card.is-locked:hover{transform:none;box-shadow:none}
+.ls-card.is-locked .ls-art svg,.ls-card.is-locked .py-art svg{filter:grayscale(85%) brightness(.65)}
 
 /* Custom Curriculum Diagram Art Window */
 .ls-art{
@@ -403,6 +416,8 @@ body.big{font-size:20px}
   background:var(--gold);color:#18181b;
   border:2px solid #18181b;
 }
+.ls-art-score.done-pill{background:#22c55e;color:#052e16}
+.ls-art-score.lock-pill{background:#18181b;color:#f8fafc;border-color:#52525b}
 .ls-body{
   display:flex;flex-direction:column;gap:8px;
   padding:16px 18px 18px;flex:1;
@@ -417,8 +432,9 @@ body.big{font-size:20px}
 .ls-tag{color:var(--muted);display:inline-flex;align-items:center;gap:6px}
 .ls-go{display:inline-flex;align-items:center;gap:5px;font-family:"Silkscreen",monospace;font-size:12px;color:var(--red);white-space:nowrap}
 :root[data-theme=dark] .ls-go{color:var(--gold)}
+.ls-card.is-locked .ls-go{color:var(--muted)}
 
-/* Unit Wrap-Up Strip (Certificate + End-of-Unit Feedback CTA at bottom of each 6) */
+/* Unit Wrap-Up Strip */
 .wrapup-cta{
   margin-top:22px;
   background:var(--surface);
@@ -433,10 +449,31 @@ body.big{font-size:20px}
   gap:16px;
   flex-wrap:wrap;
 }
+.wrapup-cta.is-locked{opacity:.78;background:var(--soft);box-shadow:none}
 .wrapup-cta h3{margin:0 0 4px;display:flex;align-items:center;gap:8px}
 .wrapup-cta p{margin:0;color:var(--muted);font-size:15.5px}
 
-/* Unit 2 Python Lab Band + Authentic Code Preview Banner */
+/* Locked Gate Screen */
+.lock-box{
+  max-width:560px;margin:20px auto;
+  background:var(--surface);
+  border:3px solid var(--border);
+  border-top:8px solid var(--red);
+  border-radius:16px;
+  padding:28px;
+  box-shadow:var(--px-shadow);
+  text-align:center;
+}
+.lock-ico{
+  width:60px;height:60px;border-radius:14px;
+  background:var(--soft);border:2.5px solid var(--border);
+  display:grid;place-items:center;margin:0 auto 14px;color:var(--red);
+}
+.lock-list{list-style:none;padding:0;margin:16px auto;max-width:340px;text-align:left;display:flex;flex-direction:column;gap:8px}
+.lock-list li{display:flex;align-items:center;justify-content:space-between;padding:8px 12px;border-radius:8px;background:var(--soft);border:2px solid var(--border);font-weight:800;font-size:15px}
+.lock-list li.ok{background:var(--ide-tip-bg);color:var(--ide-tip-ink);border-color:var(--green)}
+
+/* Unit 2 Python Lab Band */
 .py-band{
   background:var(--soft);
   border-top:3px solid var(--border);
@@ -547,7 +584,7 @@ body.big{font-size:20px}
 .explainer-art-body{flex:1;display:grid;place-items:center;min-height:190px}
 .explainer-art-body svg{width:100%;height:100%;display:block}
 
-/* 3 Action Stations per Lesson (Activity, Game, Quiz) */
+/* 3 Action Stations per Lesson with Done/To-Do Badges */
 .links{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:14px}
 .big4{
   display:flex;flex-direction:column;gap:6px;
@@ -558,11 +595,19 @@ body.big{font-size:20px}
   color:var(--ink);text-decoration:none;
   box-shadow:var(--px-shadow);
 }
+.big4-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:2px}
 .big4 .b4-ico{
   width:42px;height:42px;border-radius:10px;
   border:2px solid var(--border);
-  display:grid;place-items:center;margin-bottom:2px;
+  display:grid;place-items:center;
 }
+.st-pill{
+  font:700 11px "Silkscreen",monospace;
+  padding:3px 8px;border-radius:6px;
+  border:2px solid var(--ink-edge);
+  background:var(--soft);color:var(--muted);
+}
+.st-pill.done{background:#22c55e;color:#052e16}
 .big4.b4-act .b4-ico{background:#dbeafe;color:#1d4ed8}
 .big4.b4-game .b4-ico{background:#fee2e2;color:#dc2626}
 .big4.b4-quiz .b4-ico{background:#dcfce7;color:#15803d}
@@ -573,6 +618,20 @@ body.big{font-size:20px}
 .big4.b4-act{border-top-color:#2563eb}
 .big4.b4-game{border-top-color:#ef4444}
 .big4.b4-quiz{border-top-color:#16a34a}
+
+/* Complete Step Callout Box */
+.complete-bar{
+  margin-top:24px;
+  background:var(--surface);
+  border:2.5px solid var(--border);
+  border-left:8px solid var(--green);
+  border-radius:14px;
+  padding:18px 20px;
+  box-shadow:var(--px-shadow);
+  display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;
+}
+.complete-bar h3{margin:0 0 2px}
+.complete-bar p{margin:0;color:var(--muted);font-size:15px}
 
 /* Certificate & End-of-Unit Feedback Studio */
 .cert-layout{
@@ -612,7 +671,18 @@ body.big{font-size:20px}
 .fav-grid{display:flex;flex-wrap:wrap;gap:8px}
 .fav-btn{min-height:38px;padding:6px 12px;font-size:14px;border-radius:8px}
 
-/* Print Certificate Only */
+/* Teacher Password Card */
+.teacher-box{
+  margin-top:24px;
+  background:var(--surface);
+  border:2.5px solid var(--border);
+  border-top:6px solid var(--sky);
+  border-radius:14px;
+  padding:20px;
+  box-shadow:var(--px-shadow);
+}
+.teacher-box h3{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+
 @media print{
   header.top,footer,.no-print{display:none!important}
   body{background:#fff!important}
@@ -671,7 +741,7 @@ body.big{font-size:20px}
 .promise{background:#fff;color:#18181b;border:3px solid #18181b;border-top:7px solid var(--gold);border-radius:14px;padding:22px;max-width:520px;box-shadow:var(--px-shadow)}
 .promise h3{color:#18181b}
 
-.nav{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.nav{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center}
 footer{background:#18181b;color:#e4e4e7;font-size:15px;border-top:3px solid #18181b}
 footer a{color:#fde047}
 .sr{position:absolute;left:-9999px}
@@ -712,7 +782,7 @@ pre.code{font:700 18px/1.35 "JetBrains Mono",monospace;letter-spacing:4px;backgr
 .lbt{list-style:none;padding:0;margin:0}.lbt li{display:flex;gap:10px;align-items:center;padding:7px 0;border-bottom:1.5px dashed var(--border)}
 .lbr{width:28px;height:28px;border-radius:6px;background:var(--gold);color:#18181b;border:2px solid var(--ink-edge);display:grid;place-items:center;font:700 13px "Silkscreen",monospace;flex:none}
 .lbt li:nth-child(1) .lbr{background:#ef4444;color:#fff}.lbn{flex:1;font-weight:700}.lbt b{font:800 20px "Baloo 2",sans-serif}
-.lbdel{min-height:36px;padding:4px 10px;border-width:2px}
+.lbdel{min-height:36px;padding:4px 10px;border-width:2px;background:#fee2e2;color:#b91c1c;border-color:#b91c1c}
 .lbnote{font-size:14px;color:var(--muted);margin:4px 0}.ov .lbnote{color:#52525b}
 .lbf{border-top:2px dashed #d4d4d8;margin:10px 0;padding-top:10px}.ov input{background:#fff;color:#18181b}
 
@@ -922,7 +992,7 @@ pre.code{font:700 18px/1.35 "JetBrains Mono",monospace;letter-spacing:4px;backgr
   background:#ef4444;color:#fff;border-color:#000;box-shadow:3px 3px 0 #000;
 }
 
-/* Output & Inputs Pane + Preset Chips */
+/* Output & Inputs Pane */
 .ide-out{background:var(--ide-panel);color:var(--ink)}
 .py-out{
   background:var(--out-bg);color:var(--out-ink);
@@ -1000,6 +1070,8 @@ const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let store={};try{store=JSON.parse(localStorage.getItem('aiexp')||'{}')}catch(e){}
 const save=()=>{try{localStorage.setItem('aiexp',JSON.stringify(store))}catch(e){}updateNavStars&&updateNavStars()};
+let teacherMode=false;
+const TEACHER_PW='Damon0611';
 const ic=(p,cls='ic')=>`<svg class="${cls}" viewBox="0 0 24 24" aria-hidden="true">${p}</svg>`;
 const ICO={
   gamepad:ic('<rect x="2" y="6" width="20" height="12" rx="4"/><path d="M6 12h4M8 10v4M15 11h.01M18 13h.01"/>'),
@@ -1009,6 +1081,10 @@ const ICO={
   starLg:ic('<polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>','ic ic-lg'),
   terminal:ic('<polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/>'),
   terminalSm:ic('<polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/>','ic ic-sm'),
+  lock:ic('<rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>','ic ic-sm'),
+  lockLg:ic('<rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>','ic ic-lg'),
+  unlock:ic('<rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 9.9-1"/>','ic ic-sm'),
+  check:ic('<polyline points="20 6 9 17 4 12"/>','ic ic-sm'),
   search:ic('<circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>'),
   eye:ic('<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/>'),
   users:ic('<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>'),
@@ -1035,6 +1111,17 @@ const ICO={
   moon:ic('<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>','ic ic-sm'),
   sun:ic('<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>','ic ic-sm')
 };
+
+/* ---------- Sequential Course Progression Rules ---------- */
+const isActDone=n=>!!store['act'+n];
+const isGameDone=n=>!!(store['g'+n+'beginner']||store['g'+n+'intermediate']||store['g'+n+'advanced']||store['puz'+n]);
+const isQuizDone=n=>store['q'+n]!=null;
+const isLevelDone=n=>isActDone(n)&&isGameDone(n)&&isQuizDone(n);
+const isLevelUnlocked=n=>teacherMode||n===1||isLevelDone(n-1);
+const isUnit1Done=()=>teacherMode||[1,2,3,4,5,6].every(isLevelDone);
+const isPyDone=n=>!!store['pyd'+n];
+const isPyUnlocked=n=>teacherMode||(isUnit1Done()&&(n===1||isPyDone(n-1)));
+const isUnit2Done=()=>teacherMode||[1,2,3,4,5,6].every(isPyDone);
 
 /* ---------- 8-Bit Retro Arcade Web Audio Synthesizer (SFX + Chiptune Game Music) ---------- */
 const AUDIO=(()=>{
@@ -1083,7 +1170,7 @@ const AUDIO=(()=>{
   };
 })();
 
-/* Crisp Retro Handheld & AI Circuit Chip Graphic (No Character Mascot) */
+/* Crisp Retro Handheld & AI Circuit Chip Graphic */
 const PIXEL_BOT=`<svg viewBox="0 0 100 100" width="96" height="96" role="img" aria-label="Retro arcade handheld displaying a glowing AI circuit chip">
   <rect width="100" height="100" rx="12" fill="#191d28" stroke="#2f364a" stroke-width="2"/>
   <rect x="20" y="14" width="60" height="72" rx="8" fill="#e4e4e7" stroke="#090b10" stroke-width="3"/>
@@ -1255,7 +1342,6 @@ const PY_ART=[
   </svg>`
 ];
 
-/* 1-Click Sample Input Presets per Python Stage */
 const PY_PRESETS={
   1:[['Greeting chat','hello\nwhat is AI?\nbye'],['Unknown question','how old are you\nbye'],['Ask for a joke','tell me a joke\nbye']],
   2:[['Happy sentence','I love this fun game'],['Sad sentence','I feel tired and bored'],['Sarcasm trap!','Oh great, I lost my homework. Awesome.']],
@@ -1301,13 +1387,13 @@ const PYMETA=[
   {ico:ICO.zap,ac:'#dc2626',bg:'#fee2e2'},{ico:ICO.bug,ac:'#16a34a',bg:'#dcfce7'},{ico:ICO.award,ac:'#0284c7',bg:'#e0f2fe'}
 ];
 function getProgress(){
-  let stars=0,games=0,pyStarted=0;
+  let stars=0,levels=0,pyDone=0;
   for(let i=1;i<=6;i++){
     if(store['q'+i]!=null)stars+=store['q'+i];
-    if(store['g'+i+'beginner']||store['g'+i+'intermediate']||store['g'+i+'advanced'])games++;
-    if(store.code&&store.code['py'+i])pyStarted++;
+    if(isLevelDone(i))levels++;
+    if(isPyDone(i))pyDone++;
   }
-  return {stars,games,pyStarted};
+  return {stars,levels,pyDone};
 }
 function updateNavStars(){
   const el=document.getElementById('starTxt');
@@ -1834,8 +1920,8 @@ function arcade(el,n,k,data){
     inv=1.5;
   }
   function overlay(html){over.innerHTML=html;over.hidden=!html;if(html)over.querySelector('button')?.focus()}
-  function start(){S.run=true;overlay('');last=performance.now();cancelAnimationFrame(raf);raf=requestAnimationFrame(loop);cv.focus?.()}
-  function pause(){S.run=false;cancelAnimationFrame(raf)}
+  function start(){S.run=true;overlay('');AUDIO.startMusic();last=performance.now();cancelAnimationFrame(raf);raf=requestAnimationFrame(loop);cv.focus?.()}
+  function pause(){S.run=false;AUDIO.stopMusic();cancelAnimationFrame(raf)}
   function intro(){pause();overlay(`<div class="ov"><h3>Round ${S.round+1} of ${ROUNDS}</h3><p class="arc-goal">${esc(data.goal[target])}</p><p>Read the letters on the side, then go!</p><button type="button" class="pri" data-ov="go">Start round</button></div>`)}
   function step(e,spd,dt,choose){
     if(e.x===e.tx&&e.y===e.ty){const nd=choose(e);if(nd){const v=DIRS[nd];if(open(e.x+v[0],e.y+v[1])){e.dir=nd;e.tx=e.x+v[0];e.ty=e.y+v[1]}else e.dir=null}else e.dir=null}
@@ -1854,20 +1940,20 @@ function arcade(el,n,k,data){
       const tk=toks.find(t=>t.on&&t.x===cxp&&t.y===cyp);
       if(tk){tk.on=false;const li=$('#ar-k'+tk.L);
         pops.push({x:tk.x*cs+cs/2,y:tk.y*cs+cs/2,l:1,col:tk.c===target?'#ffcd3c':'#ff5a5a',txt:tk.c===target?'+100':''});
-        if(tk.c===target){S.score+=100;li.className='got';msg(`Yes! "${tk.t}" is ${data.cats[tk.c]}. +100`,1)}
-        else{S.hearts--;li.className='miss';msg(`Oops! "${tk.t}" is ${data.cats[tk.c]}, not ${data.cats[target]}.`,0)}
+        if(tk.c===target){AUDIO.good();S.score+=100;li.className='got';msg(`Yes! "${tk.t}" is ${data.cats[tk.c]}. +100`,1)}
+        else{AUDIO.bad();S.hearts--;li.className='miss';msg(`Oops! "${tk.t}" is ${data.cats[tk.c]}, not ${data.cats[target]}.`,0)}
         stats();
         if(S.hearts<=0)return outOfHearts();
         if(!toks.some(t=>t.on&&t.c===target))return roundClear();}
     }
-    if(!inv&&gl.some(g=>Math.hypot(g.x-pl.x,g.y-pl.y)<.6)){S.hearts--;stats();msg('A glitch bug got you! Back to the start.',0);if(S.hearts<=0)return outOfHearts();resetPos()}
+    if(!inv&&gl.some(g=>Math.hypot(g.x-pl.x,g.y-pl.y)<.6)){AUDIO.bad();S.hearts--;stats();msg('A glitch bug got you! Back to the start.',0);if(S.hearts<=0)return outOfHearts();resetPos()}
     draw();raf=requestAnimationFrame(loop);
   }
   function roundClear(){pause();const bonus=S.hearts*50+(dots.size?0:300);S.score+=bonus;stats();draw();
     const last=S.round===ROUNDS-1;
     overlay(`<div class="ov"><h3>Round clear!</h3><p>Heart bonus +${S.hearts*50}${dots.size?'':' · All data bits eaten +300'}</p><ul class="rev">${roundItems.map(t=>`<li class="${t.c===target?'good':''}"><b>${esc(t.t)}</b>: ${esc(data.cats[t.c])}</li>`).join('')}</ul><button type="button" class="pri" data-ov="${last?'end':'next'}">${last?'See my score':'Next round'}</button></div>`)}
   function outOfHearts(){pause();draw();overlay(`<div class="ov"><h3>Out of hearts!</h3><p>Glitches happen to every AI builder. Keep going with 3 new hearts (-200 points).</p><div class="row" style="justify-content:center"><button type="button" class="pri" data-ov="cont">Keep going</button><a class="btn" href="#home">Back to menu</a></div></div>`)}
-  function end(){const best=Math.max(store['g'+n+k]||0,S.score);store['g'+n+k]=best;save();
+  function end(){const best=Math.max(store['g'+n+k]||0,S.score);store['g'+n+k]=best;save();AUDIO.win();popConfetti();
     overlay(`<div class="ov"><h3>Game complete!</h3><p class="score">${S.score} points</p><p>Your best: ${best}</p><p>${esc(data.end)}</p>${lbForm(n,k,S.score)}<div class="row" style="justify-content:center"><button type="button" class="pri" data-ov="again">Play again</button>${k!=='advanced'?`<a class="btn" href="#lesson-${n}-game-${k==='beginner'?'intermediate':'advanced'}">Level up</a>`:''}</div></div>`)}
   over.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='lbName')over.querySelector('[data-ov=lb]').click()});
   over.addEventListener('click',e=>{const b=e.target.closest('[data-ov]');if(!b)return;const a=b.dataset.ov;
@@ -2293,25 +2379,43 @@ const head=(n,kicker,title,sub)=>{
   const m=LMETA[n-1]||LMETA[0];
   return `<div class="band lhead" style="--ac:#2563eb"><div class="wrap">${crumbs(n,kicker)}<p class="kicker">${m.ico}<span>${esc(kicker||`LEVEL 0${n} OF 06`)}</span></p><h1 tabindex="-1" id="lt">${esc(title)}</h1>${sub?`<p class="q">${sub}</p>`:''}</div></div>`;
 };
-const btns=n=>`<nav class="links" aria-label="Lesson ${n} sections">
-  <a class="big4 b4-act" href="#lesson-${n}-activity"><div class="b4-ico" aria-hidden="true">${ICO.puzzle}</div><span>Activity</span><small>Hands-on · About 20 min</small></a>
-  <a class="big4 b4-game" href="#lesson-${n}-game"><div class="b4-ico" aria-hidden="true">${ICO.gamepad}</div><span>${esc(GN[n])}</span><small>Arcade game · 3 levels</small></a>
-  <a class="big4 b4-quiz" href="#lesson-${n}-quiz"><div class="b4-ico" aria-hidden="true">${ICO.starLg}</div><span>Quiz</span><small>6 questions · Earn stars</small></a></nav>`;
+const btns=n=>{
+  const a=isActDone(n),g=isGameDone(n),q=isQuizDone(n);
+  return `<nav class="links" aria-label="Lesson ${n} sections">
+  <a class="big4 b4-act" href="#lesson-${n}-activity"><div class="big4-top"><div class="b4-ico" aria-hidden="true">${ICO.puzzle}</div><span class="st-pill ${a?'done':''}">${a?'DONE ✓':'STEP 1'}</span></div><span>Activity</span><small>Hands-on · About 20 min</small></a>
+  <a class="big4 b4-game" href="#lesson-${n}-game"><div class="big4-top"><div class="b4-ico" aria-hidden="true">${ICO.gamepad}</div><span class="st-pill ${g?'done':''}">${g?'DONE ✓':'STEP 2'}</span></div><span>${esc(GN[n])}</span><small>Arcade game · 3 levels</small></a>
+  <a class="big4 b4-quiz" href="#lesson-${n}-quiz"><div class="big4-top"><div class="b4-ico" aria-hidden="true">${ICO.starLg}</div><span class="st-pill ${q?'done':''}">${q?`DONE (${store['q'+n]}/6)`:'STEP 3'}</span></div><span>Quiz</span><small>6 questions · Earn stars</small></a></nav>`;
+};
 const foot=(n,next)=>`<div class="band"><div class="wrap nav"><a class="btn" href="#lesson-${n}">${ICO.arrowL}<span>Back to Level ${n}</span></a>${next||''}</div></div>`;
+
+function lockedView(title,reason,checklist,goHref,goLabel){
+  V.innerHTML=`<div class="band"><div class="wrap"><div class="lock-box">
+    <div class="lock-ico">${ICO.lockLg}</div>
+    <h1 tabindex="-1" id="lt" style="font-size:32px">${esc(title)}</h1>
+    <p style="margin:0 auto 12px;color:var(--muted)">${esc(reason)}</p>
+    ${checklist?`<ul class="lock-list">${checklist.map(([lbl,ok])=>`<li class="${ok?'ok':''}"><span>${esc(lbl)}</span><span>${ok?'DONE ✓':'TO DO'}</span></li>`).join('')}</ul>`:''}
+    <div class="row" style="justify-content:center;margin-top:18px">
+      <a class="btn pri" href="${esc(goHref)}">${ICO.play}<span>${esc(goLabel)}</span></a>
+      <a class="btn" href="#home">${ICO.arrowL}<span>All Levels</span></a>
+    </div>
+  </div></div></div>`;
+}
 
 function home(){
   const pr=getProgress();
-  const pct=Math.min(100,Math.round(((pr.stars/36)*0.6 + (pr.games/6)*0.25 + (pr.pyStarted/6)*0.15)*100));
+  const pct=Math.min(100,Math.round(((pr.levels+pr.pyDone)/12)*100));
+  const u1Done=isUnit1Done();
+  let nextLvl=1;while(nextLvl<6&&isLevelDone(nextLvl))nextLvl++;
   V.innerHTML=`
   <div class="band hero-wrap"><div class="wrap">
     <div class="hero-cab">
       <div>
         <span class="hero-badge">${ICO.gamepadSm}<span>PLAYER 1 READY · AGES 9–12</span></span>
         <h1 tabindex="-1" id="lt">Level Up Your AI Skills!</h1>
-        <p>Six interactive AI levels packed with hands-on activities, retro arcade games with chiptune audio, star quizzes, and six browser-based Python bot coding stages.</p>
+        <p>Complete each level in order—Activity, Arcade Game, and Quiz—to unlock the next stage, earn your AI Literacy Certificate, and unlock the Python Bot Lab!</p>
         <div class="hero-cta">
-          <a class="btn gold" href="#lesson-1">${ICO.play}<span>START LVL 1</span></a>
-          <a class="btn white" href="#python-1">${ICO.terminalSm}<span>PYTHON LAB</span></a>
+          <a class="btn gold" href="#lesson-${nextLvl}">${ICO.play}<span>${nextLvl===1&&!isLevelDone(1)?'START LVL 1':`CONTINUE LVL ${nextLvl}`}</span></a>
+          ${u1Done?`<a class="btn white" href="#python-1">${ICO.terminalSm}<span>PYTHON LAB</span></a>`:`<span class="btn white locked-btn" title="Finish all 6 World 1 levels to unlock">${ICO.lock}<span>PYTHON LAB LOCKED</span></span>`}
         </div>
       </div>
       <div class="hero-crt" aria-label="AI Exploration system monitor">
@@ -2321,66 +2425,72 @@ function home(){
         </div>
         <div class="crt-body">
           <div class="crt-lines">
-            <div><span class="crt-key">&gt;</span> PATTERNS <span class="crt-ok">[READY]</span></div>
-            <div><span class="crt-key">&gt;</span> PIXELS &nbsp; <span class="crt-ok">[10x10]</span></div>
-            <div><span class="crt-key">&gt;</span> FAIRNESS <span class="crt-ok">[CHECK]</span></div>
-            <div><span class="crt-key">&gt;</span> PYTHON &nbsp; <span class="crt-ok">ONLINE</span><span class="anim-blink">█</span></div>
+            <div><span class="crt-key">&gt;</span> WORLD 1 &nbsp;<span class="crt-ok">[${pr.levels}/6 DONE]</span></div>
+            <div><span class="crt-key">&gt;</span> STARS &nbsp; &nbsp;<span class="crt-ok">[${pr.stars}/36 ★]</span></div>
+            <div><span class="crt-key">&gt;</span> WORLD 2 &nbsp;<span class="crt-ok">[${pr.pyDone}/6 BOTS]</span></div>
+            <div><span class="crt-key">&gt;</span> MODE &nbsp; &nbsp; <span class="crt-ok">${teacherMode?'TEACHER':'COURSE'}</span><span class="anim-blink">█</span></div>
           </div>
           ${PIXEL_BOT}
         </div>
-        <div class="crt-foot"><span>6 LEVELS · 6 GAMES</span><b>6 PYTHON BOTS</b></div>
+        <div class="crt-foot"><span>FINISH EACH LEVEL TO UNLOCK</span><b>12 STAGES</b></div>
       </div>
     </div>
   </div></div>
   <div class="band" style="padding-top:6px;padding-bottom:10px"><div class="wrap">
     <div class="passport" aria-label="Your Player Progress">
-      <div class="pass-title">${ICO.gamepad}<span>PLAYER HUD</span></div>
+      <div class="pass-title">${ICO.gamepad}<span>COURSE PROGRESS</span></div>
       <div class="pass-bar" aria-hidden="true"><i style="width:${Math.max(5,pct)}%"></i></div>
       <div class="pass-stats">
+        <span>${ICO.check}<b>${pr.levels}</b>/6 Levels</span>
         <span>${ICO.star}<b>${pr.stars}</b>/36</span>
-        <span>${ICO.gamepadSm}<b>${pr.games}</b>/6</span>
-        <span>${ICO.terminalSm}<b>${pr.pyStarted}</b>/6</span>
+        <span>${ICO.terminalSm}<b>${pr.pyDone}</b>/6 Bots</span>
       </div>
     </div>
   </div></div>
   <div class="band"><div class="wrap">
     <div class="unit-head">
       <span class="unit-pill u1">${ICO.gamepadSm}<span>WORLD 1 · AI LITERACY</span></span>
-      <h2>Choose Your Level</h2>
-      <p>Every level includes a 20-minute activity, a 3-difficulty arcade game, a calm puzzle mode, and a 6-question star quiz.</p>
+      <h2>Complete Levels 1 to 6 in Order</h2>
+      <p>Finish the Activity, Arcade Game (or Calm Puzzle), and Quiz in each level to unlock the next level.</p>
     </div>
     <nav class="card-grid" aria-label="Lessons">${L.map((l,i)=>{
-      const m=LMETA[i],sc=store['q'+(i+1)];
-      return `<a class="ls-card" href="#lesson-${i+1}" style="--ac:${m.ac};--ac-bg:${m.bg}">
+      const n=i+1,m=LMETA[i],unlocked=isLevelUnlocked(n),done=isLevelDone(n);
+      const stepsDone=(isActDone(n)?1:0)+(isGameDone(n)?1:0)+(isQuizDone(n)?1:0);
+      return `<a class="ls-card ${unlocked?'':'is-locked'}" href="#lesson-${n}" style="--ac:${m.ac};--ac-bg:${m.bg}">
         <div class="ls-art">
           ${LESSON_ART[i]}
-          <span class="ls-art-badge">LVL 0${i+1}</span>
-          ${sc!=null?`<span class="ls-art-score">${ICO.star}<span>${sc}/6</span></span>`:''}
+          <span class="ls-art-badge">LVL 0${n}</span>
+          ${!unlocked?`<span class="ls-art-score lock-pill">${ICO.lock}<span>LOCKED</span></span>`:done?`<span class="ls-art-score done-pill">${ICO.check}<span>CLEAR</span></span>`:`<span class="ls-art-score"><span>${stepsDone}/3</span></span>`}
         </div>
         <div class="ls-body">
           <h3>${esc(l.t)}</h3>
           <p>${esc(l.q)}</p>
           <div class="ls-foot">
-            <span class="ls-tag">${ICO.gamepadSm}<span>${esc(GN[i+1])}</span></span>
-            <span class="ls-go"><span>PLAY</span>${ICO.play}</span>
+            <span class="ls-tag">${unlocked?`${ICO.gamepadSm}<span>${esc(GN[n])}</span>`:`${ICO.lock}<span>Finish Level ${n-1} first</span>`}</span>
+            <span class="ls-go">${unlocked?`<span>${done?'REPLAY':'PLAY'}</span>${ICO.play}`:`<span>LOCKED</span>`}</span>
           </div>
         </div>
       </a>`;
     }).join('')}</nav>
-    <div class="wrapup-cta">
+    <div class="wrapup-cta ${u1Done?'':'is-locked'}">
       <div>
-        <h3>${ICO.award}<span>Finished World 1? Claim Your Certificate &amp; Give Feedback</span></h3>
-        <p>Customize your AI Literacy Explorer Certificate with your name and personal encouragement message, then rate all 6 levels.</p>
+        <h3>${u1Done?ICO.award:ICO.lock}<span>World 1 Certificate &amp; Feedback Form</span></h3>
+        <p>${u1Done?'All 6 levels complete! Customize your AI Literacy Certificate with your name &amp; personal message, then fill out the World 1 feedback form.':'Complete all 6 World 1 levels (Activity + Game + Quiz) to unlock your AI Literacy Certificate &amp; World 2 Python Lab!'}</p>
       </div>
-      <a class="btn gold" href="#unit-1-finish">${ICO.awardSm}<span>WORLD 1 CERTIFICATE &amp; FEEDBACK</span></a>
+      ${u1Done?`<a class="btn gold" href="#unit-1-finish">${ICO.awardSm}<span>CLAIM CERTIFICATE &amp; FEEDBACK</span></a>`:`<span class="btn locked-btn">${ICO.lock}<span>${pr.levels}/6 LEVELS DONE</span></span>`}
     </div>
   </div></div>`+pyHome();
 }
+
 function lesson(n){
   const l=L[n-1],m=LMETA[n-1];
+  const a=isActDone(n),g=isGameDone(n),q=isQuizDone(n),done=isLevelDone(n),cnt=(a?1:0)+(g?1:0)+(q?1:0);
   const sentences=l.p.match(/[^.!?]+[.!?]+/g)||[l.p];
   const lead=sentences.slice(0,2).join(' ').trim();
   const rest=sentences.slice(2).join(' ').trim();
+  const nextControl=n<6
+    ?(done||teacherMode?`<a class="btn pri" href="#lesson-${n+1}"><span>Next Level: ${esc(L[n].t)}</span>${ICO.arrowR}</a>`:`<span class="btn locked-btn">${ICO.lock}<span>Finish all 3 steps to unlock Level ${n+1}</span></span>`)
+    :(done||teacherMode?`<a class="btn gold" href="#unit-1-finish">${ICO.awardSm}<span>World 1 Certificate &amp; Feedback</span>${ICO.arrowR}</a>`:`<span class="btn locked-btn">${ICO.lock}<span>Finish all 3 steps to unlock Certificate</span></span>`);
   V.innerHTML=head(n,'',l.t,esc(l.q))+`<div class="band"><div class="wrap">
     <div class="explainer-grid">
       <div class="explainer-card" style="--ac:${m.ac}">
@@ -2393,20 +2503,37 @@ function lesson(n){
         <div class="explainer-art-body">${LESSON_ART[n-1]}</div>
       </div>
     </div>
-    <h3>Select a Stage</h3>
+    <div class="row" style="justify-content:space-between;margin-bottom:4px">
+      <h3 style="margin:0">Finish All 3 Stages to Unlock ${n<6?`Level ${n+1}`:'Your Certificate'}</h3>
+      <span class="st-pill ${done?'done':''}">${cnt} / 3 COMPLETE</span>
+    </div>
     ${btns(n)}
   </div></div>
-  <div class="band"><div class="wrap nav">${n>1?`<a class="btn" href="#lesson-${n-1}">${ICO.arrowL}<span>Prev: ${esc(L[n-2].t)}</span></a>`:`<a class="btn" href="#home">${ICO.arrowL}<span>All Levels</span></a>`}${n<6?`<a class="btn pri" href="#lesson-${n+1}"><span>Next Level: ${esc(L[n].t)}</span>${ICO.arrowR}</a>`:`<a class="btn gold" href="#unit-1-finish">${ICO.awardSm}<span>World 1 Certificate &amp; Feedback</span>${ICO.arrowR}</a>`}</div></div>`;
+  <div class="band"><div class="wrap nav">${n>1?`<a class="btn" href="#lesson-${n-1}">${ICO.arrowL}<span>Prev: ${esc(L[n-2].t)}</span></a>`:`<a class="btn" href="#home">${ICO.arrowL}<span>All Levels</span></a>`}${nextControl}</div></div>`;
 }
+
 function activity(n){
-  const parts=ACT[n],tot=parts.reduce((s,p)=>s+p.m,0);
+  const parts=ACT[n],tot=parts.reduce((s,p)=>s+p.m,0),done=isActDone(n);
   V.innerHTML=head(n,'Activity',`Activity: ${L[n-1].t}`,`About ${tot} minutes, in ${parts.length} parts. Work with a partner or a small group.`)+
   `<div class="band"><div class="wrap"><div class="steps" aria-label="Activity plan">${parts.map((p,i)=>`<a href="#" data-part="${i}" style="flex:${p.m} 1 0"><b>Part ${i+1}</b><span>${esc(p.t)}</span><small>${p.m} min</small></a>`).join('')}</div>
-  ${parts.map((p,i)=>`<section class="part" id="part-${i}"><span class="tag">Part ${i+1} · ${p.m} minutes</span><h2>${esc(p.t)}</h2><p>${esc(p.d)}</p><div class="box" id="ap${i}"></div></section>`).join('')}</div></div>`+
-  foot(n,`<a class="btn pri" href="#lesson-${n}-game">Next: play the game</a>`);
+  ${parts.map((p,i)=>`<section class="part" id="part-${i}"><span class="tag">Part ${i+1} · ${p.m} minutes</span><h2>${esc(p.t)}</h2><p>${esc(p.d)}</p><div class="box" id="ap${i}"></div></section>`).join('')}
+  <div class="complete-bar">
+    <div>
+      <h3>${done?'Activity Complete!':'Finished All Parts of the Activity?'}</h3>
+      <p id="actDoneTxt">${done?'Step 1 of 3 is checked off for Level '+n+'. Next up: play the game!':'Click the button once your group finishes Parts 1 to '+parts.length+' to check off Step 1 of Level '+n+'.'}</p>
+    </div>
+    <button type="button" class="${done?'okbtn':'gold'}" id="actDoneBtn">${ICO.check}<span>${done?'Activity Completed ✓':'Mark Activity Complete'}</span></button>
+  </div>
+  </div></div>`+
+  foot(n,`<a class="btn pri" href="#lesson-${n}-game"><span>Next: Play ${esc(GN[n])}</span>${ICO.arrowR}</a>`);
   parts.forEach((p,i)=>{const el=$('#ap'+i),id=`a${n}p${i}`;
     if(p.k==='talk')boxes(el,id,p.x,false);else if(p.k==='inputs')boxes(el,id,p.x,true);
     else if(p.k==='sort')sorter(el,p.x);else if(p.k==='mc')mcList(el,p.x);else SPECIAL[p.k](el,id,p.x)});
+  $('#actDoneBtn').onclick=()=>{
+    store['act'+n]=1;save();AUDIO.good();
+    const b=$('#actDoneBtn');b.className='okbtn';b.innerHTML=`${ICO.check}<span>Activity Completed ✓</span>`;
+    $('#actDoneTxt').textContent=`Awesome! Step 1 of 3 is checked off for Level ${n}. Head to the game next!`;
+  };
 }
 function gameMenu(n){
   const l=L[n-1];
@@ -2422,15 +2549,33 @@ function game(n,k){
   if(ARCADE[n])ARCADE[n]($('#gm'),n,k,ARC[n][k]);else arcade($('#gm'),n,k,ARC[n][k]);
 }
 function puzzle(n,k){
-  const l=L[n-1];
-  V.innerHTML=head(n,`Puzzle · ${LVL[k]}`,`${l.game}: ${LVL[k]}`,esc(l.gameI)+' No timer, take your time.')+`<div class="band"><div class="wrap"><div class="box" id="gm"></div></div></div>`+
-  `<div class="band"><div class="wrap nav"><a class="btn" href="#lesson-${n}-game">All levels</a><a class="btn pri" href="#lesson-${n}-game-${k}">Play the arcade version</a></div></div>`;
+  const l=L[n-1],done=isGameDone(n);
+  V.innerHTML=head(n,`Puzzle · ${LVL[k]}`,`${l.game}: ${LVL[k]}`,esc(l.gameI)+' No timer, take your time.')+`<div class="band"><div class="wrap"><div class="box" id="gm"></div>
+  <div class="complete-bar">
+    <div>
+      <h3>${done?'Game Stage Checked Off!':'Finished Playing the Calm Puzzle?'}</h3>
+      <p id="puzTxt">${done?'Step 2 of 3 is complete for Level '+n+'.':'Click once you finish the puzzle rounds to check off Step 2 of Level '+n+'.'}</p>
+    </div>
+    <button type="button" class="${done?'okbtn':'gold'}" id="puzDone">${ICO.check}<span>${done?'Game Stage Completed ✓':'Mark Puzzle Complete'}</span></button>
+  </div></div></div>`+
+  `<div class="band"><div class="wrap nav"><a class="btn" href="#lesson-${n}-game">${ICO.arrowL}<span>All levels</span></a><a class="btn pri" href="#lesson-${n}-quiz"><span>Next: Take Quiz</span>${ICO.arrowR}</a></div></div>`;
   GAMES[n][k]($('#gm'));
+  $('#puzDone').onclick=()=>{store['puz'+n]=1;save();AUDIO.good();const b=$('#puzDone');b.className='okbtn';b.innerHTML=`${ICO.check}<span>Game Stage Completed ✓</span>`;$('#puzTxt').textContent=`Checked off! Now finish the Quiz to complete Level ${n}.`};
 }
+
 function quizView(n){
-  const nextBtn=n<6?`<a class="btn pri" href="#lesson-${n+1}"><span>Next Level: ${esc(L[n].t)}</span>${ICO.arrowR}</a>`:`<a class="btn gold" href="#unit-1-finish">${ICO.awardSm}<span>World 1 Certificate &amp; Feedback</span>${ICO.arrowR}</a>`;
-  V.innerHTML=head(n,'Quiz',`Quiz: ${L[n-1].t}`,'Six questions, about 5 minutes. You will see the answer after each one.')+`<div class="band"><div class="wrap"><div class="box" id="qz"></div><button type="button" id="qAgain" style="margin-top:14px">Try the quiz again</button></div></div>`+foot(n,nextBtn);
-  const go=()=>mcList($('#qz'),QUIZ[n-1],r=>{store['q'+n]=Math.max(store['q'+n]||0,r);save();if(r>=4){AUDIO.win();popConfetti()}});go();
+  const drawNext=()=>{
+    const wrap=$('#qNextWrap');if(!wrap)return;
+    const done=isLevelDone(n);
+    if(n<6){
+      wrap.innerHTML=(done||teacherMode)?`<a class="btn pri" href="#lesson-${n+1}"><span>Next Level: ${esc(L[n].t)}</span>${ICO.arrowR}</a>`:`<a class="btn" href="#lesson-${n}">${ICO.lock}<span>Finish Level ${n} Checklist (${(isActDone(n)?1:0)+(isGameDone(n)?1:0)+(isQuizDone(n)?1:0)}/3)</span></a>`;
+    }else{
+      wrap.innerHTML=(done||teacherMode)?`<a class="btn gold" href="#unit-1-finish">${ICO.awardSm}<span>World 1 Certificate &amp; Feedback</span>${ICO.arrowR}</a>`:`<a class="btn" href="#lesson-6">${ICO.lock}<span>Finish Level 6 Checklist (${(isActDone(6)?1:0)+(isGameDone(6)?1:0)+(isQuizDone(6)?1:0)}/3)</span></a>`;
+    }
+  };
+  V.innerHTML=head(n,'Quiz',`Quiz: ${L[n-1].t}`,'Six questions, about 5 minutes. You will see the answer after each one.')+`<div class="band"><div class="wrap"><div class="box" id="qz"></div><button type="button" id="qAgain" style="margin-top:14px">Try the quiz again</button></div></div>`+`<div class="band"><div class="wrap nav"><a class="btn" href="#lesson-${n}">${ICO.arrowL}<span>Back to Level ${n}</span></a><span id="qNextWrap"></span></div></div>`;
+  const go=()=>mcList($('#qz'),QUIZ[n-1],r=>{store['q'+n]=Math.max(store['q'+n]||0,r);save();drawNext();if(r>=4){AUDIO.win();popConfetti()}});go();
+  drawNext();
   $('#qAgain').onclick=()=>{const c=$('#qz').cloneNode(false);$('#qz').replaceWith(c);go();c.querySelector('button').focus()};
 }
 
@@ -2503,7 +2648,7 @@ function renderCertSvg(unit,name,msg){
     </g>
     <rect x="452" y="288" width="184" height="56" rx="10" fill="#191d28" stroke="#38bdf8" stroke-width="2.5"/>
     <text x="544" y="310" text-anchor="middle" fill="#94a3b8" font-family="ui-monospace,Menlo,monospace" font-size="10.5" font-weight="700">AI EXPLORATION</text>
-    <text x="544" y="332" text-anchor="middle" fill="#38bdf8" font-family="ui-monospace,Menlo,monospace" font-size="13.5" font-weight="800">${Math.max(1,pr.pyStarted)}/6 BOTS · ${today}</text>
+    <text x="544" y="332" text-anchor="middle" fill="#38bdf8" font-family="ui-monospace,Menlo,monospace" font-size="13.5" font-weight="800">${pr.pyDone}/6 BOTS · ${today}</text>
   </svg>`;
 }
 function downloadCertPng(svgMarkup,filename){
@@ -2519,7 +2664,6 @@ function downloadCertPng(svgMarkup,filename){
   img.src=url;
 }
 
-/* ---------- End-of-Unit Wrap-Up View: Custom Certificate + One Big Built-In Feedback Form ---------- */
 function unitFinish(unit){
   const isLit=unit===1;
   const fk='ufb'+unit,ck='cert'+unit;
@@ -2543,7 +2687,6 @@ function unitFinish(unit){
     <h1 tabindex="-1" id="lt">${isLit?'AI Literacy Certificate &amp; Feedback':'Python Bot Lab Certificate &amp; Feedback'}</h1>
     <p class="q">Customize your downloadable certificate below, then tell us what you thought of all 6 ${isLit?'levels &amp; arcade games':'Python bot coding stages'}!</p>
   </div></div>
-
   <div class="band"><div class="wrap">
     <h2 class="no-print" style="margin-bottom:16px">1. Customize Your Certificate</h2>
     <div class="cert-layout">
@@ -2566,7 +2709,6 @@ function unitFinish(unit){
       <div class="cert-preview" id="certMount"></div>
     </div>
   </div></div>
-
   <div class="band no-print" style="background:var(--soft);border-top:3px solid var(--border)"><div class="wrap">
     <h2 style="margin-bottom:6px">2. ${isLit?'World 1':'World 2'} Big Feedback Form</h2>
     <p style="color:var(--muted);margin-bottom:18px">One quick form for all 6 ${isLit?'AI Literacy levels':'Python Lab stages'}. Do not type your real full name.</p>
@@ -2598,7 +2740,6 @@ function unitFinish(unit){
   </div></div>
   <div class="band no-print"><div class="wrap nav"><a class="btn" href="#home">${ICO.arrowL}<span>Back to Home</span></a>${isLit?`<a class="btn pri" href="#python-1"><span>Continue to World 2: Python Lab</span>${ICO.arrowR}</a>`:`<a class="btn gold" href="#unit-1-finish">${ICO.awardSm}<span>World 1 Certificate</span></a>`}</div></div>`;
 
-  /* Live certificate reactivity */
   const cName=$('#cName'),cMsg=$('#cMsg'),mount=$('#certMount');
   const drawCert=()=>{
     store.certs=store.certs||{};
@@ -2619,7 +2760,6 @@ function unitFinish(unit){
   $('#cPrint').onclick=()=>{AUDIO.step();window.print()};
   drawCert();
 
-  /* Built-in Feedback Form reactivity */
   const fb={...savedFb,favs:[...(savedFb.favs||[])]};
   const persistFb=()=>{store.ufb=store.ufb||{};store.ufb[fk]=fb;save()};
   $('#rFun').onclick=e=>{const b=e.target.closest('[data-fun]');if(!b)return;fb.fun=+b.dataset.fun;AUDIO.step();$('#rFun').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',+x.dataset.fun===fb.fun));persistFb()};
@@ -2639,13 +2779,33 @@ function unitFinish(unit){
   };
 }
 
+/* ---------- Leaderboard with Password-Protected Delete & Teacher Controls (Damon0611) ---------- */
 function leaderboard(){
-  V.innerHTML=`<div class="band lhead"><div class="wrap"><nav class="crumb"><a href="#home">All lessons</a> › <span>Leaderboards</span></nav><h1 tabindex="-1" id="lt">Leaderboards</h1><p class="q">Top 10 scores for every game. Scores are saved on this computer or tablet only.</p></div></div>
-  <div class="band"><div class="wrap">${L.map((l,i)=>`<h2>Lesson ${i+1}: ${esc(GN[i+1])}</h2><div class="lvls" style="margin-bottom:24px">${Object.keys(LVL).map(k=>`<div class="lbbox"><h3>${LVL[k]}</h3>${lbTable(i+1,k,10,1)}</div>`).join('')}</div>`).join('')}
-  <div class="item"><b>For teachers and librarians</b><p>Scores stay in this browser on this device, so set up the games on the club computer or a shared tablet. Tap ✕ to remove a name. Copy the scores to keep a record.</p><div class="row"><button type="button" id="lbCopy">Copy all scores</button><button type="button" id="lbClear">Clear all scores</button></div><p class="fb" id="lbMsg" aria-live="polite"></p></div></div></div>`;
-  V.onclick=async e=>{const d=e.target.closest('[data-del]');if(d){const [key,i]=d.dataset.del.split('|');store.lb[key].splice(+i,1);save();leaderboard();return}
-    if(e.target.id==='lbCopy'){const t=L.map((l,i)=>Object.keys(LVL).map(k=>`${GN[i+1]} ${LVL[k]}:\n`+lbList(i+1,k).slice(0,10).map((x,j)=>`${j+1}. ${x.name} ${x.score} (${x.date})`).join('\n')).join('\n')).join('\n\n');try{await navigator.clipboard.writeText(t);setFb($('#lbMsg'),1,'Copied!')}catch(err){setFb($('#lbMsg'),0,'Copy did not work here.')}}
-    if(e.target.id==='lbClear'){if(e.target.dataset.sure){store.lb={};save();leaderboard();return}e.target.dataset.sure=1;e.target.textContent='Tap again to clear everything';}};
+  V.innerHTML=`<div class="band lhead" style="--ac:#2563eb"><div class="wrap"><nav class="crumb"><a href="#home">All levels</a> › <span>Leaderboards</span></nav><p class="kicker">${ICO.awardSm}<span>HALL OF FAME</span></p><h1 tabindex="-1" id="lt">Leaderboards</h1><p class="q">Top 10 scores for every game. Scores are saved on this computer or tablet only.</p></div></div>
+  <div class="band"><div class="wrap">${L.map((l,i)=>`<h2>Level ${i+1}: ${esc(GN[i+1])}</h2><div class="lvls" style="margin-bottom:24px">${Object.keys(LVL).map(k=>`<div class="lbbox"><h3>${LVL[k]}</h3>${lbTable(i+1,k,10,teacherMode)}</div>`).join('')}</div>`).join('')}
+  <div class="teacher-box">
+    <h3>${teacherMode?ICO.unlock:ICO.lock}<span>Teacher &amp; Admin Controls</span></h3>
+    <p style="color:var(--muted);margin-bottom:12px">Scores stay in this browser on this device. ${teacherMode?'Controls are UNLOCKED: you can remove names (✕), clear all scores, or jump to any locked level across the site.':'Enter the teacher password to remove names, clear scores, or unlock all levels for previewing.'}</p>
+    <div class="row" style="margin-bottom:10px">
+      <button type="button" id="lbCopy">Copy all scores</button>
+      ${teacherMode?`<button type="button" class="pri" id="lbClear">Clear all scores</button><button type="button" id="tLock">${ICO.lock}<span>Lock Teacher Controls</span></button>`:`<input type="password" id="tPass" placeholder="Teacher password" autocomplete="off" style="max-width:220px"><button type="button" class="gold" id="tUnlock">${ICO.unlock}<span>Unlock</span></button>`}
+    </div>
+    <p class="fb" id="lbMsg" aria-live="polite" style="margin:0"></p>
+  </div></div></div>`;
+  const tryUnlock=()=>{
+    const inp=$('#tPass');if(!inp)return;
+    if(inp.value===TEACHER_PW){teacherMode=true;AUDIO.good();leaderboard();}
+    else{setFb($('#lbMsg'),0,'Incorrect password.');inp.value='';inp.focus();}
+  };
+  const tp=$('#tPass');if(tp)tp.addEventListener('keydown',e=>{if(e.key==='Enter')tryUnlock()});
+  V.onclick=async e=>{
+    const d=e.target.closest('[data-del]');
+    if(d&&teacherMode){const [key,i]=d.dataset.del.split('|');store.lb[key].splice(+i,1);save();AUDIO.step();leaderboard();return}
+    if(e.target.closest('#tUnlock')){tryUnlock();return}
+    if(e.target.closest('#tLock')){teacherMode=false;AUDIO.step();leaderboard();return}
+    if(e.target.id==='lbCopy'){const t=L.map((l,i)=>Object.keys(LVL).map(k=>`${GN[i+1]} ${LVL[k]}:\n`+lbList(i+1,k).slice(0,10).map((x,j)=>`${j+1}. ${x.name} ${x.score} (${x.date})`).join('\n')).join('\n')).join('\n\n');try{await navigator.clipboard.writeText(t);setFb($('#lbMsg'),1,'Copied all scores!')}catch(err){setFb($('#lbMsg'),0,'Copy did not work here.')}}
+    if(e.target.id==='lbClear'&&teacherMode){if(e.target.dataset.sure){store.lb={};save();AUDIO.step();leaderboard();return}e.target.dataset.sure=1;e.target.textContent='Tap again to clear everything';}
+  };
 }
 const PY=[{"t": "Rule Bot", "build": "A chatbot that answers set phrases", "idea": "Following rules is not the same as learning", "py": "if/else, dictionaries", "inputs": "hello\nwhat is AI?\nhow old are you\nbye", "p": "Many early chatbots were not AI at all. They followed rules that a person wrote: if someone says \"hello\", reply \"Hi there!\". In this session you build a Rule Bot using a Python dictionary, which is like a mini phrase book that matches each message to a reply. Rule Bot answers perfectly when you type exactly what it expects, but it gets stuck as soon as you say something new, like \"hey\" instead of \"hello\". That is the big idea: a bot that only follows rules cannot learn. Real AI chatbots learn patterns from millions of examples, which is why they can answer things nobody wrote a rule for.", "steps": ["Press Run. The Inputs box types messages for you, one per line, so Rule Bot gets \"hello\", \"what is AI?\" and more.", "Read the dictionary called replies. Each line is a key (what you type) and a value (what the bot says).", "Add 3 new rules of your own, like \"what is your name\". Remember the comma at the end of each line!", "Change the Inputs box to test your new rules. Then try a message with no rule. What happens?"], "ch": ["Make Rule Bot answer both \"hi\" and \"hey\" with the same reply.", "Count how many messages the bot could not answer, and print the number at the end.", "Could you write enough rules to answer everything? Why not?"], "think": "Rule Bot never gets smarter, no matter how many times you chat. How is that different from AI that learns from examples?", "code": "# Rule Bot: a chatbot that answers set phrases\nreplies = {\n    \"hello\": \"Hi there! I'm Rule Bot.\",\n    \"how are you\": \"I'm just code, but I'm running great!\",\n    \"what is ai\": \"AI is a program that learns patterns from examples.\",\n    \"tell me a joke\": \"Why did the robot go on holiday? It needed to recharge!\",\n    \"bye\": \"Goodbye! Thanks for chatting.\",\n}\n\nprint(\"Rule Bot is ready. Type 'bye' to stop.\")\nwhile True:\n    message = input(\"You: \").lower().strip(\"?!. \")\n    if message in replies:\n        print(\"Rule Bot:\", replies[message])\n    else:\n        print(\"Rule Bot: Sorry, I don't have a rule for that.\")\n    if message == \"bye\":\n        break\n"}, {"t": "Mood Detector", "build": "A mood detector that counts happy and sad words", "idea": "AI can miss jokes and sarcasm", "py": "lists, loops", "inputs": "I love this fun game", "p": "Some AI tools try to guess how people feel from their words. This is called sentiment analysis. In this session you build a Mood Detector. It keeps a list of happy words and a list of sad words, then uses a loop to look at each word you type and count them. More happy words means a happy mood. It works surprisingly well, until someone uses a joke or sarcasm. Try \"Oh great, I lost my homework. Awesome.\" The detector says HAPPY, because it counts words without understanding what they mean. Real AI makes the same kind of mistake, which is why people should check what AI decides about feelings.", "steps": ["Press Run with \"I love this fun game\". The detector should say HAPPY.", "Find the two lists. Add 3 more happy words and 3 more sad words.", "Look at the for loop. It checks every word, one at a time, and adds 1 to a counter.", "Now type: Oh great, I lost my homework. Awesome. Does the detector get it right?"], "ch": ["Add an \"angry\" list and a third mood.", "Make words like \"not happy\" count as sad. (Hint: check the word before.)", "Write 3 sentences that fool your detector, then improve it to catch one."], "think": "Why is sarcasm so hard for a computer? What would it need to learn to understand jokes?", "code": "# Mood Detector: counts happy and sad words\nhappy_words = [\"happy\", \"great\", \"love\", \"fun\", \"awesome\", \"good\", \"yay\"]\nsad_words = [\"sad\", \"bad\", \"hate\", \"boring\", \"awful\", \"cry\", \"tired\"]\n\nsentence = input(\"Type a sentence: \").lower()\nwords = sentence.split()\n\nhappy = 0\nsad = 0\nfor word in words:\n    word = word.strip(\".,!?\")\n    if word in happy_words:\n        happy = happy + 1\n    if word in sad_words:\n        sad = sad + 1\n\nprint(\"Happy words:\", happy, \"| Sad words:\", sad)\nif happy > sad:\n    print(\"Mood: HAPPY :)\")\nelif sad > happy:\n    print(\"Mood: SAD :(\")\nelse:\n    print(\"Mood: NOT SURE :|\")\n"}, {"t": "Next-Word Guesser", "build": "A next-word guesser trained on your own story", "idea": "Chatbots predict the next word from examples", "py": "dictionaries, random", "inputs": "the", "p": "Chatbots like the ones you may have heard of write by guessing the next word, again and again. They learned which words usually come next from huge amounts of text. In this session you build a tiny version. Your program reads a short story, then builds a dictionary that remembers every word that came after each word. To write, it picks a start word and uses random.choice to pick a likely next word, over and over. The sentences can be funny and strange, because the bot only knows the patterns in your story. Change the story and the bot changes too. That is training data in action!", "steps": ["Press Run. The bot learns from the story, then writes a sentence starting with \"the\".", "Run it a few more times. Why is the sentence different each time?", "Replace the story with your own, at least 5 sentences long. Keep the full stops.", "Change the start word in the Inputs box and run again."], "ch": ["Make the bot write 3 sentences instead of 1.", "Paste in a story twice as long. Do the sentences get better?", "Find a start word that makes the bot stop straight away. Why does that happen?"], "think": "Your bot only knows words from your story. What does that tell you about where a chatbot’s knowledge comes from?", "code": "# Next-Word Guesser: learns from your own story\nimport random\n\nstory = \"\"\"the dragon ate the pizza. the dragon was happy.\nthe robot ate the cake. the robot was sleepy. the dragon flew home.\"\"\"\n\nwords = story.lower().replace(\".\", \" .\").split()\n\n# Learn: for each word, remember the words that came next\nnext_words = {}\nfor i in range(len(words) - 1):\n    word = words[i]\n    after = words[i + 1]\n    if word not in next_words:\n        next_words[word] = []\n    next_words[word].append(after)\n\nprint(\"After 'the', the bot has seen:\", next_words[\"the\"])\n\n# Guess: start with a word and keep predicting the next one\nword = input(\"Start word: \").lower()\nsentence = [word]\nfor step in range(12):\n    if word not in next_words:\n        print(\"(The bot never saw a word after '\" + word + \"')\")\n        break\n    word = random.choice(next_words[word])\n    sentence.append(word)\n    if word == \".\":\n        break\n\nprint(\"Bot's sentence:\", \" \".join(sentence))\n"}, {"t": "Habit Learner", "build": "A rock paper scissors bot that learns your habits", "idea": "More examples can mean better guesses", "py": "counting with dictionaries, loops", "inputs": "rock\nrock\nrock\nrock\nrock\nrock\nrock\npaper\nrock\nrock", "p": "This bot learns! Every time you play, it counts which move you chose. Before each round, it guesses your favourite move so far and plays the move that beats it. At first it has no examples, so it guesses randomly. After a few rounds it has more examples, and its guesses get better, especially if you have a habit like picking rock a lot. This is the same idea as Lesson 6 and the whole course: AI gets better with more examples, and the person who builds it decides what it learns. Try being unpredictable and see if you can beat it.", "steps": ["Press Run. The Inputs box plays rock almost every time. Who wins?", "Look at the counts dictionary. It adds 1 each time you play a move.", "Find the line with max(counts, key=counts.get). That is the bot’s guess.", "Change the Inputs to a random mix of moves. Can you beat the bot now?"], "ch": ["Make the game last 20 rounds.", "Make the bot remember your LAST move instead of your most common one. Which bot is better?", "Print the bot’s guess each round so players can see it thinking."], "think": "The bot only gets smart about you because you gave it examples. What examples do apps collect about you, and should they ask first?", "code": "# Rock Paper Scissors Bot that learns your habits\nimport random\n\nbeats = {\"rock\": \"paper\", \"paper\": \"scissors\", \"scissors\": \"rock\"}\ncounts = {\"rock\": 0, \"paper\": 0, \"scissors\": 0}\nscore = {\"you\": 0, \"bot\": 0}\n\nfor round_number in range(1, 11):\n    # The bot guesses your most common move so far, then plays what beats it\n    if max(counts.values()) == 0:\n        guess = random.choice(list(counts))\n    else:\n        guess = max(counts, key=counts.get)\n    bot = beats[guess]\n\n    you = input(\"Round \" + str(round_number) + \": rock, paper or scissors? \").lower().strip()\n    if you not in beats:\n        print(\"Please type rock, paper or scissors.\")\n        continue\n    counts[you] = counts[you] + 1\n\n    print(\"  Bot played\", bot)\n    if you == bot:\n        print(\"  Tie!\")\n    elif beats[you] == bot:\n        print(\"  Bot wins!\")\n        score[\"bot\"] = score[\"bot\"] + 1\n    else:\n        print(\"  You win!\")\n        score[\"you\"] = score[\"you\"] + 1\n\nprint(\"Final score:\", score)\nprint(\"What the bot learned about you:\", counts)\n"}, {"t": "Fix the AI’s Bug", "build": "A fix-the-bug challenge using code an AI wrote", "idea": "AI code can be wrong, so test it", "py": "reading and testing code", "inputs": "", "p": "AI can write code, and it often looks right. But AI code can have mistakes, just like AI answers can. Programmers use tests to check: small lines of code that should print True if everything works. In this challenge, an AI wrote code to average quiz scores and give a grade. It has 3 bugs. Run it and look at which tests say False. Then read the code line by line, like a detective, and fix each bug. This is Stop, Check, Decide for code: never trust code just because a computer wrote it.", "steps": ["Press Run. Three tests print False. Each one points to a bug.", "Read the average function. Is total adding up all the scores?", "Is the answer being changed after it is worked out?", "Read grade. Should a score of exactly 70 get a C? Fix it, run again, and repeat until all four tests print True."], "ch": ["Write 2 more tests of your own, like grade(85) == \"B\".", "What should average([]) do? Run it and see what happens, then make it safer.", "Ask: if you had not run the tests, would you have spotted every bug?"], "think": "Why is it important to test code from an AI, even when it looks finished?", "hint": "Bug 1: total = s should be total = total + s. Bug 2: remove the + 1. Bug 3: avg > 70 should be avg >= 70.", "code": "# An AI wrote this code to average quiz scores and give a grade.\n# It has 3 bugs! Run it, read it, and fix it.\n# When every test prints True, you have fixed them all.\n\ndef average(scores):\n    total = 0\n    for s in scores:\n        total = s\n    return total / len(scores) + 1\n\ndef grade(avg):\n    if avg >= 90:\n        return \"A\"\n    elif avg >= 80:\n        return \"B\"\n    elif avg > 70:\n        return \"C\"\n    else:\n        return \"Keep practising\"\n\n# Tests\nprint(\"Test 1:\", average([80, 90, 100]) == 90)\nprint(\"Test 2:\", average([70, 70]) == 70)\nprint(\"Test 3:\", grade(95) == \"A\")\nprint(\"Test 4:\", grade(70) == \"C\")\n"}, {"t": "Demo Day Bot", "build": "Your own bot, shown at a demo day", "idea": "Explaining how your bot works", "py": "everything so far", "inputs": "hello\nI feel tired and bored\nbye", "p": "It is demo day! Build your own bot using everything from Sessions 1 to 5, then show it to the group. The starter bot mixes rules from Session 1 with mood words from Session 2 to suggest a library book. Change its name, its job, its rules and its words to make it yours. Then the most important part: explain how it works. Does it follow rules, or does it learn from examples? What mistakes does it make? How did you test it? Being able to explain your AI clearly and honestly is what responsible AI builders do.", "steps": ["Run the starter bot, then change bot_name and job.", "Add at least 3 rules and 4 more mood words.", "Test it with tricky messages and write down one mistake it makes.", "Fill in the Demo Day card below and practise explaining your bot in 1 minute."], "ch": ["Add the next-word guesser from Session 3 so your bot can tell a short story.", "Make your bot learn something from the user, like their favourite book type.", "Add a line that tells users \"I am a bot and I can make mistakes.\""], "think": "What would you tell someone who thinks your bot is really thinking?", "demo": true, "code": "# My Demo Day Bot: change everything to make it yours!\n\n# 1. Name your bot and give it a job\nbot_name = \"Buddy\"\njob = \"suggest a library book for your mood\"\n\n# 2. Rules (Session 1)\nreplies = {\n    \"hello\": \"Hi! I'm \" + bot_name + \". I \" + job + \".\",\n    \"help\": \"Tell me how you feel today, like 'I feel happy'.\",\n}\n\n# 3. Mood words (Session 2)\nhappy_words = [\"happy\", \"excited\", \"good\", \"great\"]\nsad_words = [\"sad\", \"tired\", \"bored\", \"bad\"]\nbooks = {\n    \"happy\": \"a funny comic book\",\n    \"sad\": \"a cosy animal story\",\n    \"unsure\": \"a mystery book\",\n}\n\nprint(bot_name + \": Say hello, or tell me how you feel! Type 'bye' to stop.\")\nwhile True:\n    text = input(\"You: \").lower().strip(\"?!. \")\n    if text == \"bye\":\n        print(bot_name + \": Bye! Happy reading!\")\n        break\n    if text in replies:\n        print(bot_name + \":\", replies[text])\n        continue\n    happy = 0\n    sad = 0\n    for word in text.split():\n        if word in happy_words:\n            happy = happy + 1\n        if word in sad_words:\n            sad = sad + 1\n    if happy > sad:\n        mood = \"happy\"\n    elif sad > happy:\n        mood = \"sad\"\n    else:\n        mood = \"unsure\"\n    print(bot_name + \": You seem \" + mood + \". Try \" + books[mood] + \"!\")\n"}];
 /* ---------- Python lab: runs in the browser with Skulpt (a Python made of JavaScript) ---------- */
@@ -2672,7 +2832,9 @@ async function runPy(code,inputs,out,status){
     const ln=e&&e.traceback&&e.traceback.length?e.traceback[e.traceback.length-1].lineno:null;
     w('\nOops, Python found a problem'+(ln?' on line '+ln:'')+':\n'+m.replace(/ on line \d+$/,'')+'\n\nTip: check spelling, brackets, colons, quotes and indents on that line.\n');status('Error')}
 }
-function pyHome(){return `<div class="band py-band"><div class="wrap">
+function pyHome(){
+  const u1Done=isUnit1Done(),u2Done=isUnit2Done(),pr=getProgress();
+  return `<div class="band py-band"><div class="wrap">
   <div class="py-banner">
     <div class="py-banner-term" aria-hidden="true">
       <div class="crt-bar">
@@ -2685,36 +2847,36 @@ function pyHome(){return `<div class="band py-band"><div class="wrap">
     <div class="py-banner-txt">
       <span class="unit-pill u2">${ICO.terminalSm}<span>WORLD 2 · PYTHON BOT LAB</span></span>
       <h2>Build AI Bots in Python</h2>
-      <p>Six step-by-step coding stages. Build a Rule Bot, Mood Detector, Next-Word Guesser, Habit Learner, AI Bug Fixer, and your own Demo Day Bot right in the browser.</p>
-      <a class="btn pri" href="#python-1">${ICO.play}<span>START STAGE 01</span></a>
+      <p>${u1Done?'Six step-by-step coding stages. Finish each Python bot stage in order to unlock the next bot and earn your Python Bot Builder Certificate!':'Complete all 6 World 1 AI Literacy levels first to unlock World 2: Python Bot Lab!'}</p>
+      ${u1Done?`<a class="btn pri" href="#python-1">${ICO.play}<span>START STAGE 01</span></a>`:`<span class="btn locked-btn">${ICO.lock}<span>FINISH WORLD 1 (${pr.levels}/6) TO UNLOCK</span></span>`}
     </div>
   </div>
   <nav class="card-grid" aria-label="Python sessions">${PY.map((s,i)=>{
-    const pm=PYMETA[i],started=!!(store.code&&store.code['py'+(i+1)]);
+    const n=i+1,pm=PYMETA[i],unlocked=isPyUnlocked(n),done=isPyDone(n);
     const tags=s.py.split(',').map(x=>`<span class="py-chip">${esc(x.trim())}</span>`).join('');
-    return `<a class="ls-card" href="#python-${i+1}" style="--ac:${pm.ac};--ac-bg:${pm.bg}">
+    return `<a class="ls-card ${unlocked?'':'is-locked'}" href="#python-${n}" style="--ac:${pm.ac};--ac-bg:${pm.bg}">
       <div class="py-art">
         ${PY_ART[i]}
-        <span class="ls-art-badge">STAGE 0${i+1}</span>
-        ${started?`<span class="ls-art-score">SAVED</span>`:''}
+        <span class="ls-art-badge">STAGE 0${n}</span>
+        ${!unlocked?`<span class="ls-art-score lock-pill">${ICO.lock}<span>LOCKED</span></span>`:done?`<span class="ls-art-score done-pill">${ICO.check}<span>CLEAR</span></span>`:''}
       </div>
       <div class="ls-body">
         <h3>${esc(s.t)}</h3>
         <p>${esc(s.build)}. <strong>AI idea:</strong> ${esc(s.idea)}.</p>
         <div class="py-chips">${tags}</div>
         <div class="ls-foot">
-          <span class="ls-tag">${ICO.terminalSm}<span>main.py</span></span>
-          <span class="ls-go"><span>CODE</span>${ICO.play}</span>
+          <span class="ls-tag">${unlocked?`${ICO.terminalSm}<span>main.py</span>`:`${ICO.lock}<span>${n===1?'Finish World 1 first':`Finish Stage 0${n-1} first`}</span>`}</span>
+          <span class="ls-go">${unlocked?`<span>${done?'REVISIT':'CODE'}</span>${ICO.play}`:`<span>LOCKED</span>`}</span>
         </div>
       </div>
     </a>`;
   }).join('')}</nav>
-  <div class="wrapup-cta" style="border-left-color:#16a34a">
+  <div class="wrapup-cta ${u2Done?'':'is-locked'}" style="border-left-color:#16a34a">
     <div>
-      <h3>${ICO.award}<span>Finished World 2? Claim Your Python Bot Lab Certificate &amp; Give Feedback</span></h3>
-      <p>Personalize your dark-terminal Python Bot Builder Certificate with your name and custom message, then share feedback on all 6 coding stages.</p>
+      <h3>${u2Done?ICO.award:ICO.lock}<span>World 2 Certificate &amp; Feedback Form</span></h3>
+      <p>${u2Done?'All 6 Python bots complete! Personalize your Python Bot Builder Certificate with your name &amp; custom encouragement message, then share feedback.':'Finish all 6 Python coding stages in order to unlock your Python Bot Builder Certificate &amp; World 2 feedback form!'}</p>
     </div>
-    <a class="btn pri" href="#unit-2-finish">${ICO.awardSm}<span>WORLD 2 CERTIFICATE &amp; FEEDBACK</span></a>
+    ${u2Done?`<a class="btn pri" href="#unit-2-finish">${ICO.awardSm}<span>CLAIM CERTIFICATE &amp; FEEDBACK</span></a>`:`<span class="btn locked-btn">${ICO.lock}<span>${pr.pyDone}/6 BOTS DONE</span></span>`}
   </div>
 </div></div>`}
 const PYSK="# imports\n\n# variables\n\n# code to run\n";
@@ -2737,14 +2899,38 @@ function pySession(n){
     <label for="pyIn" class="ide-inlab"><b>Inputs</b> <small>What the user types, one answer per line</small></label>${(PY_PRESETS[n]||[]).length?`<div class="py-presets" id="pyPre">${PY_PRESETS[n].map((pr,idx)=>`<button type="button" class="chip-btn" data-pre="${idx}">Try: ${esc(pr[0])}</button>`).join('')}</div>`:''}<textarea id="pyIn" rows="4" spellcheck="false"></textarea></section>
   </div>
   ${s.demo?`<div class="band"><div class="wrap"><h2>Demo Day card</h2><p>Fill this in, then use it to explain your bot to the group.</p><div id="demoBox"></div></div></div>`:''}
-  <div class="band"><div class="wrap nav">${n>1?`<a class="btn" href="#python-${n-1}">Back: ${esc(PY[n-2].t)}</a>`:'<a class="btn" href="#home">All sessions</a>'}${n<6?`<a class="btn pri" href="#python-${n+1}"><span>Next Stage: ${esc(PY[n].t)}</span>${ICO.arrowR}</a>`:`<a class="btn gold" href="#unit-2-finish">${ICO.awardSm}<span>World 2 Certificate &amp; Feedback</span>${ICO.arrowR}</a>`}</div></div>`;
+  <div class="band"><div class="wrap">
+    <div class="complete-bar" style="margin-top:0;margin-bottom:18px">
+      <div>
+        <h3>${isPyDone(n)?`Stage 0${n} Complete!`:`Finished Building &amp; Running ${esc(s.t)}?`}</h3>
+        <p id="pyDoneTxt">${isPyDone(n)?`Great work! ${n<6?`Stage 0${n+1} is unlocked!`:'Your World 2 Certificate & Feedback are unlocked!'}`:`Work through the steps and press RUN to test your bot, then mark Stage 0${n} complete to unlock ${n<6?`Stage 0${n+1}`:'your World 2 Certificate'}.`}</p>
+      </div>
+      <button type="button" class="${isPyDone(n)?'okbtn':'gold'}" id="pyDoneBtn">${ICO.check}<span>${isPyDone(n)?`Stage 0${n} Completed ✓`:`Complete Stage 0${n}`}</span></button>
+    </div>
+    <div class="nav">${n>1?`<a class="btn" href="#python-${n-1}">${ICO.arrowL}<span>Prev: ${esc(PY[n-2].t)}</span></a>`:`<a class="btn" href="#home">${ICO.arrowL}<span>All Levels</span></a>`}<span id="pyNextWrap"></span></div>
+  </div></div>`;
   const ed=$('#pyCode'),hl=$('#pyHl'),inp=$('#pyIn'),gut=$('#gut'),out=$('#pyOut'),st=t=>$('#pyStatus').textContent=t;
+  let ranOnce=!!store['pyran'+n];
+  const drawPyNext=()=>{
+    const w=$('#pyNextWrap');if(!w)return;
+    const done=isPyDone(n)||teacherMode;
+    if(n<6)w.innerHTML=done?`<a class="btn pri" href="#python-${n+1}"><span>Next Stage: ${esc(PY[n].t)}</span>${ICO.arrowR}</a>`:`<span class="btn locked-btn">${ICO.lock}<span>Complete Stage 0${n} to unlock Stage 0${n+1}</span></span>`;
+    else w.innerHTML=done?`<a class="btn gold" href="#unit-2-finish">${ICO.awardSm}<span>World 2 Certificate &amp; Feedback</span>${ICO.arrowR}</a>`:`<span class="btn locked-btn">${ICO.lock}<span>Complete Stage 06 to unlock Certificate</span></span>`;
+  };
   ed.value=C[key]??start;inp.value=C[key+'in']??'';
   const syncScroll=()=>{gut.scrollTop=ed.scrollTop;hl.scrollTop=ed.scrollTop;hl.scrollLeft=ed.scrollLeft};
   const lines=()=>{const k=ed.value.split('\n').length;gut.textContent=Array.from({length:k},(_,j)=>j+1).join('\n');hl.innerHTML=pyHighlight(ed.value);syncScroll()};
   const keep=()=>{C[key]=ed.value;C[key+'in']=inp.value;C[key+'step']=i;save()};
   ed.addEventListener('input',()=>{lines();keep()});ed.addEventListener('scroll',syncScroll);inp.addEventListener('input',keep);
   const preBox=$('#pyPre');if(preBox){preBox.onclick=e=>{const b=e.target.closest('[data-pre]');if(!b)return;inp.value=PY_PRESETS[n][+b.dataset.pre][1];AUDIO.step();keep();st('Sample input loaded — press RUN!')}}
+  $('#pyDoneBtn').onclick=()=>{
+    if(!ranOnce&&!teacherMode){AUDIO.bad();$('#pyDoneTxt').textContent='Press RUN ▶ at least once to test your Python bot first!';return}
+    store['pyd'+n]=1;save();AUDIO.win();popConfetti();
+    const b=$('#pyDoneBtn');b.className='okbtn';b.innerHTML=`${ICO.check}<span>Stage 0${n} Completed ✓</span>`;
+    $('#pyDoneTxt').textContent=n<6?`Stage 0${n} complete! Stage 0${n+1} is now unlocked!`:'All 6 Python bots complete! Your World 2 Certificate & Feedback are unlocked!';
+    drawPyNext();
+  };
+  drawPyNext();
   ed.addEventListener('keydown',e=>{
     if(e.key==='Tab'&&!e.shiftKey){e.preventDefault();ed.setRangeText('    ',ed.selectionStart,ed.selectionEnd,'end');lines();keep()}
     else if(e.key==='Enter'){e.preventDefault();const a=ed.selectionStart,ls=ed.value.lastIndexOf('\n',a-1)+1,line=ed.value.slice(ls,a);let ind=(/^ */.exec(line)[0]);if(/:\s*$/.test(line))ind+='    ';ed.setRangeText('\n'+ind,a,ed.selectionEnd,'end');lines();keep()}});
@@ -2772,7 +2958,7 @@ function pySession(n){
     if(c){try{await navigator.clipboard.writeText(c.dataset.copy);c.textContent='Copied!'}catch(err){c.textContent='Select and copy it'}setTimeout(()=>c.textContent='Copy',1500)}
     const f=e.target.closest('[data-full]');
     if(f){if(!f.dataset.sure){f.dataset.sure=1;f.textContent='This replaces your code. Tap again to show it';return}ed.value=ST[i].full;lines();keep();f.textContent='Done! The code for this step is in main.py';delete f.dataset.sure}};
-  $('#pyRun').onclick=()=>{AUDIO.step();runPy(ed.value,inp.value,out,st)};
+  $('#pyRun').onclick=()=>{ranOnce=true;store['pyran'+n]=1;save();AUDIO.step();runPy(ed.value,inp.value,out,st)};
   $('#pyReset').onclick=e=>{const b=e.target;if(!b.dataset.sure){b.dataset.sure=1;b.textContent='Tap again to start over';setTimeout(()=>{b.textContent='Start over';delete b.dataset.sure},3000);return}ed.value=start;inp.value='';i=0;lines();keep();show();out.textContent='';b.textContent='Start over';delete b.dataset.sure;st('Back to the start.')};
   out.textContent='Press Run to see what your program does.';lines();show();
   if(s.demo)boxes($('#demoBox'),'demo',['My bot\u2019s name and job','How it works: does it follow rules, learn from examples, or both?','One mistake my bot makes','How I tested it','One Builder\u2019s Promise my bot keeps'],false);
@@ -2783,13 +2969,47 @@ function route(){
   const h=location.hash.slice(1),m=/^lesson-([1-6])(?:-(activity|game|puzzle|quiz|feedback))?(?:-(beginner|intermediate|advanced))?$/.exec(h);
   V.onclick=null;
   if(h==='leaderboard'){leaderboard();document.title='Leaderboards · AI Exploration'}
-  else if(h==='unit-1-finish'){unitFinish(1);document.title='World 1 Certificate & Feedback · AI Exploration'}
-  else if(h==='unit-2-finish'){unitFinish(2);document.title='World 2 Certificate & Feedback · AI Exploration'}
-  else if(/^python-[1-6]$/.test(h)){const n=+h.slice(7);pySession(n);document.title=`Python stage ${n}: ${PY[n-1].t} · AI Exploration`}
+  else if(h==='unit-1-finish'){
+    if(!isUnit1Done()){
+      let first=1;while(first<6&&isLevelDone(first))first++;
+      lockedView('World 1 Certificate Locked','Finish all 6 World 1 levels (Activity, Game, and Quiz) to unlock your AI Literacy Certificate & feedback form.',L.map((l,i)=>[`Level ${i+1}: ${l.t}`,isLevelDone(i+1)]),`#lesson-${first}`,`Go to Level ${first}`);
+    }else unitFinish(1);
+    document.title='World 1 Certificate & Feedback · AI Exploration';
+  }
+  else if(h==='unit-2-finish'){
+    if(!isUnit2Done()){
+      let first=1;while(first<6&&isPyDone(first))first++;
+      lockedView('World 2 Certificate Locked','Finish all 6 Python Bot Lab stages to unlock your Python Bot Builder Certificate & feedback form.',PY.map((p,i)=>[`Stage 0${i+1}: ${p.t}`,isPyDone(i+1)]),isUnit1Done()?`#python-${first}`:'#lesson-1',isUnit1Done()?`Go to Stage 0${first}`:'Finish World 1 First');
+    }else unitFinish(2);
+    document.title='World 2 Certificate & Feedback · AI Exploration';
+  }
+  else if(/^python-[1-6]$/.test(h)){
+    const n=+h.slice(7);
+    if(!isPyUnlocked(n)){
+      if(!isUnit1Done()){
+        let first=1;while(first<6&&isLevelDone(first))first++;
+        lockedView('World 2 Python Lab Locked','Complete all 6 World 1 AI Literacy levels first to unlock the Python Bot Lab!',L.map((l,i)=>[`Level ${i+1}: ${l.t}`,isLevelDone(i+1)]),`#lesson-${first}`,`Continue Level ${first}`);
+      }else{
+        lockedView(`Stage 0${n} Locked`,`Complete Stage 0${n-1} (${PY[n-2].t}) first — test your bot with RUN and click Complete Stage 0${n-1}.`,[[`Stage 0${n-1}: ${PY[n-2].t}`,isPyDone(n-1)]],`#python-${n-1}`,`Go to Stage 0${n-1}`);
+      }
+    }else pySession(n);
+    document.title=`Python stage ${n}: ${PY[n-1].t} · AI Exploration`;
+  }
   else if(!m){home();document.title='AI Exploration'}
-  else{const n=+m[1];
-    if(!m[2])lesson(n);else if(m[2]==='activity')activity(n);else if(m[2]==='quiz')quizView(n);else if(m[2]==='feedback')unitFinish(1);else if(m[2]==='puzzle'&&m[3])puzzle(n,m[3]);else if(m[3])game(n,m[3]);else gameMenu(n);
-    document.title=`Level ${n}: ${L[n-1].t} · AI Exploration`}
+  else{
+    const n=+m[1];
+    if(!isLevelUnlocked(n)){
+      const prev=n-1;
+      lockedView(`Level ${n} Locked`,`Finish every part of Level ${prev} (${L[prev-1].t}) to unlock Level ${n}!`,[
+        ['1. Activity',isActDone(prev)],
+        [`2. ${GN[prev]} Game`,isGameDone(prev)],
+        ['3. Quiz',isQuizDone(prev)]
+      ],`#lesson-${prev}`,`Finish Level ${prev}`);
+    }else{
+      if(!m[2])lesson(n);else if(m[2]==='activity')activity(n);else if(m[2]==='quiz')quizView(n);else if(m[2]==='feedback')location.hash='#unit-1-finish';else if(m[2]==='puzzle'&&m[3])puzzle(n,m[3]);else if(m[3])game(n,m[3]);else gameMenu(n);
+    }
+    document.title=`Level ${n}: ${L[n-1].t} · AI Exploration`;
+  }
   window.scrollTo(0,0);$('#lt')?.focus({preventScroll:true});
 }
 document.addEventListener('click',e=>{const a=e.target.closest('[data-part]');if(a){e.preventDefault();const t=$('#part-'+a.dataset.part);t.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});const h=t.querySelector('h2');h.tabIndex=-1;h.focus({preventScroll:true})}});
