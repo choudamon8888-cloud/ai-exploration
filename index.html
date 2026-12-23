@@ -78,6 +78,57 @@
   --out-ink:#4ade80;
   --out-tab-bg:#1c2130;
 }
+/* XP-Unlockable Retro Arcade Skins (High-Contrast) */
+:root[data-skin=gameboy]{
+  color-scheme:light;
+  --bg:#e6f4ea;--surface:#f7fdf9;--soft:#d1ebd9;--soft-2:#b7dec4;
+  --ink:#0f291e;--muted:#2e5945;--border:#0f291e;--ink-edge:#0f291e;
+  --red:#15803d;--red-deep:#14532d;--gold:#bef264;--gold-deep:#3f6212;
+  --sky:#0f766e;--sky-soft:#ccfbf1;--green:#16a34a;--ok:#15803d;--bad:#b91c1c;
+  --header-bg:#d1ebd9;--header-ink:#0f291e;
+  --ide-panel:#d8f0e0;--ide-card:#f7fdf9;--ide-border:#0f291e;
+  --ide-kicker-bg:#0f291e;--ide-kicker-ink:#bef264;
+  --out-bg:#f7fdf9;--out-ink:#14532d;--out-tab-bg:#ccfbf1;
+}
+:root[data-skin=famicom]{
+  color-scheme:light;
+  --bg:#fffbeb;--surface:#ffffff;--soft:#fef3c7;--soft-2:#fde68a;
+  --ink:#271316;--muted:#6b373c;--border:#450a0a;--ink-edge:#450a0a;
+  --red:#991b1b;--red-deep:#7f1d1d;--gold:#facc15;--gold-deep:#854d0e;
+  --sky:#b91c1c;--sky-soft:#fee2e2;--green:#15803d;--ok:#15803d;--bad:#dc2626;
+  --header-bg:#7f1d1d;--header-ink:#fef3c7;
+  --ide-panel:#fef3c7;--ide-card:#ffffff;--ide-border:#450a0a;
+  --ide-kicker-bg:#7f1d1d;--ide-kicker-ink:#facc15;
+  --out-bg:#ffffff;--out-ink:#15803d;--out-tab-bg:#fee2e2;
+}
+:root[data-skin=famicom] header.top button,:root[data-skin=famicom] header.top .nav-pill{background:#fef3c7;color:#450a0a;border-color:#271316}
+:root[data-skin=famicom] header.top .brand{color:#fef3c7}
+:root[data-skin=blueprint]{
+  color-scheme:light;
+  --bg:#eff6ff;--surface:#ffffff;--soft:#dbeafe;--soft-2:#bfdbfe;
+  --ink:#0f172a;--muted:#334155;--border:#0f172a;--ink-edge:#0f172a;
+  --red:#0284c7;--red-deep:#0369a1;--gold:#fde047;--gold-deep:#854d0e;
+  --sky:#1d4ed8;--sky-soft:#dbeafe;--green:#059669;--ok:#047857;--bad:#dc2626;
+  --header-bg:#1e3a8a;--header-ink:#eff6ff;
+  --ide-panel:#dbeafe;--ide-card:#ffffff;--ide-border:#0f172a;
+  --ide-kicker-bg:#0f172a;--ide-kicker-ink:#38bdf8;
+  --out-bg:#ffffff;--out-ink:#0369a1;--out-tab-bg:#e0f2fe;
+}
+:root[data-skin=blueprint] header.top button,:root[data-skin=blueprint] header.top .nav-pill{background:#eff6ff;color:#0f172a;border-color:#0f172a}
+:root[data-skin=blueprint] header.top .brand{color:#eff6ff}
+:root[data-skin=goldcart]{
+  color-scheme:light;
+  --bg:#fef9c3;--surface:#fffdf2;--soft:#fef08a;--soft-2:#fde047;
+  --ink:#18181b;--muted:#52525b;--border:#18181b;--ink-edge:#18181b;
+  --red:#b91c1c;--red-deep:#7f1d1d;--gold:#facc15;--gold-deep:#854d0e;
+  --sky:#ca8a04;--sky-soft:#fef9c3;--green:#15803d;--ok:#15803d;--bad:#dc2626;
+  --header-bg:#18181b;--header-ink:#fde047;
+  --ide-panel:#fef08a;--ide-card:#fffdf2;--ide-border:#18181b;
+  --ide-kicker-bg:#18181b;--ide-kicker-ink:#fde047;
+  --out-bg:#fffdf2;--out-ink:#15803d;--out-tab-bg:#fef9c3;
+}
+:root[data-skin=goldcart] header.top button,:root[data-skin=goldcart] header.top .nav-pill{background:#fde047;color:#18181b;border-color:#000}
+:root[data-skin=goldcart] header.top .brand{color:#fde047}
 
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0;scroll-behavior:smooth}
@@ -1147,6 +1198,41 @@ pre.code{font:700 18px/1.35 "JetBrains Mono",monospace;letter-spacing:4px;backgr
   border-radius:10px;padding:10px;margin-top:10px;overflow:auto;
 }
 
+/* XP-Unlockable Skin Cards & Top-Right Voice Narrator (Password: BeMyEyes) */
+.skin-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px;margin-bottom:28px}
+.skin-card{
+  background:var(--surface);border:2.5px solid var(--border);border-radius:14px;
+  padding:14px;box-shadow:var(--px-shadow-sm);display:flex;flex-direction:column;gap:8px;
+}
+.skin-card.equipped{border-color:var(--green);box-shadow:4px 4px 0 var(--green)}
+.skin-card.locked{opacity:.72}
+.skin-swatch{
+  height:48px;border-radius:10px;border:2.5px solid #18181b;
+  display:flex;overflow:hidden;
+}
+.skin-swatch span{flex:1}
+#voiceBtn{background:var(--sky)!important;color:#fff!important;border-color:var(--ink-edge)!important}
+#voiceBtn.speaking{background:var(--red)!important;color:#fff!important}
+.v-bar{
+  background:#18181b;color:#fff;border-bottom:3px solid #fde047;
+  padding:8px 18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:center;
+}
+.v-bar[hidden]{display:none}
+.v-bar button{min-height:34px;padding:4px 12px;font-size:12px;background:#27272a;color:#fff;border-color:#fde047;box-shadow:none}
+.v-bar button.active{background:#fde047;color:#18181b}
+.v-bar small{font:700 11px "Silkscreen",monospace;color:#fde047;letter-spacing:.03em}
+.v-modal{
+  position:fixed;inset:0;z-index:250;background:rgba(10,12,18,.78);
+  display:grid;place-items:center;padding:16px;
+}
+.v-modal[hidden]{display:none}
+.v-card{
+  background:var(--surface);color:var(--ink);
+  border:3px solid var(--ink-edge);border-top:7px solid var(--sky);
+  border-radius:16px;padding:24px;max-width:410px;width:100%;
+  box-shadow:6px 6px 0 var(--ink-edge);
+}
+
 [tabindex="-1"]:focus{outline:none}
 @media(prefers-reduced-motion:no-preference){
   .ls-card,.card,.big4,.lvl,.steps a,button,.btn{transition:transform .12s ease,box-shadow .12s ease,background .12s,border-color .12s}
@@ -1191,7 +1277,29 @@ pre.code{font:700 18px/1.35 "JetBrains Mono",monospace;letter-spacing:4px;backgr
   <button id="sndBtn" type="button" aria-label="Toggle sound effects and music"></button>
   <button id="themeBtn" type="button" aria-label="Switch color theme"></button>
   <button id="bigBtn" aria-pressed="false" type="button">Aa+</button>
+  <button id="voiceBtn" type="button" aria-label="Password-protected voice narrator"></button>
 </header>
+<div class="v-bar" id="voiceBar" hidden>
+  <small>VOICE NARRATOR UNLOCKED</small>
+  <button type="button" id="vRead">▶ Read Page Aloud</button>
+  <button type="button" id="vStop">■ Stop</button>
+  <button type="button" data-rate="0.85">0.85x</button>
+  <button type="button" data-rate="1" class="active">1.0x</button>
+  <button type="button" data-rate="1.2">1.2x</button>
+  <button type="button" id="vLock">Lock Voice</button>
+</div>
+<div class="v-modal" id="voiceModal" hidden role="dialog" aria-modal="true" aria-labelledby="vModalTitle">
+  <div class="v-card">
+    <h3 id="vModalTitle" style="display:flex;align-items:center;gap:8px;margin-bottom:8px">Voice Narrator Access</h3>
+    <p style="font-size:15px;color:var(--muted);margin-bottom:12px">Enter the voice narrator password to unlock Read-Aloud Narration across all lessons, activities, quizzes, and Python coding steps.</p>
+    <input type="password" id="vPass" placeholder="Enter narrator password" autocomplete="off" style="margin-bottom:10px">
+    <div class="row">
+      <button type="button" class="pri" id="vUnlock">Unlock Narrator</button>
+      <button type="button" id="vCancel">Cancel</button>
+    </div>
+    <p class="fb" id="vErr" aria-live="polite" style="margin:8px 0 0"></p>
+  </div>
+</div>
 <div class="toast-wrap" id="toastWrap" aria-live="polite"></div>
 <main id="main">
   <div id="view"></div>
@@ -3099,15 +3207,42 @@ function leaderboard(){
   };
 }
 
-/* ---------- XP, Ranks & 12-Badge Trophy Case (#trophies) ---------- */
+/* ---------- XP, Ranks, Unlockable Arcade Skins & 12-Badge Trophy Case (#trophies) ---------- */
+const SKINS=[
+  {id:'classic',name:'Classic Cream',xp:0,desc:'Warm retro cream, ink borders & cobalt hero',sw:['#fefce8','#2563eb','#ef4444','#fde047']},
+  {id:'dark',name:'Midnight Arcade',xp:0,desc:'Dark CRT cabinet with bright neon gold & sky',sw:['#11131a','#191d28','#38bdf8','#facc15']},
+  {id:'gameboy',name:'GameBoy Mint',xp:150,desc:'Crisp vintage sage-mint handheld screen theme',sw:['#e6f4ea','#0f291e','#15803d','#bef264']},
+  {id:'famicom',name:'Famicom Red & Gold',xp:400,desc:'Classic ivory, crimson maroon & bright gold',sw:['#fffbeb','#7f1d1d','#991b1b','#facc15']},
+  {id:'blueprint',name:'Cyber Blueprint',xp:800,desc:'Cool engineering blueprint navy & electric cyan',sw:['#eff6ff','#1e3a8a','#0284c7','#fde047']},
+  {id:'goldcart',name:'Golden Cartridge',xp:1300,desc:'Rare collector gold & jet-black cartridge edition',sw:['#fef9c3','#18181b','#ca8a04','#b91c1c']}
+];
+function applySkin(id){
+  const skin=SKINS.find(s=>s.id===id)||SKINS[0];
+  if(skin.id==='dark'){
+    document.documentElement.dataset.theme='dark';
+    delete document.documentElement.dataset.skin;
+  }else if(skin.id==='classic'){
+    document.documentElement.dataset.theme='light';
+    delete document.documentElement.dataset.skin;
+  }else{
+    document.documentElement.dataset.theme='light';
+    document.documentElement.dataset.skin=skin.id;
+  }
+  const tb=document.getElementById('themeBtn');
+  if(tb){
+    const isDark=skin.id==='dark';
+    tb.innerHTML=isDark?`${ICO.sun}<span>LIGHT</span>`:`${ICO.moon}<span>DARK</span>`;
+  }
+}
 function trophiesView(){
   const p=getProgress();
   const earnedCnt=BADGES.filter(b=>b.ok(p)).length;
+  const curSkin=store.skin||(store.themeV2==='dark'?'dark':'classic');
   V.innerHTML=`<div class="band lhead" style="--ac:#2563eb"><div class="wrap">
-    <nav class="crumb"><a href="#home">All levels</a> › <span>XP &amp; Trophy Case</span></nav>
-    <p class="kicker">${ICO.awardSm}<span>PLAYER STATS · XP &amp; RANKS</span></p>
-    <h1 tabindex="-1" id="lt">Rank &amp; Trophy Case</h1>
-    <p class="q">Earn XP from Activities (+50), Arcade Games (+75), Quiz Stars (+25 each), Python Bots (+100), Auto-Grader Checks (+35), and the Final Project (+200)!</p>
+    <nav class="crumb"><a href="#home">All levels</a> › <span>XP, Skins &amp; Trophy Case</span></nav>
+    <p class="kicker">${ICO.awardSm}<span>PLAYER STATS · XP, RANKS &amp; UNLOCKABLE SKINS</span></p>
+    <h1 tabindex="-1" id="lt">Rank, Skins &amp; Trophy Case</h1>
+    <p class="q">Earn XP from Activities (+50), Arcade Games (+75), Quiz Stars (+25 each), Python Bots (+100), Auto-Grader Checks (+35), and the Final Project (+200) to unlock custom Arcade Themes!</p>
   </div></div>
   <div class="band"><div class="wrap">
     <div class="rank-hero">
@@ -3123,6 +3258,20 @@ function trophiesView(){
         <div style="font:700 11px 'Silkscreen',monospace;color:var(--muted)">BADGES</div>
       </div>
     </div>
+    <h2 style="margin-bottom:6px">Unlockable Arcade Themes</h2>
+    <p style="color:var(--muted);margin-bottom:14px">Reach the XP milestone to unlock each retro cabinet skin and equip it across the entire site!</p>
+    <div class="skin-grid" id="skinGrid">${SKINS.map(s=>{
+      const unlocked=teacherMode||p.xp>=s.xp,eq=curSkin===s.id;
+      return `<div class="skin-card ${eq?'equipped':''} ${unlocked?'':'locked'}">
+        <div class="skin-swatch">${s.sw.map(c=>`<span style="background:${c}"></span>`).join('')}</div>
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:6px">
+          <b style="font:800 18px 'Baloo 2',sans-serif">${esc(s.name)}</b>
+          <span class="st-pill ${eq?'done':''}">${eq?'EQUIPPED':unlocked?'UNLOCKED':`${s.xp} XP`}</span>
+        </div>
+        <p style="font-size:13.5px;color:var(--muted);margin:0">${esc(s.desc)}</p>
+        ${unlocked?`<button type="button" class="${eq?'okbtn':'gold'}" data-skin="${s.id}" style="min-height:36px;padding:6px 12px;font-size:13px">${eq?'Active Theme ✓':'Equip Theme'}</button>`:`<span class="btn locked-btn" style="min-height:36px;padding:6px 12px;font-size:12px">${ICO.lock}<span>Need ${s.xp-p.xp} more XP</span></span>`}
+      </div>`;
+    }).join('')}</div>
     <h2 style="margin-bottom:14px">Rank Ladder</h2>
     <div class="row" style="margin-bottom:26px">${RANKS.map(r=>`<span class="st-pill ${p.xp>=r.xp?'done':''}" style="padding:7px 12px;font-size:11px">L${r.lvl} ${r.name} (${r.xp} XP)</span>`).join('')}</div>
     <h2 style="margin-bottom:14px">12 Unlockable Arcade Badges</h2>
@@ -3139,6 +3288,12 @@ function trophiesView(){
     }).join('')}</div>
   </div></div>
   <div class="band"><div class="wrap nav"><a class="btn" href="#home">${ICO.arrowL}<span>Back to Home</span></a><a class="btn gold" href="#final-project">${ICO.zap}<span>Open Final Project (+200 XP)</span>${ICO.arrowR}</a></div></div>`;
+  $('#skinGrid').onclick=e=>{
+    const b=e.target.closest('[data-skin]');if(!b)return;
+    const id=b.dataset.skin;
+    store.skin=id;store.themeV2=id==='dark'?'dark':'light';save();
+    applySkin(id);AUDIO.good();trophiesView();
+  };
 }
 
 /* ---------- Final Project Capstone: Train Your Own Mini-AI (ALWAYS UNLOCKED!) ---------- */
@@ -3606,6 +3761,7 @@ function pySession(n){
 /* ---------- router ---------- */
 function route(){
   AUDIO.stopMusic();
+  window.stopVoice&&window.stopVoice();
   const h=location.hash.slice(1),m=/^lesson-([1-6])(?:-(activity|game|puzzle|quiz|feedback))?(?:-(beginner|intermediate|advanced))?$/.exec(h);
   V.onclick=null;
   if(h==='leaderboard'){leaderboard();document.title='Leaderboards · AI Exploration'}
@@ -3668,17 +3824,84 @@ function applySound(){
 applySound();
 sb.onclick=()=>{store.muted=!(store.muted===true);save();applySound();if(!store.muted)AUDIO.step()};
 const tb=$('#themeBtn');
-function applyTheme(t){
-  const isDark=t==='dark';
-  document.documentElement.dataset.theme=isDark?'dark':'light';
-  tb.innerHTML=isDark?`${ICO.sun}<span>LIGHT</span>`:`${ICO.moon}<span>DARK</span>`;
-  tb.setAttribute('aria-label',isDark?'Switch to Light Retro Arcade mode':'Switch to Dark Retro Arcade mode');
-}
-applyTheme(store.themeV2||'light');
+applySkin(store.skin||(store.themeV2==='dark'?'dark':'classic'));
 tb.onclick=()=>{
   const curDark=document.documentElement.dataset.theme==='dark';
-  store.themeV2=curDark?'light':'dark';save();applyTheme(store.themeV2);
+  const next=curDark?(store.skin&&store.skin!=='dark'?store.skin:'classic'):'dark';
+  store.themeV2=next==='dark'?'dark':'light';
+  store.skin=next;save();applySkin(next);
 };
+
+/* ---------- Top-Right Password-Locked Voice Narrator (Password: BeMyEyes) ---------- */
+const VOICE_PW='BeMyEyes';
+let voiceUnlocked=false,voiceSpeaking=false,voiceRate=1;
+const vb=$('#voiceBtn'),vBar=$('#voiceBar'),vMod=$('#voiceModal'),vPass=$('#vPass'),vErr=$('#vErr');
+function renderVoiceBtn(){
+  if(!voiceUnlocked){
+    vb.classList.remove('speaking');
+    vb.innerHTML=`${ICO.lock}<span>VOICE</span>`;
+    vb.title='Voice Narrator (Password Protected)';
+  }else if(voiceSpeaking){
+    vb.classList.add('speaking');
+    vb.innerHTML=`${ICO.volOn}<span>STOP VOICE</span>`;
+    vb.title='Stop reading aloud';
+  }else{
+    vb.classList.remove('speaking');
+    vb.innerHTML=`${ICO.volOn}<span>READ ALOUD</span>`;
+    vb.title='Click to read this page aloud';
+  }
+}
+function stopVoice(){
+  if(window.speechSynthesis)window.speechSynthesis.cancel();
+  voiceSpeaking=false;
+  renderVoiceBtn();
+}
+window.stopVoice=stopVoice;
+function extractReadableText(){
+  const clone=V.cloneNode(true);
+  clone.querySelectorAll('svg,pre,code,script,style,.no-print,[aria-hidden="true"],button').forEach(el=>el.remove());
+  return (clone.textContent||'').replace(/\s+/g,' ').trim().slice(0,5500);
+}
+function speakPage(){
+  if(!voiceUnlocked)return;
+  if(!window.speechSynthesis){alert('Sorry, this browser does not support voice narration.');return}
+  window.speechSynthesis.cancel();
+  const text=extractReadableText();
+  if(!text)return;
+  const u=new SpeechSynthesisUtterance(text);
+  u.rate=voiceRate;u.pitch=1;
+  u.onend=()=>{voiceSpeaking=false;renderVoiceBtn()};
+  u.onerror=()=>{voiceSpeaking=false;renderVoiceBtn()};
+  voiceSpeaking=true;renderVoiceBtn();
+  window.speechSynthesis.speak(u);
+}
+function tryUnlockVoice(){
+  if((vPass.value||'')===VOICE_PW){
+    voiceUnlocked=true;vMod.hidden=true;vBar.hidden=false;vPass.value='';vErr.textContent='';
+    AUDIO.good();renderVoiceBtn();speakPage();
+  }else{
+    AUDIO.bad();vErr.className='fb bad';vErr.textContent='Incorrect password.';vPass.value='';vPass.focus();
+  }
+}
+vb.onclick=()=>{
+  if(!voiceUnlocked){vErr.textContent='';vMod.hidden=false;setTimeout(()=>vPass.focus(),40);return}
+  if(voiceSpeaking)stopVoice();else speakPage();
+};
+$('#vUnlock').onclick=tryUnlockVoice;
+vPass.addEventListener('keydown',e=>{if(e.key==='Enter')tryUnlockVoice();if(e.key==='Escape')vMod.hidden=true});
+$('#vCancel').onclick=()=>{vMod.hidden=true};
+vMod.addEventListener('click',e=>{if(e.target===vMod)vMod.hidden=true});
+$('#vRead').onclick=()=>speakPage();
+$('#vStop').onclick=()=>stopVoice();
+$('#vLock').onclick=()=>{stopVoice();voiceUnlocked=false;vBar.hidden=true;renderVoiceBtn();AUDIO.step()};
+vBar.addEventListener('click',e=>{
+  const r=e.target.closest('[data-rate]');if(!r)return;
+  voiceRate=+r.dataset.rate;
+  vBar.querySelectorAll('[data-rate]').forEach(x=>x.classList.toggle('active',x===r));
+  AUDIO.step();
+  if(voiceSpeaking)speakPage();
+});
+renderVoiceBtn();
 updateNavStars();
 route();
 }
