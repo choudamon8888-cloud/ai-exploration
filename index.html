@@ -3070,33 +3070,16 @@ function unitFinish(unit){
     </div>
   </div></div>
   <div class="band no-print" style="background:var(--soft);border-top:3px solid var(--border)"><div class="wrap">
-    <h2 style="margin-bottom:6px">2. ${isLit?'World 1':'World 2'} Big Feedback Form</h2>
-    <p style="color:var(--muted);margin-bottom:18px">One quick form for all 6 ${isLit?'AI Literacy levels':'Python Lab stages'}. Do not type your real full name.</p>
-    <div class="item">
-      <b>How fun was ${isLit?'World 1 (AI Literacy &amp; Arcade Games)':'World 2 (Python Bot Lab)'}? (1 = Meh, 5 = Awesome!)</b>
-      <div class="rate-row" id="rFun">${[1,2,3,4,5].map(n=>`<button type="button" class="rate-btn" data-fun="${n}" aria-pressed="${savedFb.fun===n}">${n} ★</button>`).join('')}</div>
+    <div class="row" style="justify-content:space-between;align-items:flex-end;margin-bottom:14px">
+      <div>
+        <h2 style="margin-bottom:4px">2. ${isLit?'World 1':'World 2'} Feedback Form (Google Form)</h2>
+        <p style="color:var(--muted);margin:0">One quick form for all 6 ${isLit?'AI Literacy levels':'Python Lab stages'} — no Google account needed! Do not type your real full name.</p>
+      </div>
+      <a class="btn pri" href="https://docs.google.com/forms/d/e/1FAIpQLSeqdX_Y_-c5tP6B3NWo9o1Ss5LdnLBt8Ez6JNgpRUaEDn4IdQ/viewform" target="_blank" rel="noopener">${ICO.play}<span>Open Google Form in New Tab</span></a>
     </div>
-    <div class="item">
-      <b>How easy was it to understand? (1 = Confusing, 5 = Super clear)</b>
-      <div class="rate-row" id="rClear">${[1,2,3,4,5].map(n=>`<button type="button" class="rate-btn" data-clr="${n}" aria-pressed="${savedFb.clear===n}">${n} / 5</button>`).join('')}</div>
+    <div style="background:#fff;border:3px solid var(--border);border-radius:16px;overflow:hidden;box-shadow:var(--px-shadow)">
+      <iframe src="https://docs.google.com/forms/d/e/1FAIpQLSeqdX_Y_-c5tP6B3NWo9o1Ss5LdnLBt8Ez6JNgpRUaEDn4IdQ/viewform?embedded=true" width="100%" height="940" frameborder="0" marginheight="0" marginwidth="0" title="AI Exploration Course Feedback Google Form" style="display:block;border:0">Loading Google Form...</iframe>
     </div>
-    <div class="item">
-      <b>Which ${isLit?'levels or games':'Python bots'} were your favourites? (Pick as many as you want)</b>
-      <div class="fav-grid" id="rFavs">${favChoices.map(ch=>`<button type="button" class="fav-btn" data-fav="${esc(ch)}" aria-pressed="${savedFb.favs.includes(ch)}">${esc(ch)}</button>`).join('')}</div>
-    </div>
-    <div class="item">
-      <label for="fLearn"><b>What is one cool thing you learned in ${isLit?'World 1':'World 2'}?</b></label>
-      <textarea id="fLearn" rows="3" placeholder="I learned that...">${esc(savedFb.learned||'')}</textarea>
-    </div>
-    <div class="item">
-      <label for="fChg"><b>What was tricky, or what should we add next?</b></label>
-      <textarea id="fChg" rows="3" placeholder="Ideas or suggestions...">${esc(savedFb.change||'')}</textarea>
-    </div>
-    <div class="row" style="margin-top:14px">
-      <button type="button" class="pri" id="fSave">${ICO.play}<span>Submit Feedback</span></button>
-      <button type="button" id="fCopy">Copy Summary (for Teacher)</button>
-    </div>
-    <p class="fb" id="fMsg" aria-live="polite"></p>
   </div></div>
   <div class="band no-print"><div class="wrap nav"><a class="btn" href="#home">${ICO.arrowL}<span>Back to Home</span></a>${isLit?`<a class="btn pri" href="#python-1"><span>Continue to World 2: Python Lab</span>${ICO.arrowR}</a>`:`<a class="btn gold" href="#unit-1-finish">${ICO.awardSm}<span>World 1 Certificate</span></a>`}</div></div>`;
 
@@ -3119,61 +3102,6 @@ function unitFinish(unit){
   };
   $('#cPrint').onclick=()=>{AUDIO.step();window.print()};
   drawCert();
-
-  const FEEDBACK_EMAIL='choudamon8888@gmail.com';
-  const SHEETS_WEBAPP_URL=(store.sheetsUrl||'').trim();
-  const fb={...savedFb,favs:[...(savedFb.favs||[])]};
-  const persistFb=()=>{store.ufb=store.ufb||{};store.ufb[fk]=fb;save()};
-  $('#rFun').onclick=e=>{const b=e.target.closest('[data-fun]');if(!b)return;fb.fun=+b.dataset.fun;AUDIO.step();$('#rFun').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',+x.dataset.fun===fb.fun));persistFb()};
-  $('#rClear').onclick=e=>{const b=e.target.closest('[data-clr]');if(!b)return;fb.clear=+b.dataset.clr;AUDIO.step();$('#rClear').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',+x.dataset.clr===fb.clear));persistFb()};
-  $('#rFavs').onclick=e=>{const b=e.target.closest('[data-fav]');if(!b)return;const v=b.dataset.fav;const idx=fb.favs.indexOf(v);if(idx>=0)fb.favs.splice(idx,1);else fb.favs.push(v);AUDIO.step();b.setAttribute('aria-pressed',fb.favs.includes(v));persistFb()};
-  $('#fLearn').oninput=e=>{fb.learned=e.target.value;persistFb()};
-  $('#fChg').oninput=e=>{fb.change=e.target.value;persistFb()};
-  $('#fSave').onclick=async()=>{
-    if(!fb.fun||!fb.clear){setFb($('#fMsg'),0,'Please pick both a Fun rating and a Clarity rating first!');return}
-    persistFb();
-    const btn=$('#fSave'),msg=$('#fMsg'),pr=getProgress();
-    const worldLabel=isLit?'World 1 — AI Literacy':'World 2 — Python Bot Lab';
-    const nick=(cName.value||'').trim()||'Anonymous';
-    btn.disabled=true;btn.innerHTML=`${ICO.play}<span>Sending...</span>`;
-    msg.className='fb';msg.textContent='Sending your feedback...';
-    let sent=false;
-    try{
-      if(SHEETS_WEBAPP_URL){
-        await fetch(SHEETS_WEBAPP_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({unit,nickname:nick,fun:fb.fun,clarity:fb.clear,favs:fb.favs,learned:fb.learned,suggestions:fb.change})});
-        sent=true;
-      }
-      if(FEEDBACK_EMAIL){
-        const r=await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(FEEDBACK_EMAIL)}`,{
-          method:'POST',
-          headers:{'Content-Type':'application/json','Accept':'application/json'},
-          body:JSON.stringify({
-            _subject:`AI Exploration — ${worldLabel} Feedback`,
-            _template:'table',
-            _captcha:'false',
-            Course_World:worldLabel,
-            Nickname:nick,
-            Fun_Rating:`${fb.fun} / 5`,
-            Clarity_Rating:`${fb.clear} / 5`,
-            Favourite_Parts:fb.favs.join(', ')||'None selected',
-            What_They_Learned:fb.learned||'(none)',
-            Ideas_and_Suggestions:fb.change||'(none)',
-            Course_Progress:`${pr.levels}/6 World 1 Levels · ${pr.stars}/36 Stars · ${pr.pyDone}/6 Python Bots`
-          })
-        });
-        if(r.ok)sent=true;
-      }
-    }catch(err){}
-    btn.disabled=false;btn.innerHTML=`${ICO.play}<span>Submit Feedback</span>`;
-    AUDIO.win();popConfetti();
-    msg.className='fb ok';
-    msg.textContent=sent?`Thanks! Your ${isLit?'World 1':'World 2'} feedback was sent!`:`Saved in this browser! (Offline or blocked — use "Copy Summary" to share with your teacher.)`;
-  };
-  $('#fCopy').onclick=async()=>{
-    const txt=`AI Exploration — ${isLit?'World 1 (AI Literacy)':'World 2 (Python Bot Lab)'} Feedback\nFun: ${fb.fun||'–'}/5\nClarity: ${fb.clear||'–'}/5\nFavourites: ${fb.favs.join(', ')||'None selected'}\nLearned: ${fb.learned||'–'}\nSuggestions: ${fb.change||'–'}`;
-    try{await navigator.clipboard.writeText(txt);$('#fMsg').className='fb ok';$('#fMsg').textContent='Feedback summary copied to clipboard!'}
-    catch(e){$('#fMsg').className='fb bad';$('#fMsg').textContent='Could not copy automatically.'}
-  };
 }
 
 /* ---------- Leaderboard with Password-Protected Delete & Teacher Controls (Damon0611) ---------- */
@@ -3187,7 +3115,7 @@ function leaderboard(){
       <button type="button" id="lbCopy">Copy all scores</button>
       ${teacherMode?`<button type="button" class="pri" id="lbClear">Clear all scores</button><button type="button" id="tLock">${ICO.lock}<span>Lock Teacher Controls</span></button>`:`<input type="password" id="tPass" placeholder="Teacher password" autocomplete="off" style="max-width:220px"><button type="button" class="gold" id="tUnlock">${ICO.unlock}<span>Unlock</span></button>`}
     </div>
-    ${teacherMode?`<div style="margin-top:12px;padding-top:12px;border-top:2px dashed var(--border)"><label for="tSheets" style="display:block;font-weight:800;font-size:14px;margin-bottom:6px">Optional Google Sheets Apps Script URL (logs end-of-unit feedback rows to Google Sheets)</label><div class="row"><input type="text" id="tSheets" placeholder="https://script.google.com/macros/s/.../exec" value="${esc(store.sheetsUrl||'')}" style="flex:1;min-width:220px"><button type="button" class="gold" id="tSaveSheets">${ICO.check}<span>Save Sheet URL</span></button></div></div>`:''}
+    ${teacherMode?`<div style="margin-top:12px;padding-top:12px;border-top:2px dashed var(--border)" class="row"><a class="btn gold" href="https://docs.google.com/spreadsheets/d/1OU49A06bULQ53bAYulv8YQ0o2sU70KaJ49YS_7wRKNk/edit?gid=216072829#gid=216072829" target="_blank" rel="noopener">${ICO.awardSm}<span>Open Feedback Google Sheet</span></a><a class="btn" href="https://docs.google.com/forms/d/1H-B7lWkKQ0-9tNTovmvBSvZmhMz9ub-rTAcHUUVxx-4/edit" target="_blank" rel="noopener">Edit Google Form</a></div>`:''}
     <p class="fb" id="lbMsg" aria-live="polite" style="margin:8px 0 0"></p>
   </div></div></div>`;
   const tryUnlock=()=>{
