@@ -2070,6 +2070,32 @@ const PY_TESTS={
     }}
   ]
 };
+
+/* ---------- drawings ---------- */
+const robotHero=`<svg viewBox="0 0 420 340" role="img" aria-label="A friendly robot looking through a magnifying glass at a picture of an apple">
+<ellipse cx="210" cy="318" rx="150" ry="14" fill="#1a2f73"/>
+<rect x="40" y="70" width="120" height="150" rx="10" fill="#fff"/><rect x="40" y="70" width="120" height="150" rx="10" fill="none" stroke="#ffcd3c" stroke-width="6"/>
+<circle cx="100" cy="150" r="34" fill="#e2412c"/><path d="M100 118 q6 -18 20 -20" stroke="#5b3a1a" stroke-width="5" fill="none"/><ellipse cx="88" cy="138" rx="8" ry="12" fill="#ff8a7a"/>
+<g fill="#cdd5f5" opacity=".9">${Array.from({length:6},(_,i)=>`<rect x="${52+i*17}" y="196" width="12" height="12" rx="2"/>`).join('')}</g>
+<rect x="205" y="120" width="150" height="140" rx="28" fill="#dfe5fb"/><rect x="205" y="200" width="150" height="60" rx="20" fill="#c3ccef"/>
+<rect x="215" y="40" width="130" height="95" rx="26" fill="#f2f5ff"/><rect x="215" y="100" width="130" height="35" rx="18" fill="#dfe5fb"/>
+<line x1="280" y1="40" x2="280" y2="18" stroke="#f2f5ff" stroke-width="6"/><circle cx="280" cy="14" r="9" fill="#ffcd3c"/>
+<circle cx="252" cy="84" r="14" fill="#18203d"/><circle cx="308" cy="84" r="14" fill="#18203d"/><circle cx="256" cy="79" r="5" fill="#fff"/><circle cx="312" cy="79" r="5" fill="#fff"/>
+<path d="M262 112 q18 12 36 0" stroke="#18203d" stroke-width="5" fill="none" stroke-linecap="round"/>
+<circle cx="280" cy="180" r="18" fill="#ffcd3c"/><circle cx="280" cy="180" r="8" fill="#e2412c"/>
+<path d="M210 160 q-40 -10 -62 0" stroke="#dfe5fb" stroke-width="18" fill="none" stroke-linecap="round"/>
+<circle cx="128" cy="150" r="42" fill="#ffffff" fill-opacity=".25" stroke="#ffcd3c" stroke-width="10"/>
+<rect x="225" y="258" width="34" height="50" rx="10" fill="#c3ccef"/><rect x="301" y="258" width="34" height="50" rx="10" fill="#c3ccef"/>
+<path d="M360 60 l8 -16 l8 16 l16 8 l-16 8 l-8 16 l-8 -16 l-16 -8z" fill="#ffcd3c"/><path d="M380 150 l4 -9 l4 9 l9 4 l-9 4 l-4 9 l-4 -9 l-9 -4z" fill="#ffe39a"/>
+</svg>`;
+
+/* ---------- random helpers ---------- */
+const rnd=a=>a[Math.floor(Math.random()*a.length)];
+const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const FORM_URL=''; /* paste the Google Form link here */
+
+/* ---------- drawings ---------- */
+const COL={orange:'#ff8a3d',green:'#3fc47f',blue:'#5b8cff',purple:'#b77cf0',yellow:'#ffcd3c'};
 function creature(c){
   const col=COL[c.col];
   const body=c.shape==='round'
