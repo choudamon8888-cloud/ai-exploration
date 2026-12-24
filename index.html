@@ -1387,13 +1387,15 @@ header.top.bgm-playing .bgm-eq i:nth-child(3){animation:eqb .62s ease-in-out .3s
   background:var(--surface);margin-bottom:14px;
 }
 
-/* About the Creator Page */
-.about-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px;margin-bottom:22px}
-.about-card{
-  background:var(--surface);border:2.5px solid var(--border);border-top:6px solid var(--sky);
-  border-radius:14px;padding:20px;box-shadow:var(--px-shadow-sm);
+/* Accessibility Button & Dialog */
+#a11yBtn{background:var(--sky)!important;color:#fff!important;border-color:var(--ink-edge)!important}
+#a11yBtn.speaking{background:var(--red)!important;color:#fff!important}
+.a11y-sec{
+  background:var(--soft);border:2px solid var(--border);border-radius:12px;
+  padding:14px;margin-bottom:12px;
 }
-.about-card h2{font-size:24px;margin-bottom:8px}
+.a11y-sec h4{margin:0 0 6px;display:flex;align-items:center;gap:8px;font-size:18px}
+.a11y-sec p{margin:0 0 10px;font-size:14.5px;color:var(--muted)}
 
 </style>
 </head>
@@ -1423,8 +1425,7 @@ header.top.bgm-playing .bgm-eq i:nth-child(3){animation:eqb .62s ease-in-out .3s
   <button id="bgmTrack" type="button" aria-label="Switch music track" hidden></button>
   <button id="sndBtn" type="button" aria-label="Toggle sound effects"></button>
   <button id="themeBtn" type="button" aria-label="Switch color theme"></button>
-  <button id="bigBtn" aria-pressed="false" type="button">Aa+</button>
-  <button id="voiceBtn" type="button" aria-label="Password-protected voice narrator"></button>
+  <button id="a11yBtn" type="button" aria-label="Accessibility options: Larger Text and Screen Reader"></button>
 </header>
 <div class="v-bar" id="voiceBar" hidden>
   <small>VOICE NARRATOR UNLOCKED</small>
@@ -1436,15 +1437,32 @@ header.top.bgm-playing .bgm-eq i:nth-child(3){animation:eqb .62s ease-in-out .3s
   <button type="button" id="vLock">Lock Voice</button>
 </div>
 <div class="v-modal" id="voiceModal" hidden role="dialog" aria-modal="true" aria-labelledby="vModalTitle">
-  <div class="v-card">
-    <h3 id="vModalTitle" style="display:flex;align-items:center;gap:8px;margin-bottom:8px">Voice Narrator Access</h3>
-    <p style="font-size:15px;color:var(--muted);margin-bottom:12px">Enter the voice narrator password to unlock Read-Aloud Narration across all lessons, activities, quizzes, and Python coding steps.</p>
-    <input type="password" id="vPass" placeholder="Enter narrator password" autocomplete="off" style="margin-bottom:10px">
-    <div class="row">
-      <button type="button" class="pri" id="vUnlock">Unlock Narrator</button>
-      <button type="button" id="vCancel">Cancel</button>
+  <div class="v-card" style="max-width:460px">
+    <div class="row" style="justify-content:space-between;margin-bottom:12px">
+      <h3 id="vModalTitle" style="margin:0">Accessibility</h3>
+      <button type="button" id="vCancel" style="min-height:34px;padding:4px 10px;font-size:14px">Close ✕</button>
     </div>
-    <p class="fb" id="vErr" aria-live="polite" style="margin:8px 0 0"></p>
+    <div class="a11y-sec">
+      <h4>Larger Text (No Password)</h4>
+      <p>Make text across the whole site bigger and easier to read anytime.</p>
+      <button type="button" id="bigBtn" class="gold" aria-pressed="false" style="width:100%;justify-content:center">Larger Text (Aa+): OFF</button>
+    </div>
+    <div class="a11y-sec" style="margin-bottom:0">
+      <h4>Screen Reader (Password Required)</h4>
+      <p>Reads levels, activities, quizzes, and Python steps aloud.</p>
+      <div id="vLockBox">
+        <input type="password" id="vPass" placeholder="Enter screen reader password" autocomplete="off" style="margin-bottom:10px">
+        <button type="button" class="pri" id="vUnlock" style="width:100%;justify-content:center">Unlock Screen Reader</button>
+        <p class="fb" id="vErr" aria-live="polite" style="margin:8px 0 0"></p>
+      </div>
+      <div id="vCtrlBox" hidden>
+        <div class="row" style="gap:8px;margin-bottom:8px">
+          <button type="button" class="pri" id="vRead2" style="flex:1;justify-content:center">▶ Read Page Aloud</button>
+          <button type="button" id="vStop2">■ Stop</button>
+        </div>
+        <button type="button" id="vLock2" style="width:100%;justify-content:center">Lock Screen Reader</button>
+      </div>
+    </div>
   </div>
 </div>
 <div class="toast-wrap" id="toastWrap" aria-live="polite"></div>
@@ -4267,8 +4285,16 @@ function route(){
 }
 document.addEventListener('click',e=>{const a=e.target.closest('[data-part]');if(a){e.preventDefault();const t=$('#part-'+a.dataset.part);t.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});const h=t.querySelector('h2');h.tabIndex=-1;h.focus({preventScroll:true})}});
 addEventListener('hashchange',route);
-const bb=$('#bigBtn');if(store.big){document.body.classList.add('big');bb.setAttribute('aria-pressed','true')}
-bb.onclick=()=>{const on=!document.body.classList.contains('big');document.body.classList.toggle('big',on);bb.setAttribute('aria-pressed',on);store.big=on;save()};
+const bb=$('#bigBtn');
+function renderBigBtn(){
+  const on=document.body.classList.contains('big');
+  bb.setAttribute('aria-pressed',on);
+  bb.className=on?'okbtn':'gold';
+  bb.textContent=on?'Larger Text (Aa+): ON ✓':'Larger Text (Aa+): OFF';
+}
+if(store.big)document.body.classList.add('big');
+renderBigBtn();
+bb.onclick=()=>{const on=!document.body.classList.contains('big');document.body.classList.toggle('big',on);store.big=on;save();AUDIO.step();renderBigBtn()};
 const sb=$('#sndBtn');
 function applySound(){
   const muted=store.muted===true;
@@ -4294,20 +4320,17 @@ tb.onclick=()=>{
 
 /* ---------- Top-Right Password-Locked Voice Narrator ---------- */
 let voiceUnlocked=false,voiceSpeaking=false,voiceRate=1;
-const vb=$('#voiceBtn'),vBar=$('#voiceBar'),vMod=$('#voiceModal'),vPass=$('#vPass'),vErr=$('#vErr');
+const vb=$('#a11yBtn'),vBar=$('#voiceBar'),vMod=$('#voiceModal'),vPass=$('#vPass'),vErr=$('#vErr'),vLockBox=$('#vLockBox'),vCtrlBox=$('#vCtrlBox');
 function renderVoiceBtn(){
-  if(!voiceUnlocked){
-    vb.classList.remove('speaking');
-    vb.innerHTML=`${ICO.lock}<span>VOICE</span>`;
-    vb.title='Voice Narrator (Password Protected)';
-  }else if(voiceSpeaking){
+  if(vLockBox&&vCtrlBox){vLockBox.hidden=voiceUnlocked;vCtrlBox.hidden=!voiceUnlocked}
+  if(voiceSpeaking){
     vb.classList.add('speaking');
-    vb.innerHTML=`${ICO.volOn}<span>STOP VOICE</span>`;
-    vb.title='Stop reading aloud';
+    vb.innerHTML=`${ICO.volOn}<span>ACCESSIBILITY</span>`;
+    vb.title='Accessibility (Screen Reader speaking)';
   }else{
     vb.classList.remove('speaking');
-    vb.innerHTML=`${ICO.volOn}<span>READ ALOUD</span>`;
-    vb.title='Click to read this page aloud';
+    vb.innerHTML=`${ICO.eye}<span>ACCESSIBILITY</span>`;
+    vb.title='Accessibility: Larger Text & Screen Reader';
   }
 }
 function stopVoice(){
@@ -4344,10 +4367,10 @@ function tryUnlockVoice(){
     AUDIO.bad();vErr.className='fb bad';vErr.textContent='Incorrect password.';vPass.value='';vPass.focus();
   }
 }
-vb.onclick=()=>{
-  if(!voiceUnlocked){vErr.textContent='';vMod.hidden=false;setTimeout(()=>vPass.focus(),40);return}
-  if(voiceSpeaking)stopVoice();else speakPage();
-};
+vb.onclick=()=>{vErr.textContent='';vMod.hidden=false;renderBigBtn();renderVoiceBtn();};
+$('#vRead2').onclick=()=>{vMod.hidden=true;speakPage()};
+$('#vStop2').onclick=()=>stopVoice();
+$('#vLock2').onclick=()=>{stopVoice();voiceUnlocked=false;vBar.hidden=true;renderVoiceBtn();AUDIO.step()};
 $('#vUnlock').onclick=tryUnlockVoice;
 vPass.addEventListener('keydown',e=>{if(e.key==='Enter')tryUnlockVoice();if(e.key==='Escape')vMod.hidden=true});
 $('#vCancel').onclick=()=>{vMod.hidden=true};
