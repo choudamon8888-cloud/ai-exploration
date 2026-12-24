@@ -3263,19 +3263,19 @@ function lesson(n){
     :(done||teacherMode?`<a class="btn gold" href="#unit-1-finish">${ICO.awardSm}<span>World 1 Certificate &amp; Feedback</span>${ICO.arrowR}</a>`:`<span class="btn locked-btn">${ICO.lock}<span>Finish all 3 steps to unlock Certificate</span></span>`);
   const cards=(LESSON_CARDS[n]||[]).map(([ico,title,body])=>`<div class="concept-card" style="--ac:${m.ac}"><div class="concept-card-hd"><span class="concept-ico">${ico}</span><h3>${title}</h3></div><p>${body}</p></div>`).join('');
   V.innerHTML=head(n,'',l.t,esc(l.q))+`<div class="band"><div class="wrap">
-    <div class="row" style="justify-content:space-between;margin-bottom:4px">
-      <h2 style="margin:0;font-size:24px">Finish All 3 Steps to Unlock ${n<6?`Level ${n+1}`:'Your Certificate'}</h2>
-      <span class="st-pill ${done?'done':''}">${cnt} / 3 COMPLETE</span>
-    </div>
-    ${btns(n)}
-    <div style="margin-top:26px" class="explainer-grid">
+    <div class="explainer-grid">
       <div class="concept-grid" style="margin-bottom:0">${cards}</div>
       <div class="explainer-art">
         <div class="explainer-art-hd"><span>LEVEL 0${n} VISUAL CONCEPT</span><span>${m.tag}</span></div>
         <div class="explainer-art-body">${LESSON_ART[n-1]}</div>
       </div>
     </div>
-    <div style="margin-top:22px">${LEVEL_EXTRA[n]||''}</div>
+    ${LEVEL_EXTRA[n]||''}
+    <div class="row" style="justify-content:space-between;margin-bottom:4px">
+      <h3 style="margin:0">Finish All 3 Steps to Unlock ${n<6?`Level ${n+1}`:'Your Certificate'}</h3>
+      <span class="st-pill ${done?'done':''}">${cnt} / 3 COMPLETE</span>
+    </div>
+    ${btns(n)}
   </div></div>
   <div class="band"><div class="wrap nav">${n>1?`<a class="btn" href="#lesson-${n-1}">${ICO.arrowL}<span>Prev: ${esc(L[n-2].t)}</span></a>`:`<a class="btn" href="#home">${ICO.arrowL}<span>All Levels</span></a>`}${nextControl}</div></div>`;
 }
