@@ -1283,13 +1283,15 @@ pre.code{font:700 18px/1.35 "JetBrains Mono",monospace;letter-spacing:4px;backgr
   .arc-main{order:-1}
 }
 
-/* === Audit Fixes: WCAG Contrast, >=14px Legibility, Slim Game Bar, Concept Cards, Collapsible W2, Live Chat === */
-header.top{gap:6px;padding:8px max(3vw,12px)}
-header.top button,header.top .nav-pill{font-size:14px;padding:5px 10px}
+/* === Audit Fixes: WCAG Contrast, >=14px Legibility, Single-Row Header, Big Game Screen, Concept Cards, Collapsible W2, Live Chat === */
+header.top{gap:6px;padding:8px max(2vw,12px);flex-wrap:nowrap}
+header.top .brand{font-size:15px;white-space:nowrap}
+header.top button,header.top .nav-pill{font-size:13.5px;padding:5px 9px;min-height:36px;white-space:nowrap}
+@media(max-width:1020px){header.top{flex-wrap:wrap;position:static}}
 .nav-pill{font-family:"Nunito",sans-serif;font-weight:900;letter-spacing:0}
 #bgmToggle{background:var(--soft);color:var(--ink)}
 #bgmToggle.bgm-on{background:var(--gold);color:#18181b}
-#bgmTrack{font-family:"Nunito",sans-serif!important;font-size:14px!important;font-weight:800!important}
+#bgmTrack{display:none!important}
 .bgm-eq{display:inline-flex;align-items:flex-end;gap:2px;height:12px}
 .bgm-eq i{display:block;width:3px;background:var(--red);border-radius:1px;height:4px}
 header.top.bgm-playing .bgm-eq i:nth-child(1){animation:eqb .55s ease-in-out infinite alternate}
@@ -1304,25 +1306,27 @@ header.top.bgm-playing .bgm-eq i:nth-child(3){animation:eqb .62s ease-in-out .3s
 .crt-lines{font-size:14px!important}
 .ls-body p,.wrapup-cta p,.complete-bar p{font-size:16px}
 
-/* Slim Arcade Game Header so entire game fits cleanly at 1280x800 */
+/* Big Wide Arcade Game Screen + Slim Header */
 .lhead-slim{
   background:var(--sky);color:#fff;border-bottom:3px solid var(--ink-edge);
-  padding:9px max(4vw,16px);
+  padding:8px max(3vw,16px);
 }
 :root[data-theme=dark] .lhead-slim{background:#151822;border-bottom:3px solid var(--sky)}
-.lhead-slim .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.lhead-slim .wrap{max-width:1260px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .lhead-slim h1{font-size:clamp(20px,2.4vw,26px);margin:0;color:#fff}
 .lhead-slim .crumb{margin:0;font-size:14px;color:#fef08a}
 .lhead-slim .crumb a{color:#fff}
 .game-band{padding-block:14px 20px!important}
-.arc-side{padding:14px 16px}
+.game-band .wrap{max-width:1260px}
+.arc{grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:22px}
+.arc-side{padding:16px 18px}
 .arc-goal{font-size:21px;margin:8px 0}
 .arc-key li{font-size:16px;padding:5px 0}
 .qcard b{font-size:22px}
 .qcard span,.qcard small{font-size:15px}
-.pad-big{min-height:52px;margin-top:8px}
-.pad{margin-top:8px}
-.pad button{min-height:48px}
+.pad-big{min-height:54px;margin-top:10px}
+.pad{margin-top:10px}
+.pad button{min-height:50px}
 
 /* Concept Cards replacing long lesson paragraphs */
 .concept-grid{
@@ -1521,7 +1525,7 @@ const isUnit2Done=()=>teacherMode||[1,2,3,4,5,6].every(isPyDone);
 const AUDIO=(()=>{
   let ctx=null,bgmTimer=null,step=0,scene='lobby',inGame=false,ducked=false,unlocked=false;
   const ok=()=>store.muted!==true;
-  const musicOk=()=>ok()&&store.music===true&&!store.calm&&!ducked;
+  const musicOk=()=>ok()&&store.musicV2===true&&!store.calm&&!ducked;
   const MODES=['auto','lobby','coding','arcade'];
   const LABELS={auto:'AUTO',lobby:'SUNNY LOBBY',coding:'LO-FI LAB',arcade:'PIXEL DASH'};
   const N={
@@ -1592,16 +1596,15 @@ const AUDIO=(()=>{
     src.start();
   }
   function syncUI(){
-    const hdr=document.querySelector('header.top'),tb=document.getElementById('bgmToggle'),tr=document.getElementById('bgmTrack');
-    if(!tb||!tr)return;
+    const hdr=document.querySelector('header.top'),tb=document.getElementById('bgmToggle');
+    if(!tb)return;
     const playing=!!bgmTimer&&musicOk();
     if(hdr)hdr.classList.toggle('bgm-playing',playing);
-    const key=activeTrackKey(),mode=store.bgmMode||'auto';
+    const key=activeTrackKey();
     tb.className=musicOk()?'bgm-on':'';
     tb.setAttribute('aria-pressed',musicOk());
-    tb.innerHTML=`${musicOk()?'<span class="bgm-eq" aria-hidden="true"><i></i><i></i><i></i></span>':''}${ICO.music}<span>${musicOk()?'MUSIC':'MUSIC OFF'}</span>`;
-    tr.hidden=!musicOk();
-    tr.textContent=mode==='auto'?LABELS[key]:LABELS[mode];
+    tb.title=musicOk()?`Playing: ${LABELS[key]} (click to turn off)`:'Turn background music on';
+    tb.innerHTML=`${musicOk()?'<span class="bgm-eq" aria-hidden="true"><i></i><i></i><i></i></span>':''}${ICO.music}<span>${musicOk()?'ON':'MUSIC'}</span>`;
   }
   function runLoop(){
     if(bgmTimer){clearInterval(bgmTimer);bgmTimer=null}
@@ -1648,8 +1651,8 @@ const AUDIO=(()=>{
     },
     toggleBgm(){
       unlocked=true;
-      store.music=!(store.music===true);
-      if(store.music&&store.muted===true)store.muted=false;
+      store.musicV2=!(store.musicV2===true);
+      if(store.musicV2&&store.muted===true)store.muted=false;
       save();
       if(musicOk())runLoop();else this.haltAll();
     },
@@ -1657,7 +1660,7 @@ const AUDIO=(()=>{
       unlocked=true;
       const cur=store.bgmMode||'auto';
       store.bgmMode=MODES[(MODES.indexOf(cur)+1)%MODES.length];
-      if(store.music!==true)store.music=true;
+      if(store.musicV2!==true)store.musicV2=true;
       save();step=0;
       if(musicOk())runLoop();else syncUI();
     },
@@ -2721,7 +2724,7 @@ function frame(el,n,k,o){
     <div class="arc-stats"><span>Stage <b class="g-st">1</b>/${o.stages}</span><span>Score <b class="g-sc">0</b></span><span class="g-h"></span></div>
     <div class="meter" aria-hidden="true"><span class="g-pr" style="width:0"></span></div>
     <p class="arc-goal g-goal"></p><div class="g-q"></div><p class="fb g-msg" aria-live="polite"></p>
-    <div class="row"><button type="button" class="g-pause">Pause</button><button type="button" class="g-calm" aria-pressed="${!!store.calm}">Calm mode</button><button type="button" class="g-mus" aria-pressed="${store.music===true}">${ICO.music}<span>Music</span></button></div>
+    <div class="row"><button type="button" class="g-pause">Pause</button><button type="button" class="g-calm" aria-pressed="${!!store.calm}">Calm mode</button><button type="button" class="g-mus" aria-pressed="${store.musicV2===true}">${ICO.music}<span>Music</span></button></div>
     <p class="arc-help">${esc(o.help)} Calm mode slows everything down.</p></div>
     <div class="arc-main"><div class="arc-stage"><canvas aria-label="${esc(GN[n])} game board"></canvas><div class="arc-over" hidden></div></div>${padHtml}</div></div>`;
   const q=s=>el.querySelector(s),cv=q('canvas'),cx=cv.getContext('2d'),over=q('.arc-over');
@@ -2756,7 +2759,7 @@ function frame(el,n,k,o){
     if(a==='q'){o.answer&&o.answer(A,+b.dataset.c)}
     if(a==='lb')lbSave(over,n,k,A.score)});
   /* sizing */
-  let lw=0;const size=()=>{const w=cv.parentElement.clientWidth;if(w===lw)return;lw=w;const s=Math.min(w/o.W,(innerHeight*0.6)/o.H),d=devicePixelRatio||1;cv.style.width=o.W*s+'px';cv.style.height=o.H*s+'px';cv.width=o.W*s*d;cv.height=o.H*s*d;cx.setTransform(s*d,0,0,s*d,0,0);o.draw(A)};
+  let lw=0;const size=()=>{const w=cv.parentElement.clientWidth;if(w===lw)return;lw=w;const s=Math.min(w/o.W,(innerHeight*0.72)/o.H),d=devicePixelRatio||1;cv.style.width=o.W*s+'px';cv.style.height=o.H*s+'px';cv.width=o.W*s*d;cv.height=o.H*s*d;cx.setTransform(s*d,0,0,s*d,0,0);o.draw(A)};
   const ro=new ResizeObserver(()=>requestAnimationFrame(size));
   /* input */
   const act=a=>{if(A.run){if(a==='act'||a==='up')AUDIO.jump();else AUDIO.step();o.input(A,a)}};
@@ -2768,7 +2771,7 @@ function frame(el,n,k,o){
   cv.addEventListener('pointerup',e=>{if(!t0||o.tapAct)return;const dx=e.clientX-t0.x,dy=e.clientY-t0.y;t0=null;if(Math.max(Math.abs(dx),Math.abs(dy))<20){act(o.tap||'up');return}act(Math.abs(dx)>Math.abs(dy)?(dx>0?'right':'left'):(dy>0?'down':'up'))});
   q('.g-pause').onclick=()=>{if(A.run){A.pause();overlay(`<h3>Paused</h3><p>Take a breath. Come back when you are ready.</p><button type="button" class="pri" data-ov="resume">Keep playing</button>`)}};
   q('.g-calm').onclick=e=>{store.calm=!store.calm;save();e.currentTarget.setAttribute('aria-pressed',store.calm);if(store.calm)AUDIO.stopMusic();else if(A.run)AUDIO.startMusic();A.msg(store.calm?'Calm mode on: slower & quiet.':'Calm mode off.',1)};
-  q('.g-mus').onclick=e=>{store.music=!(store.music===true);save();e.currentTarget.setAttribute('aria-pressed',store.music===true);if(store.music===true&&A.run)AUDIO.startMusic();else AUDIO.stopMusic()};
+  q('.g-mus').onclick=e=>{store.musicV2=!(store.musicV2===true);save();e.currentTarget.setAttribute('aria-pressed',store.musicV2===true);if(store.musicV2===true&&A.run)AUDIO.startMusic();else AUDIO.stopMusic()};
   document.addEventListener('visibilitychange',()=>{if(document.hidden&&A.run&&document.body.contains(el))q('.g-pause').click()});
   o.reset(A);A.stats();ro.observe(cv.parentElement);intro();
   return A;
@@ -3260,18 +3263,19 @@ function lesson(n){
     :(done||teacherMode?`<a class="btn gold" href="#unit-1-finish">${ICO.awardSm}<span>World 1 Certificate &amp; Feedback</span>${ICO.arrowR}</a>`:`<span class="btn locked-btn">${ICO.lock}<span>Finish all 3 steps to unlock Certificate</span></span>`);
   const cards=(LESSON_CARDS[n]||[]).map(([ico,title,body])=>`<div class="concept-card" style="--ac:${m.ac}"><div class="concept-card-hd"><span class="concept-ico">${ico}</span><h3>${title}</h3></div><p>${body}</p></div>`).join('');
   V.innerHTML=head(n,'',l.t,esc(l.q))+`<div class="band"><div class="wrap">
-    <div class="explainer-art" style="margin-bottom:20px;max-width:740px">
-      <div class="explainer-art-hd"><span>LEVEL 0${n} VISUAL CONCEPT</span><span>${m.tag}</span></div>
-      <div class="explainer-art-body">${LESSON_ART[n-1]}</div>
-    </div>
-    <h2 style="margin-bottom:14px">Key Ideas</h2>
-    <div class="concept-grid">${cards}</div>
-    ${LEVEL_EXTRA[n]||''}
     <div class="row" style="justify-content:space-between;margin-bottom:4px">
-      <h3 style="margin:0">Finish All 3 Steps to Unlock ${n<6?`Level ${n+1}`:'Your Certificate'}</h3>
+      <h2 style="margin:0;font-size:24px">Finish All 3 Steps to Unlock ${n<6?`Level ${n+1}`:'Your Certificate'}</h2>
       <span class="st-pill ${done?'done':''}">${cnt} / 3 COMPLETE</span>
     </div>
     ${btns(n)}
+    <div style="margin-top:26px" class="explainer-grid">
+      <div class="concept-grid" style="margin-bottom:0">${cards}</div>
+      <div class="explainer-art">
+        <div class="explainer-art-hd"><span>LEVEL 0${n} VISUAL CONCEPT</span><span>${m.tag}</span></div>
+        <div class="explainer-art-body">${LESSON_ART[n-1]}</div>
+      </div>
+    </div>
+    <div style="margin-top:22px">${LEVEL_EXTRA[n]||''}</div>
   </div></div>
   <div class="band"><div class="wrap nav">${n>1?`<a class="btn" href="#lesson-${n-1}">${ICO.arrowL}<span>Prev: ${esc(L[n-2].t)}</span></a>`:`<a class="btn" href="#home">${ICO.arrowL}<span>All Levels</span></a>`}${nextControl}</div></div>`;
 }
@@ -4273,7 +4277,7 @@ function applySound(){
   if(muted)AUDIO.haltAll();else AUDIO.syncUI();
 }
 applySound();
-sb.onclick=()=>{store.muted=!(store.muted===true);save();applySound();if(!store.muted){AUDIO.step();AUDIO.unlock();if(store.music===true)AUDIO.setScene(location.hash.slice(1)==='final-project'||/^python-[1-6]$/.test(location.hash.slice(1))?'coding':'lobby')}};
+sb.onclick=()=>{store.muted=!(store.muted===true);save();applySound();if(!store.muted){AUDIO.step();AUDIO.unlock();if(store.musicV2===true)AUDIO.setScene(location.hash.slice(1)==='final-project'||/^python-[1-6]$/.test(location.hash.slice(1))?'coding':'lobby')}};
 const bgmT=$('#bgmToggle'),bgmTr=$('#bgmTrack');
 if(bgmT)bgmT.onclick=()=>{AUDIO.toggleBgm();applySound()};
 if(bgmTr)bgmTr.onclick=()=>{AUDIO.cycleTrack();applySound()};
