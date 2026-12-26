@@ -1414,6 +1414,61 @@ header.top.bgm-playing .bgm-eq i:nth-child(3){animation:eqb .62s ease-in-out .3s
   border-radius:14px;padding:20px;box-shadow:var(--px-shadow-sm);
 }
 .about-card h3{font-size:22px;margin-bottom:8px}
+/* Upgraded Python Syntax Highlighting + Error Line Bar + Plain-English Bug Coach */
+.tok-kw{color:#f472b6;font-weight:700}
+.tok-bi{color:#38bdf8;font-weight:600}
+.tok-fn{color:#c084fc;font-weight:600}
+.tok-str{color:#4ade80}
+.tok-num{color:#fde047}
+.tok-op{color:#fb923c}
+.tok-cmt{color:#94a3b8;font-style:italic}
+.ide-legend{display:flex;align-items:center;gap:10px;font:700 11px "JetBrains Mono",monospace;color:#a1a1aa}
+.ide-legend span{display:inline-flex;align-items:center;gap:4px}
+.ide-legend i{display:inline-block;width:8px;height:8px;border-radius:2px}
+@media(max-width:1180px){.ide-legend{display:none}}
+.ide-err-bar{
+  position:absolute;left:0;right:0;height:24px;pointer-events:none;z-index:0;
+  background:rgba(239,68,68,.24);border-left:4px solid #ef4444;
+  border-top:1px solid rgba(248,113,113,.38);border-bottom:1px solid rgba(248,113,113,.38);
+}
+.gut-err{color:#f87171;font-weight:800}
+.bug-coach{
+  background:#fff7ed;color:#18181b;
+  border-top:3px solid #dc2626;border-bottom:2.5px solid var(--ide-border);
+  padding:12px 14px;font-size:14.5px;line-height:1.45;
+}
+:root[data-theme=dark] .bug-coach{
+  background:#2a1615;color:#fef2f2;border-top-color:#f87171;
+}
+.bc-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+.bc-badges{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.bc-tag{
+  display:inline-flex;align-items:center;gap:5px;
+  font:700 11px "Silkscreen",monospace;letter-spacing:.03em;
+  background:#dc2626;color:#fff;padding:3px 8px;border-radius:6px;
+}
+.bc-ln{
+  font:700 12px "JetBrains Mono",monospace;
+  background:#fde047;color:#18181b;padding:2px 8px;border-radius:6px;border:1.5px solid #18181b;
+}
+.bc-title{font-weight:800;font-size:15px;margin:0 0 4px}
+.bc-hint{margin:0;font-size:14.5px}
+.bc-fix{
+  margin:8px 0 0;padding:7px 10px;border-radius:8px;
+  background:#18181b;color:#4ade80;font:600 13px/1.4 "JetBrains Mono",monospace;
+  overflow-x:auto;border:1.5px solid #3f3f46;
+}
+.bc-actions{display:flex;align-items:center;gap:6px}
+.bc-jump{
+  min-height:30px;padding:3px 10px;font:700 11.5px "Silkscreen",monospace;
+  background:#2563eb;color:#fff;border:2px solid #18181b;border-radius:8px;cursor:pointer;
+  box-shadow:2px 2px 0 #18181b;
+}
+.bc-close{
+  min-height:30px;padding:2px 8px;font:800 14px sans-serif;
+  background:transparent;color:inherit;border:1.5px solid currentColor;border-radius:8px;cursor:pointer;opacity:.75;
+}
+.bc-close:hover{opacity:1}
 
 </style>
 </head>
@@ -1894,20 +1949,178 @@ function popConfetti(){
 function pyHighlight(src){
   const KW=new Set(['False','None','True','and','as','assert','break','class','continue','def','del','elif','else','except','finally','for','from','global','if','import','in','is','lambda','nonlocal','not','or','pass','raise','return','try','while','with','yield']);
   const BI=new Set(['print','input','len','range','str','int','float','list','dict','set','max','min','sum','abs','round','bool','type','sorted','enumerate','open']);
-  const re=/(#.*$|"""[\s\S]*?(?:"""|$)|'''[\s\S]*?(?:'''|$)|"(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])*'|\b\d+(?:\.\d+)?\b|\b[A-Za-z_]\w*\b)/gm;
-  let out='',last=0,m;
+  const re=/(#.*$|"""[\s\S]*?(?:"""|$)|\x27\x27\x27[\s\S]*?(?:\x27\x27\x27|$)|"(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])*'|\b\d+(?:\.\d+)?\b|\b[A-Za-z_]\w*\b|==|!=|>=|<=|[+\-*/={}\[\]])/gm;
+  let out='',last=0,m,prevKw='';
   while((m=re.exec(src))){
-    out+=esc(src.slice(last,m.index));
+    const between=src.slice(last,m.index);
+    out+=esc(between);
     const tok=m[0];
-    if(tok[0]==='#')out+=`<span class="tok-cmt">${esc(tok)}</span>`;
-    else if(tok[0]==='"'||tok[0]==="'")out+=`<span class="tok-str">${esc(tok)}</span>`;
-    else if(/^\d/.test(tok))out+=`<span class="tok-num">${esc(tok)}</span>`;
-    else if(KW.has(tok))out+=`<span class="tok-kw">${esc(tok)}</span>`;
-    else if(BI.has(tok))out+=`<span class="tok-bi">${esc(tok)}</span>`;
-    else out+=esc(tok);
+    if(tok[0]==='#'){out+=`<span class="tok-cmt">${esc(tok)}</span>`;prevKw='';}
+    else if(tok[0]==='"'||tok[0]==="'"){out+=`<span class="tok-str">${esc(tok)}</span>`;prevKw='';}
+    else if(/^\d/.test(tok)){out+=`<span class="tok-num">${esc(tok)}</span>`;prevKw='';}
+    else if(KW.has(tok)){out+=`<span class="tok-kw">${esc(tok)}</span>`;prevKw=tok;}
+    else if(BI.has(tok)){out+=`<span class="tok-bi">${esc(tok)}</span>`;prevKw='';}
+    else if(/^[A-Za-z_]/.test(tok)){
+      const afterChar=src[re.lastIndex]||'';
+      const beforeChar=src[m.index-1]||'';
+      if(prevKw==='def'||afterChar==='('||beforeChar==='.')out+=`<span class="tok-fn">${esc(tok)}</span>`;
+      else out+=esc(tok);
+      prevKw='';
+    }else{
+      out+=`<span class="tok-op">${esc(tok)}</span>`;prevKw='';
+    }
     last=re.lastIndex;
   }
   return out+esc(src.slice(last))+(src.endsWith('\n')?' ':'');
+}
+function pyEditDist(a,b){
+  a=a.toLowerCase();b=b.toLowerCase();
+  const m=a.length,n=b.length,dp=Array.from({length:m+1},(_,i)=>Array.from({length:n+1},(_,j)=>i?j?0:i:j));
+  for(let i=1;i<=m;i++)for(let j=1;j<=n;j++)dp[i][j]=a[i-1]===b[j-1]?dp[i-1][j-1]:1+Math.min(dp[i-1][j],dp[i][j-1],dp[i-1][j-1]);
+  return dp[m][n];
+}
+function explainPyError(err,code){
+  const raw=String(err&&err.toString?err.toString():err||'');
+  let ln=err&&err.traceback&&err.traceback.length?err.traceback[err.traceback.length-1].lineno:null;
+  if(!ln){const lm=/on line (\d+)/.exec(raw);if(lm)ln=+lm[1];}
+  const lines=(code||'').split('\n');
+  const cur=ln&&lines[ln-1]!==undefined?lines[ln-1]:'';
+  const curNoCmt=cur.replace(/#.*$/,'');
+  let prevIdx=ln?ln-2:-1;
+  while(prevIdx>=0&&!lines[prevIdx].trim())prevIdx--;
+  const prev=prevIdx>=0?lines[prevIdx]:'';
+  const prevNoCmt=prev.replace(/#.*$/,'');
+  const prevLn=prevIdx>=0?prevIdx+1:null;
+  const stripStr=s=>s.replace(/"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'/g,'""');
+
+  if(/TimeLimitError/.test(raw)){
+    return {line:ln,title:'Infinite Loop Stopped!',hint:'Your loop kept running without stopping. If you use while True:, make sure there is a break line (for example when the user types "bye").',fix:'if message == "bye":\n    break'};
+  }
+  if(/NameError/.test(raw)){
+    const nm=/name ['"]([^'"]+)['"]/.exec(raw);
+    const bad=nm?nm[1]:'that name';
+    const pool=new Set(['print','input','len','range','str','int','float','list','dict','max','min','sum','random','True','False','None']);
+    for(const line of lines){
+      const assign=/^\s*([A-Za-z_]\w*)\s*=/.exec(line);if(assign)pool.add(assign[1]);
+      const defm=/^\s*def\s+([A-Za-z_]\w*)\s*\(([^)]*)\)/.exec(line);
+      if(defm){pool.add(defm[1]);defm[2].split(',').forEach(p=>{const k=p.trim().split('=')[0].trim();if(k)pool.add(k)})}
+      const form=/^\s*for\s+([A-Za-z_]\w*)\s+in\b/.exec(line);if(form)pool.add(form[1]);
+    }
+    let best=null,bestD=99;
+    pool.forEach(cand=>{
+      if(cand===bad)return;
+      const d=pyEditDist(bad,cand);
+      if(d<bestD&&d<=Math.max(2,Math.floor(cand.length/3))){bestD=d;best=cand;}
+    });
+    return {
+      line:ln,
+      title:`Unknown name "${bad}"`,
+      hint:best?`Python doesn't recognize ${bad}${ln?` on line ${ln}`:''}. Did you mean "${best}"? Check spelling and capital letters!`:`Python doesn't know what "${bad}" means${ln?` on line ${ln}`:''}. Check for typos, capital letters, or make sure you created ${bad} before using it (and put quotes around plain words!).`,
+      fix:best?`Try changing "${bad}" to "${best}"`:''
+    };
+  }
+  if(/KeyError/.test(raw)){
+    const km=/KeyError:\s*([^(\n]+?)(?:\s+on line \d+)?$/.exec(raw);
+    const k=km?km[1].trim().replace(/^['"]|['"]$/g,''):'that key';
+    return {
+      line:ln,
+      title:`Key "${k}" not found in dictionary`,
+      hint:`Your code tried to look up "${k}" in a dictionary, but "${k}" isn't in there yet. Either add "${k}" to your dictionary, or check "if key in my_dict:" first!`,
+      fix:`if message in replies:\n    print(replies[message])`
+    };
+  }
+  if(/TypeError/.test(raw)){
+    if(/concatenate.*str.*int|cannot convert 'int'|must be str, not int/i.test(raw)){
+      return {
+        line:ln,
+        title:'Mixing text and a number with +',
+        hint:`On line ${ln||'?'}, you tried to join text (a string) and a number using +. Wrap the number in str(...) or separate them with a comma inside print(...)!`,
+        fix:'print("Score:", score)   # or: "Score: " + str(score)'
+      };
+    }
+    return {
+      line:ln,
+      title:'Wrong data type',
+      hint:`Line ${ln||'?'} got a different kind of value than Python expected (like text where it needed a number, or calling something with () that isn't a function).`,
+      fix:''
+    };
+  }
+  if(/ZeroDivisionError/.test(raw)){
+    return {
+      line:ln,
+      title:'Cannot divide by zero!',
+      hint:`Line ${ln||'?'} tried to divide by 0 (for example, an empty list has length 0). Check if the list is empty before dividing!`,
+      fix:'if len(scores) == 0:\n    return 0'
+    };
+  }
+  if(/IndexError/.test(raw)){
+    return {
+      line:ln,
+      title:'List position out of range',
+      hint:`Line ${ln||'?'} asked for an item past the end of a list. Remember Python starts counting list items at 0!`,
+      fix:''
+    };
+  }
+  if(/IndentationError/.test(raw)){
+    return {
+      line:ln,
+      title:'Uneven indentation (spaces)',
+      hint:`Line ${ln||'?'} has the wrong number of spaces at the start. Lines inside if:, else:, for:, while:, or def: should be indented by 4 spaces (press Tab once).`,
+      fix:'if happy > sad:\n    print("HAPPY")'
+    };
+  }
+  if(/SyntaxError|ParseError/.test(raw)){
+    // 1. Check unclosed quote on current or previous line
+    const hasUnclosedQuote=s=>{
+      const t=s.replace(/"""|\x27\x27\x27/g,'').replace(/\\./g,'');
+      let dq=0,sq=0,inD=false,inS=false;
+      for(let i=0;i<t.length;i++){
+        const ch=t[i];
+        if(ch==='#'&&!inD&&!inS)break;
+        if(ch==='"'&&!inS){inD=!inD;dq++;}
+        else if(ch==="'"&&!inD){inS=!inS;sq++;}
+      }
+      return inD||inS;
+    };
+    if(hasUnclosedQuote(cur)){
+      return {line:ln,title:'Missing closing quote mark',hint:`Line ${ln} opens a quote (" or ') and forgets to close it! Every piece of text needs matching quotes on both sides.`,fix:'print("Hello world!")'};
+    }
+    if(prev&&hasUnclosedQuote(prev)){
+      return {line:prevLn,title:'Missing closing quote mark',hint:`Check line ${prevLn} (just above line ${ln}) — looks like a quote mark (" or ') wasn't closed at the end!`,fix:'"hello": "Hi there!",'};
+    }
+    // 2. Single = inside if/elif/while condition
+    const curClean=stripStr(curNoCmt);
+    if(/^\s*(?:if|elif|while)\b.*[^=!<>]=[^=]/.test(curClean)){
+      return {line:ln,title:'Use == (two equals signs) to compare!',hint:`On line ${ln}, one equals sign (=) sets a variable, while two equals signs (==) checks if two things match inside an if/elif/while check.`,fix:'if message == "hello":'};
+    }
+    // 3. Missing colon at end of block header
+    if(/^\s*(?:if|elif|else|for|while|def)\b/.test(curClean)&&!/:\s*$/.test(curClean.trim())){
+      return {line:ln,title:'Missing colon (:) at end of line',hint:`Line ${ln} starts a Python block (if, elif, else, for, while, or def), so it must end with a colon : !`,fix:'if message in replies:'};
+    }
+    // 4. Missing indentation right after a colon line
+    const curInd=(/^ */.exec(cur)||[''])[0].length;
+    const prevInd=(/^ */.exec(prev)||[''])[0].length;
+    if(prev&&/:\s*$/.test(prevNoCmt.trim())&&cur.trim()&&curInd<=prevInd){
+      return {line:ln,title:'Missing indent after colon (:)',hint:`Line ${prevLn} ends with a colon (:), so line ${ln} underneath it must start with 4 extra spaces! Click line ${ln} and press Tab once.`,fix:'if message in replies:\n    print("Rule Bot:", replies[message])'};
+    }
+    // 5. Missing comma inside dictionary or list
+    const prevTrim=prevNoCmt.trim(),curTrim=curNoCmt.trim();
+    if(prev&&prevTrim&&!/[,{(\[:\\]$/.test(prevTrim)&&(/:\s*["'\d\[{A-Za-z_]/.test(prevTrim)||/^["'][^"']+["']/.test(curTrim))){
+      return {line:prevLn,title:'Missing comma (,) inside dictionary or list',hint:`Check the end of line ${prevLn} (right above line ${ln}) — looks like you forgot a comma , between items in your dictionary or list!`,fix:'"hello": "Hi there!",\n"bye": "Goodbye!",'};
+    }
+    // 6. Python 2 print without parentheses
+    if(/^\s*print\s+["']/.test(curNoCmt)){
+      return {line:ln,title:'print() needs brackets',hint:`In Python 3, put brackets () around what you want to print on line ${ln}!`,fix:'print("Hello!")'};
+    }
+    // 7. Unbalanced brackets up through error line
+    const upto=lines.slice(0,ln||lines.length).map(l=>stripStr(l.replace(/#.*$/,''))).join('\n');
+    const cnt=c=>(upto.match(new RegExp('\\'+c,'g'))||[]).length;
+    if(cnt('(')!==cnt(')')||cnt('[')!==cnt(']')||cnt('{')!==cnt('}')){
+      return {line:ln,title:'Unmatched brackets () [] {}',hint:`Around line ${ln||'?'}, an opening bracket (, [, or { doesn't have a matching closing bracket ), ], or }. Count them in pairs!`,fix:''};
+    }
+    return {line:ln,title:'Syntax error (grammar mix-up)',hint:`Python couldn't read line ${ln||'?'} (or the end of line ${prevLn||1}). Check for a missing comma (,), quote ("), colon (:), or closing bracket ).`,fix:''};
+  }
+  return {line:ln,title:'Python Error',hint:raw.replace(/ on line \d+$/,'')+(ln?` (line ${ln})`:''),fix:''};
 }
 const LMETA=[
   {ico:ICO.search,ac:'#dc2626',bg:'#fee2e2',tag:'RULES VS PATTERNS'},
@@ -2012,6 +2225,7 @@ async function execPyQuiet(code,inputs){
   }catch(e){
     const m=String(e&&e.toString?e.toString():e);
     if(/EOFError/.test(m))return {ok:true,out,err:''};
+    window._lastPyErr=e;
     return {ok:false,out,err:m};
   }
 }
@@ -4058,10 +4272,11 @@ function loadPy(status){
   return pyReady;
 }
 let _pyCancel=null;
-async function runPy(code,inputs,out,status,chatUI){
+async function runPy(code,inputs,out,status,chatUI,onErr){
   if(_pyCancel){_pyCancel();_pyCancel=null}
   out.textContent='';status('Starting...');
   if(chatUI)chatUI.bar.hidden=true;
+  if(onErr)onErr(null);
   try{await loadPy(status)}catch(e){status('');out.textContent=e.message;return}
   const q=(inputs||'').split('\n').filter(l=>l.length);
   let txt2='';const w=t=>{txt2+=t;out.textContent=txt2;out.scrollTop=out.scrollHeight};
@@ -4093,9 +4308,11 @@ async function runPy(code,inputs,out,status,chatUI){
   try{await Sk.misceval.asyncToPromise(()=>Sk.importMainWithBody('<stdin>',false,code,true));status('Finished.')}
   catch(e){const m=String(e&&e.toString?e.toString():e);
     if(/EOFError/.test(m)){status('Stopped.');return}
-    if(/TimeLimitError/.test(m)){w('\n(Stopped: the program ran for too long. Is there a loop that never ends?)\n');status('Stopped');return}
-    const ln=e&&e.traceback&&e.traceback.length?e.traceback[e.traceback.length-1].lineno:null;
-    w('\nOops, Python found a problem'+(ln?' on line '+ln:'')+':\n'+m.replace(/ on line \d+$/,'')+'\n\nTip: check spelling, brackets, colons, quotes and indents on that line.\n');status('Error')}
+    const coach=explainPyError(e,code);
+    if(/TimeLimitError/.test(m)){w('\n(Stopped: the program ran for too long — check the Bug Coach below!)\n');status('Stopped');if(onErr)onErr(coach);return}
+    w('\nPython error'+(coach.line?' on line '+coach.line:'')+': '+m.replace(/ on line \d+$/,'')+'\n');
+    status('Bug Coach tip ↓');
+    if(onErr)onErr(coach);}
   finally{if(chatUI)chatUI.bar.hidden=true;_pyCancel=null}
 }
 function pyHome(){
@@ -4171,10 +4388,10 @@ function pySession(n){
   <div class="ide" id="ide">
    <section class="ide-steps" aria-label="Project steps"><div class="ide-scroll" id="stepBody" tabindex="-1"></div>
     <div class="ide-nav"><button type="button" id="sPrev" aria-label="Previous step">‹</button><div class="ide-prog"><b id="sNum"></b><span><i id="sBar"></i></span></div><button type="button" id="sNext" class="pri" aria-label="Next step">›</button></div></section>
-   <section class="ide-ed" aria-label="Code editor"><div class="ide-tab"><b>main.py</b><span class="ide-tools"><button type="button" id="pyReset">Start over</button></span></div>
-    <div class="ide-code"><pre class="ide-gut" id="gut" aria-hidden="true"></pre><div class="ide-ed-wrap"><pre class="ide-hl" id="pyHl" aria-hidden="true"></pre><textarea id="pyCode" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Python code, main.py"></textarea></div></div>
+   <section class="ide-ed" aria-label="Code editor"><div class="ide-tab"><b>main.py</b><span class="ide-legend" aria-hidden="true"><span><i style="background:#f472b6"></i>kw</span><span><i style="background:#4ade80"></i>str</span><span><i style="background:#38bdf8"></i>fn</span><span><i style="background:#94a3b8"></i>#</span></span><span class="ide-tools"><button type="button" id="pyReset">Start over</button></span></div>
+    <div class="ide-code"><pre class="ide-gut" id="gut" aria-hidden="true"></pre><div class="ide-ed-wrap"><div class="ide-err-bar" id="pyErrBar" hidden></div><pre class="ide-hl" id="pyHl" aria-hidden="true"></pre><textarea id="pyCode" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Python code, main.py"></textarea></div></div>
     <div class="ide-run"><span class="fb" id="pyStatus" aria-live="polite"></span><button type="button" id="pyDl" title="Download your Python file">${ICO.download}<span>SAVE .PY</span></button><button type="button" class="pri" id="pyRun"><span>RUN</span>${ICO.play}</button></div></section>
-   <section class="ide-out" aria-label="Output"><div class="ide-tab"><b>Text output</b></div><pre class="py-out" id="pyOut" aria-live="polite"></pre><div class="py-chat-bar" id="pyChatBar" hidden><input type="text" id="pyChatIn" autocomplete="off" placeholder="Type your reply and press Enter..."><button type="button" class="pri" id="pyChatSend">Send</button></div>
+   <section class="ide-out" aria-label="Output"><div class="ide-tab"><b>Text output</b></div><pre class="py-out" id="pyOut" aria-live="polite"></pre><div class="bug-coach" id="pyCoach" hidden role="alert"></div><div class="py-chat-bar" id="pyChatBar" hidden><input type="text" id="pyChatIn" autocomplete="off" placeholder="Type your reply and press Enter..."><button type="button" class="pri" id="pyChatSend">Send</button></div>
     <label for="pyIn" class="ide-inlab"><b>Optional Auto-Inputs</b> <small>Leave blank to chat live above, or click a Try preset</small></label>${(PY_PRESETS[n]||[]).length?`<div class="py-presets" id="pyPre">${PY_PRESETS[n].map((pr,idx)=>`<button type="button" class="chip-btn" data-pre="${idx}">Try: ${esc(pr[0])}</button>`).join('')}</div>`:''}<textarea id="pyIn" rows="4" spellcheck="false"></textarea>
 <div class="ag-box">
   <div class="ag-head">
@@ -4204,15 +4421,53 @@ function pySession(n){
     else w.innerHTML=done?`<a class="btn gold" href="#unit-2-finish">${ICO.awardSm}<span>World 2 Certificate &amp; Feedback</span>${ICO.arrowR}</a>`:`<span class="btn locked-btn">${ICO.lock}<span>Complete Stage 06 to unlock Certificate</span></span>`;
   };
   ed.value=C[key]??start;inp.value=C[key+'in']??'';
-  const syncScroll=()=>{gut.scrollTop=ed.scrollTop;hl.scrollTop=ed.scrollTop;hl.scrollLeft=ed.scrollLeft};
-  const lines=()=>{const k=ed.value.split('\n').length;gut.textContent=Array.from({length:k},(_,j)=>j+1).join('\n');hl.innerHTML=pyHighlight(ed.value);syncScroll()};
+  const errBar=$('#pyErrBar'),coachBox=$('#pyCoach');
+  let errLine=null;
+  const posErrBar=()=>{
+    if(!errBar)return;
+    if(!errLine){errBar.hidden=true;return}
+    const lh=parseFloat(window.getComputedStyle?getComputedStyle(ed).lineHeight:'')||24;
+    const padTop=parseFloat(window.getComputedStyle?getComputedStyle(ed).paddingTop:'')||14;
+    errBar.hidden=false;
+    errBar.style.height=lh+'px';
+    errBar.style.top=(padTop+(errLine-1)*lh-ed.scrollTop)+'px';
+  };
+  const jumpToLine=ln=>{
+    if(!ln)return;
+    const arr=ed.value.split('\n');
+    const idx=Math.max(0,Math.min(arr.length-1,ln-1));
+    let pos=0;for(let k=0;k<idx;k++)pos+=arr[k].length+1;
+    ed.focus();
+    ed.setSelectionRange(pos,pos+arr[idx].length);
+    const lh=parseFloat(window.getComputedStyle?getComputedStyle(ed).lineHeight:'')||24;
+    ed.scrollTop=Math.max(0,idx*lh-lh*2);
+    syncScroll();
+  };
+  const showCoach=info=>{
+    if(!info){errLine=null;if(coachBox){coachBox.hidden=true;coachBox.innerHTML='';}lines();return}
+    errLine=info.line||null;
+    lines();
+    if(coachBox){
+      coachBox.hidden=false;
+      coachBox.innerHTML=`<div class="bc-head"><div class="bc-badges"><span class="bc-tag">BUG COACH</span>${info.line?`<span class="bc-ln">Line ${info.line}</span>`:''}</div><div class="bc-actions">${info.line?`<button type="button" class="bc-jump" id="bcJump">Jump to Line ${info.line}</button>`:''}<button type="button" class="bc-close" id="bcClose" aria-label="Dismiss Bug Coach">×</button></div></div><p class="bc-title">${esc(info.title)}</p><p class="bc-hint">${esc(info.hint)}</p>${info.fix?`<pre class="bc-fix">${esc(info.fix)}</pre>`:''}`;
+      const jb=$('#bcJump');if(jb)jb.onclick=()=>jumpToLine(info.line);
+      const cb=$('#bcClose');if(cb)cb.onclick=()=>showCoach(null);
+    }
+  };
+  const syncScroll=()=>{gut.scrollTop=ed.scrollTop;hl.scrollTop=ed.scrollTop;hl.scrollLeft=ed.scrollLeft;posErrBar()};
+  const lines=()=>{
+    const k=ed.value.split('\n').length;
+    gut.innerHTML=Array.from({length:k},(_,j)=>(j+1)===errLine?`<span class="gut-err">${j+1}</span>`:String(j+1)).join('\n');
+    hl.innerHTML=pyHighlight(ed.value);
+    syncScroll();
+  };
   const keep=()=>{C[key]=ed.value;C[key+'in']=inp.value;C[key+'step']=i;save()};
-  ed.addEventListener('input',()=>{lines();keep()});ed.addEventListener('scroll',syncScroll);inp.addEventListener('input',keep);
+  ed.addEventListener('input',()=>{if(errLine){errLine=null;if(errBar)errBar.hidden=true;}lines();keep()});ed.addEventListener('scroll',syncScroll);inp.addEventListener('input',keep);
   const preBox=$('#pyPre');if(preBox){preBox.onclick=e=>{const b=e.target.closest('[data-pre]');if(!b)return;inp.value=PY_PRESETS[n][+b.dataset.pre][1];AUDIO.step();keep();st('Sample input loaded — press RUN!')}}
   const dlBtn=$('#pyDl');if(dlBtn){dlBtn.onclick=()=>{const slug=s.t.toLowerCase().replace(/[^a-z0-9]+/g,'-');const blob=new Blob([ed.value],{type:'text/x-python;charset=utf-8'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=`stage-0${n}-${slug}.py`;a.click();AUDIO.good();st(`Downloaded stage-0${n}-${slug}.py!`)}}
   const grBtn=$('#pyGrade');if(grBtn){grBtn.onclick=async()=>{
     const tests=PY_TESTS[n]||[];if(!tests.length)return;
-    grBtn.disabled=true;st('Running Auto-Grader tests...');
+    grBtn.disabled=true;window._lastPyErr=null;showCoach(null);st('Running Auto-Grader tests...');
     let passed=0;
     for(let ti=0;ti<tests.length;ti++){
       const li=$('#ag-'+ti);
@@ -4229,6 +4484,7 @@ function pySession(n){
       st(`Auto-Grader: ${passed}/${tests.length} PASSED! (+35 XP bonus unlocked!)`);
     }else{
       save();AUDIO.bad();
+      if(window._lastPyErr)showCoach(explainPyError(window._lastPyErr,ed.value));
       st(`Auto-Grader: ${passed}/${tests.length} passed — tweak your code and check again!`);
     }
     grBtn.disabled=false;
@@ -4261,7 +4517,7 @@ function pySession(n){
       else h+=`<p>Try it with different Inputs and see what happens.</p>`;
       h+=`<button type="button" class="ide-stuck" data-full="1">Stuck? Show the code for this step</button>`}
     if(t.tip)h+=`<div class="ide-tip"><b>${t.chal?'Think about it':'Tip'}</b><p>${md(t.tip)}</p></div>`;
-    const b=$('#stepBody');b.innerHTML=h;b.scrollTop=0;const ld=$('#pyLoadDemo');if(ld){ld.onclick=()=>{ed.value=s.code;lines();keep();AUDIO.step();runPy(ed.value,inp.value,out,st,pyChatUI)}}
+    const b=$('#stepBody');b.innerHTML=h;b.scrollTop=0;const ld=$('#pyLoadDemo');if(ld){ld.onclick=()=>{ed.value=s.code;lines();keep();AUDIO.step();runPy(ed.value,inp.value,out,st,pyChatUI,showCoach)}}
     $('#sNum').textContent=`${i+1} of ${ST.length}`;$('#sBar').style.width=((i+1)/ST.length*100)+'%';
     $('#sPrev').disabled=i===0;$('#sNext').disabled=i===ST.length-1;
     if(t.inp!==undefined){inp.value=t.inp;keep()}
@@ -4273,7 +4529,7 @@ function pySession(n){
     if(c){try{await navigator.clipboard.writeText(c.dataset.copy);c.textContent='Copied!'}catch(err){c.textContent='Select and copy it'}setTimeout(()=>c.textContent='Copy',1500)}
     const f=e.target.closest('[data-full]');
     if(f){if(!f.dataset.sure){f.dataset.sure=1;f.textContent='This replaces your code. Tap again to show it';return}ed.value=ST[i].full;lines();keep();f.textContent='Done! The code for this step is in main.py';delete f.dataset.sure}};
-  const pyChatUI={bar:$('#pyChatBar'),inp:$('#pyChatIn'),btn:$('#pyChatSend')};$('#pyRun').onclick=()=>{ranOnce=true;store['pyran'+n]=1;save();AUDIO.step();runPy(ed.value,inp.value,out,st,pyChatUI)};
+  const pyChatUI={bar:$('#pyChatBar'),inp:$('#pyChatIn'),btn:$('#pyChatSend')};$('#pyRun').onclick=()=>{ranOnce=true;store['pyran'+n]=1;save();AUDIO.step();runPy(ed.value,inp.value,out,st,pyChatUI,showCoach)};
   $('#pyReset').onclick=e=>{const b=e.target;if(!b.dataset.sure){b.dataset.sure=1;b.textContent='Tap again to start over';setTimeout(()=>{b.textContent='Start over';delete b.dataset.sure},3000);return}ed.value=start;inp.value='';i=0;lines();keep();show();out.textContent='';b.textContent='Start over';delete b.dataset.sure;st('Back to the start.')};
   out.textContent='Press Run to see what your program does.';lines();show();
   if(s.demo)boxes($('#demoBox'),'demo',['My bot\u2019s name and job','How it works: does it follow rules, learn from examples, or both?','One mistake my bot makes','How I tested it','One Builder\u2019s Promise my bot keeps'],false);
