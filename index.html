@@ -1397,23 +1397,71 @@ header.top.bgm-playing .bgm-eq i:nth-child(3){animation:eqb .62s ease-in-out .3s
 .a11y-sec h4{margin:0 0 6px;display:flex;align-items:center;gap:8px;font-size:18px}
 .a11y-sec p{margin:0 0 10px;font-size:14.5px;color:var(--muted)}
 .about-story{
-  background:var(--surface);border:3px solid var(--border);border-top:8px solid var(--sky);
-  border-radius:16px;padding:clamp(22px,3.5vw,32px);box-shadow:var(--px-shadow);
-  margin-bottom:22px;
+  background:var(--surface);border:3px solid var(--border);border-top:7px solid var(--sky);
+  border-radius:16px;padding:clamp(22px,3.5vw,30px);box-shadow:var(--px-shadow);
 }
-.about-story p{font-size:18px;line-height:1.68;max-width:68ch}
+.about-hero{
+  display:grid;grid-template-columns:1.25fr 1fr;gap:20px;align-items:stretch;margin-bottom:24px;
+}
+@media(max-width:900px){.about-hero{grid-template-columns:1fr}}
+.about-story p{font-size:17.5px;line-height:1.68;max-width:60ch;margin:0}
 .about-quote{
-  margin:18px 0 0;padding:16px 20px;border-radius:12px;
+  margin:18px 0 0;padding:15px 18px;border-radius:12px;
   background:#18181b;color:#fde047;border:2.5px solid var(--ink-edge);
   box-shadow:4px 4px 0 var(--sky);
-  font:800 clamp(20px,2.6vw,26px)/1.25 "Baloo 2",sans-serif;
+  font:800 clamp(19px,2.4vw,24px)/1.25 "Baloo 2",sans-serif;
 }
-.about-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px;margin-bottom:22px}
+.about-term{
+  background:#18181b;color:#f8fafc;border:3px solid var(--border);border-radius:16px;
+  box-shadow:var(--px-shadow);display:flex;flex-direction:column;overflow:hidden;
+}
+.about-term-bar{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  padding:10px 14px;background:#111114;border-bottom:2px solid #27272a;
+  font:700 12px "Silkscreen",monospace;color:#fde047;
+}
+.about-term-code{
+  margin:0;padding:16px 16px 12px;font:14px/1.6 "JetBrains Mono",monospace;
+  overflow:auto;flex:1;white-space:pre;
+}
+.about-term-out{
+  padding:12px 16px;background:#0f172a;border-top:2px solid #27272a;
+  font:600 13.5px/1.55 "JetBrains Mono",monospace;color:#4ade80;min-height:76px;white-space:pre-line;
+}
+.about-term-foot{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:10px 14px;background:#111114;border-top:2px solid #27272a;
+}
+.about-pillars{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:24px;
+}
+@media(max-width:820px){.about-pillars{grid-template-columns:1fr}}
+.about-pillar{
+  display:flex;flex-direction:column;justify-content:space-between;gap:10px;
+  background:var(--surface);border:2.5px solid var(--border);border-top:6px solid var(--ac,var(--sky));
+  border-radius:14px;padding:18px;box-shadow:var(--px-shadow-sm);text-decoration:none;color:var(--ink);
+  transition:transform .12s ease,box-shadow .12s ease;
+}
+.about-pillar:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--ink-edge)}
+.about-pillar-num{
+  display:inline-flex;align-items:center;gap:6px;align-self:flex-start;
+  font:700 11.5px "Silkscreen",monospace;padding:3px 9px;border-radius:7px;
+  background:var(--ac,var(--sky));color:#fff;
+}
+.about-pillar h3{margin:2px 0 4px;font-size:21px}
+.about-pillar p{margin:0;font-size:15px;color:var(--muted);line-height:1.5}
+.about-pillar-go{font:700 13px "Silkscreen",monospace;color:var(--ac,var(--sky));display:inline-flex;align-items:center;gap:5px;margin-top:4px}
+.about-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px;margin-bottom:22px}
 .about-card{
   background:var(--surface);border:2.5px solid var(--border);border-top:6px solid var(--green);
-  border-radius:14px;padding:20px;box-shadow:var(--px-shadow-sm);
+  border-radius:14px;padding:20px;box-shadow:var(--px-shadow-sm);display:flex;flex-direction:column;gap:12px;
 }
-.about-card h3{font-size:22px;margin-bottom:8px}
+.about-card h3{font-size:22px;margin:0}
+.about-pills{display:flex;flex-wrap:wrap;gap:8px}
+.about-pill{
+  font:800 13px "JetBrains Mono",monospace;padding:5px 10px;border-radius:8px;
+  background:var(--soft);color:var(--ink);border:2px solid var(--border);
+}
 /* Upgraded Python Syntax Highlighting + Error Line Bar + Plain-English Bug Coach */
 .tok-kw{color:#f472b6;font-weight:700}
 .tok-bi{color:#38bdf8;font-weight:600}
@@ -2152,7 +2200,7 @@ function getProgress(){
     if(isPyDone(i))pyDone++;
     if(store['pyag'+i])pyAg++;
   }
-  const xp=(acts*50)+(games*75)+(stars*25)+(pyDone*100)+(pyAg*35)+(store.fpDone?150:0)+(store.fpXray?50:0);
+  const xp=(acts*50)+(games*75)+(stars*25)+(pyDone*100)+(pyAg*35)+(store.fpDone?150:0)+(store.fpXray?50:0)+(store.aboutMet?15:0);
   let rank=RANKS[0],next=RANKS[1]||null;
   for(let i=0;i<RANKS.length;i++){
     if(xp>=RANKS[i].xp){rank=RANKS[i];next=RANKS[i+1]||null;}
@@ -4235,30 +4283,111 @@ function finalProjectView(){
 
 /* ---------- About Me Page (#about) ---------- */
 function aboutView(){
+  const creatorCode=`# creator.py — behind AI Exploration
+creator = "Damon"
+role = "Kids Coding Club Leader"
+interests = ["web dev", "AI", "teaching"]
+rule = "Learn by doing!"
+
+def motto():
+    return "Train it. Trick it. Fix it."
+
+print(creator, "->", motto())`;
   V.innerHTML=`<div class="band lhead" style="--ac:#2563eb"><div class="wrap">
     <nav class="crumb"><a href="#home">All levels</a> › <span>About Me</span></nav>
-    <p class="kicker">${ICO.bulb}<span>ABOUT THE CREATOR</span></p>
-    <h1 tabindex="-1" id="lt">About Me</h1>
-    <p class="q">The story behind AI Exploration.</p>
+    <p class="kicker">${ICO.terminalSm}<span>CREATOR PROFILE · DAMON</span></p>
+    <h1 tabindex="-1" id="lt">Meet Damon</h1>
+    <p class="q">Why I built AI Exploration for my coding club — and what you&rsquo;ll build inside.</p>
   </div></div>
   <div class="band"><div class="wrap">
-    <div class="about-story">
-      <h2 style="margin-bottom:12px">Meet Damon</h2>
-      <p>Hi! My name is Damon. I run a coding club for kids, and I enjoy web development and AI. I kept seeing kids use AI every day without knowing how it actually works, and that&rsquo;s what inspired me to make this site. AI is a powerful tool, but it&rsquo;s important to understand it, so you can tell when it&rsquo;s wrong and keep your thinking yours. I believe in learning by doing, so here you&rsquo;ll train an AI, trick it and fix it.</p>
-      <div class="about-quote">AI is going to change the world. How will you?</div>
+    <div class="about-hero">
+      <div class="about-story">
+        <span class="unit-pill u1" style="margin-bottom:12px">${ICO.bulb}<span>MY STORY</span></span>
+        <p>Hi! My name is Damon. I run a coding club for kids, and I enjoy web development and AI. I kept seeing kids use AI every day without knowing how it actually works, and that&rsquo;s what inspired me to make this site. AI is a powerful tool, but it&rsquo;s important to understand it, so you can tell when it&rsquo;s wrong and keep your thinking yours. I believe in learning by doing, so here you&rsquo;ll train an AI, trick it and fix it.</p>
+        <div class="about-quote">AI is going to change the world. How will you?</div>
+      </div>
+      <div class="about-term">
+        <div class="about-term-bar">
+          <span>creator.py</span>
+          <span class="crt-dots"><i style="background:#ef4444"></i><i style="background:#fde047"></i><i style="background:#22c55e"></i></span>
+        </div>
+        <pre class="about-term-code">${pyHighlight(creatorCode)}</pre>
+        <div class="about-term-out" id="aboutTermOut">&gt; Press RUN to execute creator.py</div>
+        <div class="about-term-foot">
+          <span style="font:700 12px 'JetBrains Mono',monospace;color:#a1a1aa" id="aboutXpHint">${store.aboutMet?'Bonus collected ✓':'+15 XP secret bonus'}</span>
+          <button type="button" class="gold" id="aboutRunBtn" style="min-height:36px;padding:6px 14px;font-size:12px">${ICO.play}<span>RUN creator.py</span></button>
+        </div>
+      </div>
     </div>
+
+    <div class="about-pillars">
+      <a class="about-pillar" href="#final-project" style="--ac:#2563eb">
+        <div>
+          <span class="about-pillar-num">01 · TRAIN IT</span>
+          <h3>Teach a Real Mini-AI</h3>
+          <p>Draw 8&times;8 pixel shapes, watch a live classifier learn your patterns, inspect its X-Ray pixel brain, and download your model as Python.</p>
+        </div>
+        <span class="about-pillar-go"><span>Open Final Project</span>${ICO.arrowR}</span>
+      </a>
+      <a class="about-pillar" href="#lesson-4" style="--ac:#c81e1e">
+        <div>
+          <span class="about-pillar-num">02 · TRICK IT</span>
+          <h3>Catch Confident Mistakes</h3>
+          <p>Spot chatbot hallucinations, fool a Python Mood Detector with sarcasm, and uncover hidden blind spots in unfair training datasets.</p>
+        </div>
+        <span class="about-pillar-go"><span>Try Level 4</span>${ICO.arrowR}</span>
+      </a>
+      <a class="about-pillar" href="#python-1" style="--ac:#15803d">
+        <div>
+          <span class="about-pillar-num">03 · FIX IT</span>
+          <h3>Debug &amp; Build Better Bots</h3>
+          <p>Repair buggy AI-written Python code, rebalance biased training data, and code 6 working bots right in your browser with our Bug Coach.</p>
+        </div>
+        <span class="about-pillar-go"><span>Start Python Stage 1</span>${ICO.arrowR}</span>
+      </a>
+    </div>
+
     <div class="about-grid">
       <div class="about-card">
-        <h3>Privacy-First by Design</h3>
-        <p style="margin:0">Built for classrooms, coding clubs, and libraries: zero student accounts, zero logins, no camera, no microphone, and all progress stays privately in the local browser.</p>
+        <h3>Built for Real Coding Clubs</h3>
+        <div class="about-pills">
+          <span class="about-pill">6 AI Levels</span>
+          <span class="about-pill">6 Arcade Games</span>
+          <span class="about-pill">6 Python Bots</span>
+          <span class="about-pill">0 Logins</span>
+          <span class="about-pill">0 Camera / Mic</span>
+          <span class="about-pill">100% Local Progress</span>
+        </div>
+        <p style="margin:0;font-size:15.5px;color:var(--muted)">Every game, quiz, Python bot, and Mini-AI runs right inside the browser so schools, libraries, and clubs can jump in safely with zero student accounts.</p>
+        <div class="row" style="margin-top:4px">
+          <a class="btn pri" href="https://docs.google.com/forms/d/e/1FAIpQLSeqdX_Y_-c5tP6B3NWo9o1Ss5LdnLBt8Ez6JNgpRUaEDn4IdQ/viewform" target="_blank" rel="noopener">${ICO.message}<span>Send Feedback to Damon</span></a>
+        </div>
       </div>
       <div class="about-card" style="border-top-color:var(--gold)">
-        <h3>Notes for Teachers &amp; Club Leaders</h3>
-        <p style="margin:0">World 1 and the Final Project run in plain JavaScript. World 2 (Python Bot Lab) uses a self-hosted Skulpt Python engine bundled directly with this site (~1 MB, zero external CDN required, so it works on school Wi-Fi with strict firewalls). Open <strong>Python Stage 1</strong> once per laptop before an offline session. Level 3&rsquo;s bias lesson references <a href="https://www.bbc.com/news/technology-34066941" target="_blank" rel="noopener" style="font-weight:800;text-decoration:underline">BBC News (soap dispenser sensor bias)</a> and MIT Media Lab&rsquo;s <em>Gender Shades</em> research.</p>
+        <h3>For Teachers &amp; Club Leaders</h3>
+        <p style="margin:0;font-size:15.5px">World 1 and the Final Project run in plain JavaScript. World 2 (Python Bot Lab) bundles a <strong>self-hosted Skulpt Python engine</strong> directly on this site (~1 MB, zero external CDN needed, so school firewalls won&rsquo;t block it). Open <strong>Python Stage 1</strong> once per laptop before an offline session.</p>
+        <p style="margin:0;font-size:15px;color:var(--muted)">Level 3&rsquo;s bias lesson references <a href="https://www.bbc.com/news/technology-34066941" target="_blank" rel="noopener" style="font-weight:800;text-decoration:underline">BBC News (soap dispenser sensor bias)</a> and MIT Media Lab&rsquo;s <em>Gender Shades</em> research.</p>
+        <div class="row" style="margin-top:4px">
+          <button type="button" id="aboutPrintBtn">${ICO.printer}<span>Print This Guide</span></button>
+        </div>
       </div>
     </div>
     <div class="nav"><a class="btn" href="#home">${ICO.arrowL}<span>Back to Home</span></a><a class="btn gold" href="#final-project">${ICO.zap}<span>Train Your Own Mini-AI</span>${ICO.arrowR}</a></div>
   </div></div>`;
+  const runBtn=$('#aboutRunBtn'),termOut=$('#aboutTermOut');
+  if(runBtn&&termOut){
+    runBtn.onclick=()=>{
+      AUDIO.win();
+      termOut.textContent='> Damon -> Train it. Trick it. Fix it.\n> Loaded: 6 AI Worlds · 6 Arcade Games · 6 Python Bots · 1 Live Mini-AI\n> Keep your thinking yours!';
+      if(!store.aboutMet){
+        store.aboutMet=1;store.bonusXp=(store.bonusXp||0)+15;save();
+        const hint=$('#aboutXpHint');if(hint)hint.textContent='+15 XP unlocked! ✓';
+        popConfetti();
+      }
+    };
+  }
+  const prBtn=$('#aboutPrintBtn');
+  if(prBtn)prBtn.onclick=()=>window.print();
 }
 const PY=[{"t": "Rule Bot", "build": "A chatbot that answers set phrases", "idea": "Following rules is not the same as learning", "py": "if/else, dictionaries", "inputs": "hello\nwhat is AI?\nhow old are you\nbye", "p": "Many early chatbots only followed rules that a person wrote: if someone says \"hello\", reply \"Hi there!\". In this session you build a Rule Bot using a Python dictionary, which is like a mini phrase book that matches each message to a reply. Rule Bot answers perfectly when you type exactly what it expects, but it gets stuck as soon as you say something new, like \"hey\" instead of \"hello\". That is the big idea: a bot that only follows fixed rules cannot learn on its own. While some AI systems still use human-written rules, most AI chatbots today learn patterns from millions of examples, which is why they can handle questions nobody wrote a rule for.", "steps": ["Press Run. The Inputs box types messages for you, one per line, so Rule Bot gets \"hello\", \"what is AI?\" and more.", "Read the dictionary called replies. Each line is a key (what you type) and a value (what the bot says).", "Add 3 new rules of your own, like \"what is your name\". Remember the comma at the end of each line!", "Change the Inputs box to test your new rules. Then try a message with no rule. What happens?"], "ch": ["Make Rule Bot answer both \"hi\" and \"hey\" with the same reply.", "Count how many messages the bot could not answer, and print the number at the end.", "Could you write enough rules to answer everything? Why not?"], "think": "Rule Bot never gets smarter, no matter how many times you chat. How is that different from AI that learns from examples?", "code": "# Rule Bot: a chatbot that answers set phrases\nreplies = {\n    \"hello\": \"Hi there! I'm Rule Bot.\",\n    \"how are you\": \"I'm just code, but I'm running great!\",\n    \"what is ai\": \"AI is a program that learns patterns from examples.\",\n    \"tell me a joke\": \"Why did the robot go on holiday? It needed to recharge!\",\n    \"bye\": \"Goodbye! Thanks for chatting.\",\n}\n\nprint(\"Rule Bot is ready. Type 'bye' to stop.\")\nwhile True:\n    message = input(\"You: \").lower().strip(\"?!. \")\n    if message in replies:\n        print(\"Rule Bot:\", replies[message])\n    else:\n        print(\"Rule Bot: Sorry, I don't have a rule for that.\")\n    if message == \"bye\":\n        break\n"}, {"t": "Mood Detector", "build": "A mood detector that counts happy and sad words", "idea": "AI can miss jokes and sarcasm", "py": "lists, loops", "inputs": "I love this fun game", "p": "Some AI tools try to guess how people feel from their words. This is called sentiment analysis. In this session you build a Mood Detector. It keeps a list of happy words and a list of sad words, then uses a loop to look at each word you type and count them. More happy words means a happy mood. It works surprisingly well, until someone uses a joke or sarcasm. Try \"Oh great, I lost my homework. Awesome.\" The detector says HAPPY, because it counts words without understanding what they mean. Real AI makes the same kind of mistake, which is why people should check what AI decides about feelings.", "steps": ["Press Run with \"I love this fun game\". The detector should say HAPPY.", "Find the two lists. Add 3 more happy words and 3 more sad words.", "Look at the for loop. It checks every word, one at a time, and adds 1 to a counter.", "Now type: Oh great, I lost my homework. Awesome. Does the detector get it right?"], "ch": ["Add an \"angry\" list and a third mood.", "Make words like \"not happy\" count as sad. (Hint: check the word before.)", "Write 3 sentences that fool your detector, then improve it to catch one."], "think": "Why is sarcasm so hard for a computer? What would it need to learn to understand jokes?", "code": "# Mood Detector: counts happy and sad words\nhappy_words = [\"happy\", \"great\", \"love\", \"fun\", \"awesome\", \"good\", \"yay\"]\nsad_words = [\"sad\", \"bad\", \"hate\", \"boring\", \"awful\", \"cry\", \"tired\"]\n\nsentence = input(\"Type a sentence: \").lower()\nwords = sentence.split()\n\nhappy = 0\nsad = 0\nfor word in words:\n    word = word.strip(\".,!?\")\n    if word in happy_words:\n        happy = happy + 1\n    if word in sad_words:\n        sad = sad + 1\n\nprint(\"Happy words:\", happy, \"| Sad words:\", sad)\nif happy > sad:\n    print(\"Mood: HAPPY :)\")\nelif sad > happy:\n    print(\"Mood: SAD :(\")\nelse:\n    print(\"Mood: NOT SURE :|\")\n"}, {"t": "Next-Word Guesser", "build": "A next-word guesser trained on your own story", "idea": "Chatbots predict the next word from examples", "py": "dictionaries, random", "inputs": "the", "p": "Chatbots like the ones you may have heard of write by guessing the next word, again and again. They learned which words usually come next from huge amounts of text. In this session you build a tiny version. Your program reads a short story, then builds a dictionary that remembers every word that came after each word. To write, it picks a start word and uses random.choice to pick a likely next word, over and over. The sentences can be funny and strange, because the bot only knows the patterns in your story. Change the story and the bot changes too. That is training data in action!", "steps": ["Press Run. The bot learns from the story, then writes a sentence starting with \"the\".", "Run it a few more times. Why is the sentence different each time?", "Replace the story with your own, at least 5 sentences long. Keep the full stops.", "Change the start word in the Inputs box and run again."], "ch": ["Make the bot write 3 sentences instead of 1.", "Paste in a story twice as long. Do the sentences get better?", "Find a start word that makes the bot stop straight away. Why does that happen?"], "think": "Your bot only knows words from your story. What does that tell you about where a chatbot’s knowledge comes from?", "code": "# Next-Word Guesser: learns from your own story\nimport random\n\nstory = \"\"\"the dragon ate the pizza. the dragon was happy.\nthe robot ate the cake. the robot was sleepy. the dragon flew home.\"\"\"\n\nwords = story.lower().replace(\".\", \" .\").split()\n\n# Learn: for each word, remember the words that came next\nnext_words = {}\nfor i in range(len(words) - 1):\n    word = words[i]\n    after = words[i + 1]\n    if word not in next_words:\n        next_words[word] = []\n    next_words[word].append(after)\n\nprint(\"After 'the', the bot has seen:\", next_words[\"the\"])\n\n# Guess: start with a word and keep predicting the next one\nword = input(\"Start word: \").lower()\nsentence = [word]\nfor step in range(12):\n    if word not in next_words:\n        print(\"(The bot never saw a word after '\" + word + \"')\")\n        break\n    word = random.choice(next_words[word])\n    sentence.append(word)\n    if word == \".\":\n        break\n\nprint(\"Bot's sentence:\", \" \".join(sentence))\n"}, {"t": "Habit Learner", "build": "A rock paper scissors bot that learns your habits", "idea": "More examples can mean better guesses", "py": "counting with dictionaries, loops", "inputs": "rock\nrock\nrock\nrock\nrock\nrock\nrock\npaper\nrock\nrock", "p": "This bot learns! Every time you play, it counts which move you chose. Before each round, it guesses your favourite move so far and plays the move that beats it. At first it has no examples, so it guesses randomly. After a few rounds it has more examples, and its guesses get better, especially if you have a habit like picking rock a lot. This is the same idea as Levels 1 and 2 and the whole course: AI gets better with more examples, and the person who builds it decides what it learns. Try being unpredictable and see if you can beat it.", "steps": ["Press Run. The Inputs box plays rock almost every time. Who wins?", "Look at the counts dictionary. It adds 1 each time you play a move.", "Find the line with max(counts, key=counts.get). That is the bot’s guess.", "Change the Inputs to a random mix of moves. Can you beat the bot now?"], "ch": ["Make the game last 20 rounds.", "Make the bot remember your LAST move instead of your most common one. Which bot is better?", "Print the bot’s guess each round so players can see it thinking."], "think": "The bot only gets smart about you because you gave it examples. What examples do apps collect about you, and should they ask first?", "code": "# Rock Paper Scissors Bot that learns your habits\nimport random\n\nbeats = {\"rock\": \"paper\", \"paper\": \"scissors\", \"scissors\": \"rock\"}\ncounts = {\"rock\": 0, \"paper\": 0, \"scissors\": 0}\nscore = {\"you\": 0, \"bot\": 0}\n\nfor round_number in range(1, 11):\n    # The bot guesses your most common move so far, then plays what beats it\n    if max(counts.values()) == 0:\n        guess = random.choice(list(counts))\n    else:\n        guess = max(counts, key=counts.get)\n    bot = beats[guess]\n\n    you = input(\"Round \" + str(round_number) + \": rock, paper or scissors? \").lower().strip()\n    if you not in beats:\n        print(\"Please type rock, paper or scissors.\")\n        continue\n    counts[you] = counts[you] + 1\n\n    print(\"  Bot played\", bot)\n    if you == bot:\n        print(\"  Tie!\")\n    elif beats[you] == bot:\n        print(\"  Bot wins!\")\n        score[\"bot\"] = score[\"bot\"] + 1\n    else:\n        print(\"  You win!\")\n        score[\"you\"] = score[\"you\"] + 1\n\nprint(\"Final score:\", score)\nprint(\"What the bot learned about you:\", counts)\n"}, {"t": "Fix the AI’s Bug", "build": "A fix-the-bug challenge using code an AI wrote", "idea": "AI code can be wrong, so test it", "py": "reading and testing code", "inputs": "", "p": "AI can write code, and it often looks right. But AI code can have mistakes, just like AI answers can. Programmers use tests to check: small lines of code that should print True if everything works. In this challenge, an AI wrote code to average quiz scores and give a grade. It has 3 bugs. Run it and look at which tests say False. Then read the code line by line, like a detective, and fix each bug. This is Stop, Check, Decide for code: never trust code just because a computer wrote it.", "steps": ["Press Run. Three tests print False. Each one points to a bug.", "Read the average function. Is total adding up all the scores?", "Is the answer being changed after it is worked out?", "Read grade. Should a score of exactly 70 get a C? Fix it, run again, and repeat until all four tests print True."], "ch": ["Write 2 more tests of your own, like grade(85) == \"B\".", "What should average([]) do? Run it and see what happens, then make it safer.", "Ask: if you had not run the tests, would you have spotted every bug?"], "think": "Why is it important to test code from an AI, even when it looks finished?", "hint": "Bug 1: total = s should be total = total + s. Bug 2: remove the + 1. Bug 3: avg > 70 should be avg >= 70.", "code": "# An AI wrote this code to average quiz scores and give a grade.\n# It has 3 bugs! Run it, read it, and fix it.\n# When every test prints True, you have fixed them all.\n\ndef average(scores):\n    total = 0\n    for s in scores:\n        total = s\n    return total / len(scores) + 1\n\ndef grade(avg):\n    if avg >= 90:\n        return \"A\"\n    elif avg >= 80:\n        return \"B\"\n    elif avg > 70:\n        return \"C\"\n    else:\n        return \"Keep practicing\"\n\n# Tests\nprint(\"Test 1:\", average([80, 90, 100]) == 90)\nprint(\"Test 2:\", average([70, 70]) == 70)\nprint(\"Test 3:\", grade(95) == \"A\")\nprint(\"Test 4:\", grade(70) == \"C\")\n"}, {"t": "Demo Day Bot", "build": "Your own bot, shown at a demo day", "idea": "Explaining how your bot works", "py": "everything so far", "inputs": "hello\nI feel tired and bored\nbye", "p": "It is demo day! Build your own bot using everything from Stages 1 to 5, then show it to the group. The starter bot mixes rules from Stage 1 with mood words from Stage 2 to suggest a library book. Change its name, its job, its rules and its words to make it yours. Then the most important part: explain how it works. Does it follow rules, or does it learn from examples? What mistakes does it make? How did you test it? Being able to explain your AI clearly and honestly is what responsible AI builders do.", "steps": ["Run the starter bot, then change bot_name and job.", "Add at least 3 rules and 4 more mood words.", "Test it with tricky messages and write down one mistake it makes.", "Fill in the Demo Day card below and practice explaining your bot in 1 minute."], "ch": ["Add the next-word guesser from Stage 3 so your bot can tell a short story.", "Make your bot learn something from the user, like their favourite book type.", "Add a line that tells users \"I am a bot and I can make mistakes.\""], "think": "What would you tell someone who thinks your bot is really thinking?", "demo": true, "code": "# My Demo Day Bot: change everything to make it yours!\n\n# 1. Name your bot and give it a job\nbot_name = \"Buddy\"\njob = \"suggest a library book for your mood\"\n\n# 2. Rules (Stage 1)\nreplies = {\n    \"hello\": \"Hi! I'm \" + bot_name + \". I \" + job + \".\",\n    \"help\": \"Tell me how you feel today, like 'I feel happy'.\",\n}\n\n# 3. Mood words (Stage 2)\nhappy_words = [\"happy\", \"excited\", \"good\", \"great\"]\nsad_words = [\"sad\", \"tired\", \"bored\", \"bad\"]\nbooks = {\n    \"happy\": \"a funny comic book\",\n    \"sad\": \"a cozy animal story\",\n    \"unsure\": \"a mystery book\",\n}\n\nprint(bot_name + \": Say hello, or tell me how you feel! Type 'bye' to stop.\")\nwhile True:\n    text = input(\"You: \").lower().strip(\"?!. \")\n    if text == \"bye\":\n        print(bot_name + \": Bye! Happy reading!\")\n        break\n    if text in replies:\n        print(bot_name + \":\", replies[text])\n        continue\n    happy = 0\n    sad = 0\n    for word in text.split():\n        if word in happy_words:\n            happy = happy + 1\n        if word in sad_words:\n            sad = sad + 1\n    if happy > sad:\n        mood = \"happy\"\n    elif sad > happy:\n        mood = \"sad\"\n    else:\n        mood = \"unsure\"\n    print(bot_name + \": You seem \" + mood + \". Try \" + books[mood] + \"!\")\n"}];
 /* ---------- Python lab: runs in the browser with Skulpt (a Python made of JavaScript) ---------- */
